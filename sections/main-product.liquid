@@ -158,6 +158,22 @@
     accent-color: #16a34a;
     opacity: 1;
   }
+
+  #addon-popup .addon-plan-values,
+  #selected-addon-list .addon-benefit-item {
+    color: #475569;
+  }
+
+  #selected-addon-list [data-addon-card='true']:not(.zurich-free-addon-card) {
+    border-color: #e2e8f0;
+    background-color: #ffffff;
+  }
+
+  #selected-addon-list [data-addon-card='true'].is-addon-selected:not(.zurich-free-addon-card) {
+    border-color: var(--color-primary);
+    background-color: #f8fbff;
+    box-shadow: 0 0 0 1px rgba(0, 84, 150, 0.2);
+  }
 </style>
 
 {%- capture initial_price_idr -%}
@@ -960,18 +976,18 @@
   >
     <div class="flex-1 overflow-y-auto p-5">
       <div id="addonHeader" class="wrapper shadow-md mb-5 fixed top-0 left-0 w-full bg-neutral">
-        <h2 class="mb-2 text-[26px] font-bold leading-[1.2] text-primary md:text-[26px]">
+        <h2 class="mb-2 text-[22px] font-semibold leading-[1.2] text-primary">
           {{ product.title }}
         </h2>
 
-        <div class="mt-2 flex flex-wrap items-center gap-2.5">
-          <span class="text-[18px] font-bold text-primary md:text-[18px]">Insurance Plan:</span>
+        <div class="mt-2 flex flex-wrap items-center gap-2">
+          <span class="text-[15px] font-medium text-primary md:text-[16px]">Insurance Plan:</span>
 
-          <div class="flex items-center gap-2 text-[16px] font-bold text-secondary md:text-[16px]">
+          <div class="addon-plan-values flex items-center gap-2 text-[14px] font-normal md:text-[16px]">
             <span id="display-option1">-</span>
-            <span class="opacity-50 text-primary">|</span>
+            <span class="opacity-50">|</span>
             <span id="display-option2">-</span>
-            <span class="opacity-50 text-primary">|</span>
+            <span class="opacity-50">|</span>
             <span id="display-option3">-</span>
           </div>
         </div>
@@ -988,7 +1004,7 @@
       <button
         id="close-popup__choose-addon"
         type="button"
-        class="rounded-[15px] bg-secondary px-7 py-3 text-[16px] font-bold text-neutral transition-all hover:-translate-y-0.5 hover:opacity-90 md:text-[16px]"
+        class="rounded-[15px] bg-primary px-7 py-3 text-[16px] font-medium text-neutral transition-all hover:-translate-y-0.5 hover:bg-primary/90 md:text-[16px]"
       >
         Close
       </button>
@@ -1255,7 +1271,8 @@
                     option2: "{{ variant.option2 | escape }}",
                     option3: "{{ variant.option3 | escape }}",
                     price: "{{ variant.price | money_with_currency }}",
-                    priceRaw: {{ variant.price }}
+                    priceRaw: {{ variant.price }},
+                    available: {{ variant.available | json }}
                   }{% unless forloop.last %},{% endunless %}
                 {% endfor %}
               ]
@@ -2062,6 +2079,7 @@ async function updateTotalPriceDisplayIfInsurance() {
       lastSelectedVariantId = variant.id;
 
       updateInsuranceAddonDisplay(variant);
+      await updateTotalPriceDisplayIfInsurance();
     }
 
     if (!variant.available) {
@@ -2079,6 +2097,63 @@ async function updateTotalPriceDisplayIfInsurance() {
     if (displayOpt1) displayOpt1.textContent = '-';
     if (displayOpt2) displayOpt2.textContent = '-';
     if (displayOpt3) displayOpt3.textContent = '-';
+  }
+
+  function saveSelectedAddonsToSession() {
+    if (filtered.category !== 'Insurance') return;
+
+    if (!Array.isArray(selectedAddons) || !selectedAddons.length) {
+      sessionStorage.removeItem('SelectedAddons');
+      return;
+    }
+
+    sessionStorage.setItem('SelectedAddons', JSON.stringify({
+      productId: String(filtered.id),
+      variantId: selectedVariant ? String(selectedVariant.id) : null,
+      addons: selectedAddons
+    }));
+  }
+
+  function syncSelectedAddonsQuantity(qty) {
+    if (filtered.category !== 'Insurance') return;
+    if (!Array.isArray(selectedAddons) || !selectedAddons.length) return;
+
+    const normalizedQty = Math.max(1, parseInt(qty, 10) || 1);
+    selectedAddons = selectedAddons.map(addon => ({
+      ...addon,
+      quantity: normalizedQty
+    }));
+    saveSelectedAddonsToSession();
+  }
+
+  function getValidatedInsuranceAddons(qty) {
+    if (filtered.category !== 'Insurance' || !selectedVariant) return [];
+
+    const matched = matchInsuranceAddons(selectedVariant);
+    const isAdditionalPerWeek = isZurichAdditionalPerWeekVariant(selectedVariant);
+    const visible = isAdditionalPerWeek
+      ? matched.filter(addon => !isVisaProtectionAddon(addon))
+      : matched;
+
+    const visibleMap = new Map(visible.map(addon => [String(addon.id), addon]));
+    const normalizedQty = Math.max(1, parseInt(qty, 10) || 1);
+
+    return (Array.isArray(selectedAddons) ? selectedAddons : [])
+      .map(addon => {
+        const matchedAddon = visibleMap.get(String(addon.id));
+        if (!matchedAddon || matchedAddon.available === false) return null;
+        return {
+          ...addon,
+          id: String(matchedAddon.id),
+          variantTitle: matchedAddon.title || addon.variantTitle,
+          option1: matchedAddon.option1,
+          option2: matchedAddon.option2,
+          option3: matchedAddon.option3,
+          quantity: normalizedQty,
+          priceRaw: Number(matchedAddon.priceRaw || 0)
+        };
+      })
+      .filter(Boolean);
   }
 
   function resetAddons() {
@@ -2108,16 +2183,36 @@ async function updateTotalPriceDisplayIfInsurance() {
     const matched = matchInsuranceAddons(mainVariant);
     const isAdditionalPerWeek = isZurichAdditionalPerWeekVariant(mainVariant);
 
-    if (isAdditionalPerWeek) {
-      removeZurichVisaSelection();
-    } else {
-      syncZurichFreeVisaSelection(matched);
-    }
-
     const visibleAddons = isAdditionalPerWeek
       ? matched.filter(addon => !isVisaProtectionAddon(addon))
       : matched;
 
+    const qty = parseInt(dom().qtyInput?.value, 10) || 1;
+    const visibleMap = new Map(visibleAddons.map(addon => [String(addon.id), addon]));
+    selectedAddons = (Array.isArray(selectedAddons) ? selectedAddons : [])
+      .map(addon => {
+        const matchedAddon = visibleMap.get(String(addon.id));
+        if (!matchedAddon || matchedAddon.available === false) return null;
+        return {
+          ...addon,
+          id: String(matchedAddon.id),
+          variantTitle: matchedAddon.title,
+          option1: matchedAddon.option1,
+          option2: matchedAddon.option2,
+          option3: matchedAddon.option3,
+          quantity: qty,
+          priceRaw: Number(matchedAddon.priceRaw || 0)
+        };
+      })
+      .filter(Boolean);
+
+    if (isAdditionalPerWeek) {
+      removeZurichVisaSelection();
+    } else {
+      syncZurichFreeVisaSelection(visibleAddons);
+    }
+
+    saveSelectedAddonsToSession();
     renderAddonList(visibleAddons);
     updateAddonButtonPreview();
   }
@@ -2148,12 +2243,7 @@ async function updateTotalPriceDisplayIfInsurance() {
 
   function removeZurichVisaSelection() {
     selectedAddons = selectedAddons.filter(addon => !isVisaProtectionAddon(addon));
-
-    if (selectedAddons.length) {
-      sessionStorage.setItem('SelectedAddons', JSON.stringify(selectedAddons));
-    } else {
-      sessionStorage.removeItem('SelectedAddons');
-    }
+    saveSelectedAddonsToSession();
   }
 
   function shouldAutoSelectZurichFreeVisa(mainVariant = selectedVariant) {
@@ -2164,7 +2254,7 @@ async function updateTotalPriceDisplayIfInsurance() {
     if (!isLimitedPromoZurich) return;
 
     const freeVisa = addons.find(isZurichFreeVisaAddon);
-    if (!freeVisa) return;
+    if (!freeVisa || freeVisa.available === false) return;
 
     const selectedIndex = selectedAddons.findIndex(a => String(a.id) === String(freeVisa.id));
     const shouldAutoSelect = shouldAutoSelectZurichFreeVisa();
@@ -2190,7 +2280,7 @@ async function updateTotalPriceDisplayIfInsurance() {
       selectedAddons.splice(selectedIndex, 1);
     }
 
-    sessionStorage.setItem('SelectedAddons', JSON.stringify(selectedAddons));
+    saveSelectedAddonsToSession();
   }
 
   function matchInsuranceAddons(mainVariant) {
@@ -2248,6 +2338,7 @@ async function updateTotalPriceDisplayIfInsurance() {
           addonType: group.addon_type,
           priceRaw: v.priceRaw,
           id: v.id,
+          available: v.available !== false,
           option1: v.option1,
           option2: v.option2,
           option3: v.option3,
@@ -2272,36 +2363,45 @@ async function updateTotalPriceDisplayIfInsurance() {
 
     addonList.innerHTML = addons.map(addon => {
       const benefitList = (addon.benefits || [])
-        .map(b => `<li class="mb-1 leading-[1.4] text-[14px] text-primary">${b}</li>`)
+        .map(b => `<li class="addon-benefit-item mb-1 leading-[1.4] text-[14px] font-normal">${b}</li>`)
         .join('');
 
-      const isChecked = selectedAddons.some(sa => String(sa.id) === String(addon.id));
+      const isAvailable = addon.available !== false;
+      const isChecked = isAvailable && selectedAddons.some(sa => String(sa.id) === String(addon.id));
       const isFreeVisa = isZurichFreeVisaAddon(addon);
-      const isAutoSelectedVisa = isFreeVisa && shouldAutoSelectZurichFreeVisa();
+      const isAutoSelectedVisa = isFreeVisa && shouldAutoSelectZurichFreeVisa() && isAvailable;
+      const isDisabled = isAutoSelectedVisa || !isAvailable;
       const priceLabel = isFreeVisa ? 'Gratis' : formatAddonPrice(addon.priceRaw, addon.quantity);
+      const cardStateClasses = isAutoSelectedVisa
+        ? 'zurich-free-addon-card ring-2 ring-green-500/30'
+        : (isAvailable ? (isChecked ? 'cursor-pointer is-addon-selected' : 'cursor-pointer') : 'opacity-50 cursor-not-allowed');
+      const statusLabel = isAutoSelectedVisa
+        ? 'Otomatis aktif'
+        : (isAvailable ? (isChecked ? 'Selected' : 'Select') : 'Unavailable');
 
       return `
         <div
-          class="mt-4 rounded-[10px] border border-border bg-background p-4 transition-all hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] select-none ${isAutoSelectedVisa ? 'zurich-free-addon-card ring-2 ring-green-500/30' : 'cursor-pointer'}"
+          class="mt-4 rounded-[10px] border border-slate-200 bg-neutral p-4 transition-all hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] select-none ${cardStateClasses}"
           data-addon-card="true"
         >
           <div class="mb-2 flex gap-5 md:flex-row md:items-center md:justify-between">
             <div class="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-between">
               <div class="flex flex-col gap-2">
                 ${isAutoSelectedVisa ? '<span class="zurich-free-addon-badge">BONUS GRATIS</span>' : ''}
-                <h1 class="m-0 text-[18px] font-bold leading-[1.3] text-primary md:text-[20px]">${addon.title}</h1>
+                <h1 class="m-0 text-[16px] font-semibold leading-[1.3] text-primary md:text-[18px]">${addon.title}</h1>
               </div>
-              <span class="whitespace-nowrap text-[16px] font-bold text-secondary md:text-[18px] ${isFreeVisa ? 'zurich-free-addon-price' : ''}">
+              <span class="whitespace-nowrap text-[15px] md:text-[16px] ${isFreeVisa ? 'zurich-free-addon-price font-semibold' : 'font-medium text-primary'}">
                 ${priceLabel}
               </span>
             </div>
 
-            <label class="flex items-center justify-between gap-2 text-primary md:justify-end">
+            <label class="flex items-center justify-between gap-2 text-primary/80 md:justify-end">
               <input
                 type="checkbox"
-                class="h-5 w-5 accent-[var(--color-secondary)] ${isAutoSelectedVisa ? 'cursor-not-allowed' : 'cursor-pointer'}"
+                class="h-5 w-5 accent-primary ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'}"
                 ${isChecked ? 'checked' : ''}
-                ${isAutoSelectedVisa ? 'disabled aria-label="Visa Protection otomatis aktif dan gratis"' : ''}
+                ${isDisabled ? 'disabled' : ''}
+                ${isAutoSelectedVisa ? 'aria-label="Visa Protection otomatis aktif dan gratis"' : ''}
                 ${isFreeVisa ? 'data-zurich-free-visa="true"' : ''}
                 data-id="${addon.id}"
                 data-variant-title="${addon.title}"
@@ -2312,7 +2412,7 @@ async function updateTotalPriceDisplayIfInsurance() {
                 data-quantity="${addon.quantity}"
                 onchange="handleAddonCheckboxChange(this)"
               />
-              <span class="whitespace-nowrap text-[14px] font-medium">${isAutoSelectedVisa ? 'Otomatis aktif' : 'select'}</span>
+              <span class="addon-status-label whitespace-nowrap text-[14px] font-normal">${statusLabel}</span>
             </label>
           </div>
 
@@ -2326,7 +2426,7 @@ async function updateTotalPriceDisplayIfInsurance() {
     // Pastikan state DOM ikut tercentang setiap kali modal dirender ulang.
     if (shouldAutoSelectZurichFreeVisa()) {
       const freeVisaCheckbox = addonList.querySelector('input[data-zurich-free-visa="true"]');
-      if (freeVisaCheckbox) {
+      if (freeVisaCheckbox && !freeVisaCheckbox.disabled) {
         freeVisaCheckbox.checked = true;
         freeVisaCheckbox.defaultChecked = true;
         freeVisaCheckbox.setAttribute('aria-checked', 'true');
@@ -2337,20 +2437,24 @@ async function updateTotalPriceDisplayIfInsurance() {
   function handleAddonCheckboxChange(checkbox) {
     if (checkbox.disabled) return;
 
+    const currentQty = parseInt(dom().qtyInput?.value, 10) || 1;
     const addonData = {
       id: checkbox.dataset.id,
       variantTitle: checkbox.dataset.variantTitle,
       option1: checkbox.dataset.option1,
       option2: checkbox.dataset.option2,
       option3: checkbox.dataset.option3,
-      quantity: parseInt(checkbox.dataset.quantity || '1', 10),
+      quantity: currentQty,
       priceRaw: parseInt(checkbox.dataset.priceRaw || '0', 10)
     };
 
     const card = checkbox.closest('[data-addon-card="true"]');
     if (card) {
-      card.classList.toggle('ring-2', checkbox.checked);
-      card.classList.toggle('ring-secondary/30', checkbox.checked);
+      card.classList.toggle('is-addon-selected', checkbox.checked);
+      const statusEl = card.querySelector('.addon-status-label');
+      if (statusEl && !checkbox.disabled) {
+        statusEl.textContent = checkbox.checked ? 'Selected' : 'Select';
+      }
     }
 
     if (checkbox.checked) {
@@ -2361,7 +2465,7 @@ async function updateTotalPriceDisplayIfInsurance() {
       selectedAddons = selectedAddons.filter(a => String(a.id) !== String(addonData.id));
     }
 
-    sessionStorage.setItem('SelectedAddons', JSON.stringify(selectedAddons));
+    saveSelectedAddonsToSession();
     updateAddonButtonPreview();
     updateTotalPriceDisplayIfInsurance();
   }
@@ -2439,7 +2543,11 @@ async function updateTotalPriceDisplayIfInsurance() {
   const current = parseInt(input.value, 10);
 
   if (current > min) {
-    input.value = String(current - 1);
+    const nextQty = current - 1;
+    input.value = String(nextQty);
+    if (filtered.category === 'Insurance') {
+      syncSelectedAddonsQuantity(nextQty);
+    }
     updatePriceWithQuantity();
 
     if (filtered.category === 'Insurance' && selectedVariant) {
@@ -2462,7 +2570,11 @@ async function updateTotalPriceDisplayIfInsurance() {
   const max = parseInt(input.max, 10);
 
   if (current < max) {
-    input.value = String(current + 1);
+    const nextQty = current + 1;
+    input.value = String(nextQty);
+    if (filtered.category === 'Insurance') {
+      syncSelectedAddonsQuantity(nextQty);
+    }
     updatePriceWithQuantity();
 
     if (filtered.category === 'Insurance' && selectedVariant) {
@@ -2522,6 +2634,9 @@ async function updateTotalPriceDisplayIfInsurance() {
       if (val > max) val = max;
 
       input.value = String(val);
+      if (filtered.category === 'Insurance') {
+        syncSelectedAddonsQuantity(val);
+      }
 
       updateMinusButtonState();
       updatePriceWithQuantity();
@@ -2863,7 +2978,13 @@ async function updateTotalPriceDisplayIfInsurance() {
     fetch('/cart.js?_=' + Date.now(), { cache: 'no-store' })
       .then(r => r.json())
       .then(cart => {
-        const count = cart.item_count || 0;
+        const count = Array.isArray(cart?.items)
+          ? cart.items.reduce((sum, item) => {
+              const props = item.properties || {};
+              const isAddon = props._is_insurance_addon === '1' || Boolean(String(props._parent_variant_id || '').trim());
+              return isAddon ? sum : sum + (parseInt(item.quantity, 10) || 0);
+            }, 0)
+          : (cart.item_count || 0);
         if (typeof window.updateCartBadge === 'function') {
           window.updateCartBadge(count);
         } else {
@@ -2919,6 +3040,18 @@ async function updateTotalPriceDisplayIfInsurance() {
     return rawCat.replace(/_/g, ' ');
   }
 
+  function getClampedQuantity() {
+    const input = dom().qtyInput;
+    const min = parseInt(input?.min, 10) || 1;
+    const max = parseInt(input?.max, 10) || 50;
+    let val = parseInt(input?.value, 10);
+    if (isNaN(val) || val < min) val = min;
+    if (val > max) val = max;
+    if (input) input.value = String(val);
+    updateMinusButtonState();
+    return val;
+  }
+
   async function addToCart() {
     if (isAddingToCart) return;
 
@@ -2930,7 +3063,9 @@ async function updateTotalPriceDisplayIfInsurance() {
     }
     if (!selectedVariant.available) return showToast('This variant is not available', 'error');
 
-    const qty = parseInt(dom().qtyInput?.value, 10) || 1;
+    const qty = filtered.category === 'Insurance'
+      ? getClampedQuantity()
+      : (parseInt(dom().qtyInput?.value, 10) || 1);
 
     isAddingToCart = true;
     setAddToCartLoading(true);
@@ -2939,17 +3074,63 @@ async function updateTotalPriceDisplayIfInsurance() {
       const categoryLabel = getProductCategoryLabel();
       const lineItemProps = categoryLabel ? { '𝗧𝘆𝗽𝗲': toBoldUnicode(categoryLabel) } : {};
 
+      let requestBody;
+      let addedCount = qty;
+
+      if (filtered.category === 'Insurance') {
+        syncSelectedAddonsQuantity(qty);
+        const validAddons = getValidatedInsuranceAddons(qty);
+
+        if (validAddons.length > 0) {
+          const addonSignature = validAddons
+            .map(addon => String(addon.id))
+            .sort()
+            .join(',');
+
+          const items = [
+            {
+              id: selectedVariant.id,
+              quantity: qty,
+              properties: {
+                ...lineItemProps,
+                '_addon_signature': addonSignature
+              }
+            },
+            ...validAddons.map(addon => ({
+              id: Number(addon.id) || addon.id,
+              quantity: qty,
+              properties: {
+                'Add On For': selectedVariant.title || filtered.title,
+                '_parent_variant_id': String(selectedVariant.id),
+                '_parent_signature': addonSignature,
+                '_is_insurance_addon': '1',
+                '_addon_label': addon.variantTitle || ''
+              }
+            }))
+          ];
+          requestBody = { items };
+        } else {
+          requestBody = {
+            id: selectedVariant.id,
+            quantity: qty,
+            properties: lineItemProps
+          };
+        }
+      } else {
+        requestBody = {
+          id: selectedVariant.id,
+          quantity: qty,
+          properties: lineItemProps
+        };
+      }
+
       const r = await fetch('/cart/add.js', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'X-Requested-With': 'XMLHttpRequest'
         },
-        body: JSON.stringify({
-          id: selectedVariant.id,
-          quantity: qty,
-          properties: lineItemProps
-        })
+        body: JSON.stringify(requestBody)
       });
 
       if (!r.ok) {
@@ -2962,7 +3143,7 @@ async function updateTotalPriceDisplayIfInsurance() {
       const firstBadge = document.querySelector('.header-cart-badge');
       const prevCount = firstBadge ? (parseInt(firstBadge.textContent, 10) || 0) : 0;
       if (typeof window.updateCartBadge === 'function') {
-        window.updateCartBadge(prevCount + qty);
+        window.updateCartBadge(prevCount + addedCount);
       }
       updateCartCount();
     } catch (err) {
@@ -3005,6 +3186,9 @@ async function updateTotalPriceDisplayIfInsurance() {
     let current = parseInt(qtyInput.value, 10);
     if (isNaN(current) || current < minQty) current = minQty;
     qtyInput.value = String(current);
+    if (filtered.category === 'Insurance') {
+      syncSelectedAddonsQuantity(current);
+    }
     updateMinusButtonState();
   }
 
@@ -3089,7 +3273,9 @@ async function updateTotalPriceDisplayIfInsurance() {
 
         sessionStorage.removeItem('ProductItems');
 
-        const savedAddons = safeParseJSON(sessionStorage.getItem('SelectedAddons'), []);
+        const insuranceQty = getClampedQuantity();
+        syncSelectedAddonsQuantity(insuranceQty);
+        const savedAddons = getValidatedInsuranceAddons(insuranceQty);
 
         const newItem = {
           productTitle: filtered.title,
@@ -3097,13 +3283,13 @@ async function updateTotalPriceDisplayIfInsurance() {
           variantType,
           variantId: selectedVariant.id,
           variantTitle: selectedVariant.title,
-          quantity: qty,
+          quantity: insuranceQty,
           variantCoverage,
           addonItems: (savedAddons || []).map(addon => ({
             productTitle: addon.variantTitle,
             variantId: addon.id,
             variantTitle: addon.variantTitle,
-            quantity: addon.quantity,
+            quantity: insuranceQty,
             option1: addon.option1,
             option2: addon.option2,
             option3: addon.option3
@@ -3308,10 +3494,28 @@ async function updateTotalPriceDisplayIfInsurance() {
   }
 
   function restoreAddonsFromSession() {
-    const saved = safeParseJSON(sessionStorage.getItem('SelectedAddons'), []);
-    if (Array.isArray(saved) && saved.length) {
-      selectedAddons = saved;
+    if (filtered.category !== 'Insurance') return;
+
+    const queryVariantId = new URLSearchParams(window.location.search).get('variant');
+    if (!queryVariantId && !selectedVariant) {
+      selectedAddons = [];
+      return;
+    }
+
+    const activeVariantId = selectedVariant ? String(selectedVariant.id) : String(queryVariantId);
+    const saved = safeParseJSON(sessionStorage.getItem('SelectedAddons'), null);
+    if (
+      saved &&
+      !Array.isArray(saved) &&
+      String(saved.productId) === String(filtered.id) &&
+      (!saved.variantId || String(saved.variantId) === activeVariantId) &&
+      Array.isArray(saved.addons) &&
+      saved.addons.length
+    ) {
+      selectedAddons = saved.addons;
       updateAddonButtonPreview();
+    } else {
+      selectedAddons = [];
     }
   }
 
@@ -3427,6 +3631,9 @@ async function updateTotalPriceDisplayIfInsurance() {
 
     // ✅ 1. Render selector SEGERA, jangan tunggu apapun
     generateSelectors();
+    if (filtered.category === 'Insurance') {
+      restoreAddonsFromSession();
+    }
     await restoreVariantFromQuery();
     bindQuantityInput();
     bindAddonPopup();
@@ -3438,7 +3645,6 @@ async function updateTotalPriceDisplayIfInsurance() {
     lastCurrency = sessionStorage.getItem('buckscc_customer_currency');
     toggleCurrencyDisplay();
     startCurrencyMonitor();
-    restoreAddonsFromSession();
     updateTotalPriceDisplayIfInsurance();
 
     // ✅ 2. Exchange rate & variants fetch jalan di background

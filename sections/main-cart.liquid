@@ -54,8 +54,18 @@
       | default: ''
       | strip
     -%}
+    {%- assign item_parent_vid = item.properties._parent_variant_id | default: '' | strip -%}
+    {%- assign item_addon_for = item.properties['Add On For'] | default: '' | strip -%}
+    {%- assign item_addon_sig = item.properties._addon_signature | default: '' | strip -%}
+    {%- assign item_parent_sig = item.properties._parent_signature | default: '' | strip -%}
+    {%- assign item_is_addon = false -%}
+    {%- if item.properties._is_insurance_addon == '1' or item_parent_vid != blank -%}
+      {%- assign item_is_addon = true -%}
+    {%- endif -%}
 
     {
+      "line":            {{ forloop.index }},
+      "key":             {{ item.key | json }},
       "productTitle":    {{ item.product.title | json }},
       "category":        {{ item_cat | json }},
       "variantType":     {{ item.variant.metafields.variant.type | json }},
@@ -63,7 +73,15 @@
       "variantId":       {{ item.variant.id }},
       "quantity":        {{ item.quantity }},
       "variantCoverage": {{ sk_json | strip }},
-      "defaultPurpose":  {{ item.variant.metafields.airport.purpose | json }}
+      "defaultPurpose":  {{ item.variant.metafields.airport.purpose | json }},
+      "isAddon":         {{ item_is_addon | json }},
+      "parentVariantId": {{ item_parent_vid | json }},
+      "addonSignature":  {{ item_addon_sig | json }},
+      "parentSignature": {{ item_parent_sig | json }},
+      "addonForLabel":   {{ item_addon_for | json }},
+      "option1":         {{ item.variant.option1 | default: '' | json }},
+      "option2":         {{ item.variant.option2 | default: '' | json }},
+      "option3":         {{ item.variant.option3 | default: '' | json }}
     }{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
   ]
@@ -89,6 +107,7 @@
 
     <form action="{{ routes.cart_url }}" method="post" id="CartForm" class="wrapper md:wrapper-base">
       <div class="divide-y divide-slate-200">
+        {%- assign rendered_insurance_parent_vids = '' -%}
         {% for item in cart.items %}
           {% assign p = item.product %}
 
@@ -123,9 +142,85 @@
             {%- assign cat_label_display = 'eSIM' -%}
           {%- endif -%}
 
+          {%- assign parent_variant_id = item.properties._parent_variant_id | default: '' | strip -%}
+          {%- assign is_insurance_addon = false -%}
+          {%- if item.properties._is_insurance_addon == '1' or parent_variant_id != blank -%}
+            {%- assign is_insurance_addon = true -%}
+          {%- endif -%}
+
+          {%- if is_insurance_addon -%}
+            {%- continue -%}
+          {%- endif -%}
+
+          {%- assign item_vid_str = item.variant.id | append: '' -%}
+          {%- assign parent_addon_sig = item.properties._addon_signature | default: '' | strip -%}
+          {%- assign vid_token = '|' | append: item_vid_str | append: '::' | append: parent_addon_sig | append: '|' -%}
+          {%- assign matched_addon_count = 0 -%}
+          {%- assign matched_addon_unit_price_sum = 0 -%}
+          {%- assign matched_addon_line_price_sum = 0 -%}
+          {%- assign all_addons_match_qty = true -%}
+          {%- assign matched_addon_labels = '' -%}
+
+          {%- if category_value == 'Insurance' -%}
+            {%- unless rendered_insurance_parent_vids contains vid_token -%}
+              {%- assign rendered_insurance_parent_vids = rendered_insurance_parent_vids | append: vid_token -%}
+              {%- for addon_item in cart.items -%}
+                {%- assign addon_p_vid = addon_item.properties._parent_variant_id | default: '' | strip -%}
+                {%- assign addon_p_sig = addon_item.properties._parent_signature | default: '' | strip -%}
+                {%- assign addon_is_flag = false -%}
+                {%- if addon_item.properties._is_insurance_addon == '1' or addon_p_vid != blank -%}
+                  {%- assign addon_is_flag = true -%}
+                {%- endif -%}
+
+                {%- if addon_is_flag and addon_p_vid == item_vid_str and addon_p_sig == parent_addon_sig -%}
+                  {%- assign matched_addon_count = matched_addon_count | plus: 1 -%}
+                  {%- assign matched_addon_unit_price_sum = matched_addon_unit_price_sum | plus: addon_item.final_price -%}
+                  {%- assign matched_addon_line_price_sum = matched_addon_line_price_sum | plus: addon_item.final_line_price -%}
+                  {%- if addon_item.quantity != item.quantity -%}
+                    {%- assign all_addons_match_qty = false -%}
+                  {%- endif -%}
+
+                  {%- assign addon_type_mf = addon_item.product.metafields.insurance['addon-type'].value
+                    | default: addon_item.product.metafields.insurance['addon-type']
+                    | default: ''
+                    | strip
+                  -%}
+                  {%- assign single_addon_label = addon_item.properties._addon_label | default: '' | strip -%}
+                  {%- if single_addon_label == blank -%}
+                    {%- if addon_type_mf == 'Covid' -%}
+                      {%- assign single_addon_label = 'Covid-19 Protection' -%}
+                    {%- elsif addon_item.variant.option3 != blank -%}
+                      {%- assign single_addon_label = addon_item.variant.option3 | strip -%}
+                    {%- else -%}
+                      {%- assign single_addon_label = addon_item.product.title | strip -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                  {%- if addon_item.final_price == 0 -%}
+                    {%- assign single_addon_label = single_addon_label | append: ' (Gratis)' -%}
+                  {%- endif -%}
+                  {%- if addon_item.quantity != item.quantity -%}
+                    {%- assign single_addon_label = single_addon_label | append: ' (' | append: addon_item.quantity | append: 'x)' -%}
+                  {%- endif -%}
+
+                  {%- if matched_addon_labels == blank -%}
+                    {%- assign matched_addon_labels = single_addon_label -%}
+                  {%- else -%}
+                    {%- assign matched_addon_labels = matched_addon_labels | append: ', ' | append: single_addon_label -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endunless -%}
+          {%- endif -%}
+
+          {%- assign display_unit_price = item.final_price -%}
+          {%- if matched_addon_count > 0 and all_addons_match_qty -%}
+            {%- assign display_unit_price = item.final_price | plus: matched_addon_unit_price_sum -%}
+          {%- endif -%}
+          {%- assign display_line_price = item.final_line_price | plus: matched_addon_line_price_sum -%}
+
           {%- comment -%}
             ============================================================
-            UPSELL LOGIC (all products)
+            UPSELL LOGIC (all products except Insurance & Add-ons)
             - Days harus sama
             - Untuk gSIM: Big Data hanya ke Big Data
             - Untuk gSIM: Unlimited hanya ke Unlimited
@@ -181,7 +276,7 @@
             {% endif %}
           {% endfor %}
 
-          {% if item.product.has_only_default_variant == false %}
+          {% if item.product.has_only_default_variant == false and is_insurance_addon == false and category_value != 'Insurance' %}
             {% for v in sorted_variants %}
               {% if v.available %}
                 {% assign v_id = v.id | plus: 0 %}
@@ -236,7 +331,13 @@
             class="py-7 relative md:static"
             data-cart-item
             data-line="{{ forloop.index }}"
+            data-key="{{ item.key | escape }}"
+            data-variant-id="{{ item.variant.id }}"
+            data-qty="{{ item.quantity }}"
             data-category="{{ category_value | escape }}"
+            data-is-addon="{% if is_insurance_addon %}1{% else %}0{% endif %}"
+            data-parent-variant-id="{{ parent_variant_id | escape }}"
+            data-addon-signature="{{ parent_addon_sig | escape }}"
           >
             <!-- DESKTOP LAYOUT WRAPPER -->
             <div class="md:flex md:items-start md:justify-between md:gap-6">
@@ -272,7 +373,7 @@
                   {% endif %}
 
                   <div class="text-sm text-primary">
-                    {{ item.final_price | money_with_currency -}}
+                    {{ display_unit_price | money_with_currency -}}
                     {%- if is_au %} AUD{% endif %}
                   </div>
 
@@ -307,6 +408,10 @@
                       <div class="text-sm text-primary"><span>Data Plan:</span> <strong class="font-bold">{{ data_plan_value }}</strong></div>
                     {% endif %}
 
+                    {% if category_value == 'Insurance' and matched_addon_labels != blank %}
+                      <div class="text-sm text-primary"><span>Add On:</span> <strong class="font-bold">{{ matched_addon_labels }}</strong></div>
+                    {% endif %}
+
                     {% if category_value != blank %}
                       <div class="text-sm text-primary"><span>Category:</span> <strong class="font-bold">{{ cat_label_display }}</strong></div>
                     {% endif %}
@@ -314,6 +419,10 @@
 
                   <!-- DESKTOP INFO ORDER -->
                   <div class="hidden md:block">
+                    {% if category_value == 'Insurance' and matched_addon_labels != blank %}
+                      <div class="text-sm text-primary"><span>Add On:</span> <strong class="font-bold">{{ matched_addon_labels }}</strong></div>
+                    {% endif %}
+
                     {% if category_value != blank %}
                       <div class="text-sm text-primary"><span>Category:</span> <strong class="font-bold">{{ cat_label_display }}</strong></div>
                     {% endif %}
@@ -494,7 +603,7 @@
                     aria-live="polite"
                   >
                     <span data-price-text class="text-primary">
-                      {{ item.final_line_price | money_with_currency -}}
+                      {{ display_line_price | money_with_currency -}}
                       {%- if is_au %} AUD{% endif %}
                     </span>
 
@@ -551,7 +660,12 @@
           | default: ''
           | strip
         %}
-        {% if cat == 'Insurance' %}
+        {% assign item_parent_vid_btn = item.properties._parent_variant_id | default: '' | strip %}
+        {% assign item_is_addon_btn = false %}
+        {% if item.properties._is_insurance_addon == '1' or item_parent_vid_btn != blank %}
+          {% assign item_is_addon_btn = true %}
+        {% endif %}
+        {% if cat == 'Insurance' and item_is_addon_btn == false %}
           {% assign hasInsuranceProduct = true %}
         {% endif %}
         {% if cat == 'Airport_Transfer' %}
@@ -685,6 +799,30 @@
       togglePriceBox(document.querySelector('[data-cart-total]'), isLoading);
     }
 
+    function getVisibleCartCount(cartData) {
+      if (!cartData) return 0;
+      if (!Array.isArray(cartData.items)) return parseInt(cartData.item_count, 10) || 0;
+      return cartData.items.reduce((sum, item) => {
+        const props = item.properties || {};
+        const isAddon = props._is_insurance_addon === '1' || Boolean(String(props._parent_variant_id || '').trim());
+        if (isAddon) return sum;
+        return sum + (parseInt(item.quantity, 10) || 0);
+      }, 0);
+    }
+
+    function applyVisibleCartBadge(cartData) {
+      if (!cartData || typeof cartData.item_count === 'undefined') return;
+      const visibleCount = getVisibleCartCount(cartData);
+      if (typeof window.updateCartBadge === 'function') {
+        window.updateCartBadge(visibleCount);
+      } else {
+        document.querySelectorAll('.header-cart-badge').forEach((badge) => {
+          badge.textContent = visibleCount;
+          badge.style.display = visibleCount > 0 ? 'inline-flex' : 'none';
+        });
+      }
+    }
+
     async function refreshCartSection() {
       const root = getCartRoot();
       if (!root) return;
@@ -705,23 +843,13 @@
       // tidak perlu di-execute (cuma data); akan dibaca via JSON.parse
       // saat smart checkout di-klik, jadi selalu fresh.
       root.replaceWith(newRoot);
+      syncCartAddonControls();
 
       // Sync header cart badge
       try {
         fetch('/cart.js?_=' + Date.now(), { cache: 'no-store' })
           .then((r) => r.json())
-          .then((c) => {
-            if (c && typeof c.item_count !== 'undefined') {
-              if (typeof window.updateCartBadge === 'function') {
-                window.updateCartBadge(c.item_count);
-              } else {
-                document.querySelectorAll('.header-cart-badge').forEach((badge) => {
-                  badge.textContent = c.item_count;
-                  badge.style.display = c.item_count > 0 ? 'inline-flex' : 'none';
-                });
-              }
-            }
-          })
+          .then((c) => applyVisibleCartBadge(c))
           .catch(() => {});
       } catch (_) {}
     }
@@ -754,16 +882,7 @@
 
         try {
           const cartData = await res.clone().json();
-          if (cartData && typeof cartData.item_count !== 'undefined') {
-            if (typeof window.updateCartBadge === 'function') {
-              window.updateCartBadge(cartData.item_count);
-            } else {
-              document.querySelectorAll('.header-cart-badge').forEach((badge) => {
-                badge.textContent = cartData.item_count;
-                badge.style.display = cartData.item_count > 0 ? 'inline-flex' : 'none';
-              });
-            }
-          }
+          applyVisibleCartBadge(cartData);
         } catch (_) {}
 
         await refreshCartSection();
@@ -887,6 +1006,176 @@
       }
     }
 
+    function getRawCartData() {
+      const root = getCartRoot();
+      if (!root) return [];
+      const dataEl = root.querySelector('script[type="application/json"][data-smart-checkout-data]');
+      if (!dataEl) return [];
+      try {
+        return JSON.parse(dataEl.textContent || '[]') || [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function getParentQtyForVariant(variantId) {
+      if (!variantId) return 0;
+      const root = getCartRoot();
+      if (!root) return 0;
+      return Array.from(root.querySelectorAll('[data-cart-item][data-is-addon="0"]'))
+        .filter((el) => String(el.getAttribute('data-variant-id') || '') === String(variantId))
+        .reduce((sum, el) => sum + (parseInt(el.getAttribute('data-qty') || '0', 10) || 0), 0);
+    }
+
+    function syncCartAddonControls() {
+      const root = getCartRoot();
+      if (!root) return;
+
+      root.querySelectorAll('[data-cart-item][data-is-addon="1"]').forEach((addonRow) => {
+        const line = parseInt(addonRow.getAttribute('data-line') || '0', 10);
+        const parentVid = addonRow.getAttribute('data-parent-variant-id') || '';
+        const addonQty = parseInt(addonRow.getAttribute('data-qty') || '1', 10) || 1;
+        const parentQty = getParentQtyForVariant(parentVid);
+        const plusBtn = root.querySelector(`button[data-qty="plus"][data-line="${line}"]`);
+        const input = root.querySelector(`input[data-qty-input][data-line="${line}"]`);
+
+        if (parentQty > 0) {
+          if (input) input.max = String(parentQty);
+          if (plusBtn) plusBtn.disabled = addonQty >= parentQty;
+        }
+      });
+    }
+
+    async function cartUpdateMultiple(updates, affectedLines = []) {
+      if (window.__cartBusy) return;
+      window.__cartBusy = true;
+      affectedLines.forEach((l) => {
+        setInlinePriceLoading(l, true);
+        setControlsDisabled(l, true);
+      });
+      setCartTotalLoading(true);
+
+      try {
+        const res = await fetch('{{ routes.cart_update_url }}.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ updates }),
+        });
+
+        if (!res.ok) {
+          let errText = '';
+          try { errText = await res.text(); } catch (_) {}
+          console.error('Cart update failed:', errText);
+          alert('Gagal update cart. Coba lagi ya.');
+          affectedLines.forEach((l) => {
+            setInlinePriceLoading(l, false);
+            setControlsDisabled(l, false);
+          });
+          setCartTotalLoading(false);
+          return;
+        }
+
+        try {
+          const cartData = await res.clone().json();
+          applyVisibleCartBadge(cartData);
+        } catch (_) {}
+
+        await refreshCartSection();
+      } catch (e) {
+        console.error(e);
+        alert('Terjadi error koneksi. Coba lagi ya.');
+        affectedLines.forEach((l) => {
+          setInlinePriceLoading(l, false);
+          setControlsDisabled(l, false);
+        });
+        setCartTotalLoading(false);
+      } finally {
+        window.__cartBusy = false;
+      }
+    }
+
+    async function cartUpdatePaired(line, quantity) {
+      const root = getCartRoot();
+      const row = root?.querySelector(`[data-cart-item][data-line="${line}"]`);
+      if (!row) return cartChange(line, quantity);
+
+      const isAddon = row.getAttribute('data-is-addon') === '1';
+      const category = (row.getAttribute('data-category') || '').trim();
+      const variantId = row.getAttribute('data-variant-id') || '';
+      const itemKey = row.getAttribute('data-key') || '';
+      const oldQty = parseInt(row.getAttribute('data-qty') || '1', 10) || 1;
+
+      if (isAddon) {
+        if (quantity === 0) return cartChange(line, 0);
+        const parentVid = row.getAttribute('data-parent-variant-id') || '';
+        const parentQty = getParentQtyForVariant(parentVid);
+        let nextQty = quantity;
+        if (parentQty > 0 && nextQty > parentQty) {
+          nextQty = parentQty;
+          const input = root.querySelector(`input[data-qty-input][data-line="${line}"]`);
+          if (input) input.value = nextQty;
+          syncMinusDisabled(line, nextQty);
+        }
+        return cartChange(line, nextQty);
+      }
+
+      if (category !== 'Insurance' || !itemKey || !variantId) {
+        return cartChange(line, quantity);
+      }
+
+      const addonSignature = String(row.getAttribute('data-addon-signature') || '');
+      const rawItems = getRawCartData();
+      const addonItems = rawItems.filter(
+        (item) =>
+          item.isAddon &&
+          String(item.parentVariantId || '') === String(variantId) &&
+          String(item.parentSignature || '') === addonSignature
+      );
+
+      if (!addonItems.length) {
+        return cartChange(line, quantity);
+      }
+
+      const otherParentQty = rawItems
+        .filter(
+          (item) =>
+            !item.isAddon &&
+            String(item.key || '') !== String(itemKey) &&
+            String(item.variantId || '') === String(variantId) &&
+            String(item.addonSignature || '') === addonSignature
+        )
+        .reduce((sum, item) => sum + (parseInt(item.quantity || '0', 10) || 0), 0);
+
+      const totalParentAfter = otherParentQty + quantity;
+      const updates = { [itemKey]: quantity };
+      const affectedLines = [line];
+
+      addonItems.forEach((addonItem) => {
+        const addonKey = addonItem.key || '';
+        const addonQty = parseInt(addonItem.quantity || '1', 10) || 1;
+        if (!addonKey) return;
+
+        let targetAddonQty = addonQty;
+        if (totalParentAfter <= 0) {
+          targetAddonQty = 0;
+        } else if (quantity > oldQty && addonQty === oldQty) {
+          targetAddonQty = totalParentAfter;
+        } else if (addonQty > totalParentAfter) {
+          targetAddonQty = totalParentAfter;
+        }
+
+        if (targetAddonQty !== addonQty) {
+          updates[addonKey] = targetAddonQty;
+        }
+      });
+
+      if (Object.keys(updates).length <= 1) {
+        return cartChange(line, quantity);
+      }
+
+      return cartUpdateMultiple(updates, affectedLines);
+    }
+
     function syncMinusDisabled(line, qty) {
       const minus = document.querySelector(`button[data-qty="minus"][data-line="${line}"]`);
       if (!minus) return;
@@ -916,15 +1205,22 @@
         if (isNaN(val) || val < 1) val = 1;
         if (type === 'plus') val += 1;
         if (type === 'minus') val = Math.max(1, val - 1);
+
+        const row = getCartRoot()?.querySelector(`[data-cart-item][data-line="${line}"]`);
+        if (row?.getAttribute('data-is-addon') === '1') {
+          const parentQty = getParentQtyForVariant(row.getAttribute('data-parent-variant-id') || '');
+          if (parentQty > 0 && val > parentQty) val = parentQty;
+        }
+
         if (input) input.value = val;
         syncMinusDisabled(line, val);
-        cartChange(line, val);
+        cartUpdatePaired(line, val);
         return;
       }
 
       if (btnRemove) {
         const line = parseInt(btnRemove.getAttribute('data-line'), 10);
-        cartChange(line, 0);
+        cartUpdatePaired(line, 0);
         return;
       }
 
@@ -962,9 +1258,14 @@
       const line = parseInt(input.getAttribute('data-line'), 10);
       let val = parseInt(input.value || '1', 10);
       if (isNaN(val) || val < 1) val = 1;
+      const row = root.querySelector(`[data-cart-item][data-line="${line}"]`);
+      if (row?.getAttribute('data-is-addon') === '1') {
+        const parentQty = getParentQtyForVariant(row.getAttribute('data-parent-variant-id') || '');
+        if (parentQty > 0 && val > parentQty) val = parentQty;
+      }
       input.value = val;
       syncMinusDisabled(line, val);
-      cartChange(line, val);
+      cartUpdatePaired(line, val);
     });
 
     // Init sync minus button on first load
@@ -976,6 +1277,7 @@
         input.value = val;
         syncMinusDisabled(line, val);
       });
+      syncCartAddonControls();
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initSync);
@@ -1015,24 +1317,80 @@
       purgeBusy = true;
 
       try {
-        const nodes = Array.from(document.querySelectorAll('[data-cart-item][data-line][data-category]'));
-        if (!nodes.length) return;
+        const root = document.querySelector('[data-cart-section]');
+        const dataEl = root?.querySelector('script[type="application/json"][data-smart-checkout-data]');
+        let rawItems = [];
+        if (dataEl) {
+          try {
+            rawItems = JSON.parse(dataEl.textContent || '[]') || [];
+          } catch (_) {
+            rawItems = [];
+          }
+        }
 
-        const linesToRemove = nodes
-          .map((el) => {
-            const cat = (el.getAttribute('data-category') || '').trim();
-            const line = parseInt(el.getAttribute('data-line') || '0', 10);
-            if (!line || !cat) return null;
-            if (!BLOCKED.has(cat)) return null;
-            return line;
-          })
-          .filter(Boolean);
+        if (!rawItems.length) {
+          const nodes = Array.from(document.querySelectorAll('[data-cart-item][data-line][data-category]'));
+          if (!nodes.length) return;
+          rawItems = nodes.map((el) => ({
+            category: (el.getAttribute('data-category') || '').trim(),
+            line: parseInt(el.getAttribute('data-line') || '0', 10),
+            key: (el.getAttribute('data-key') || '').trim(),
+            variantId: String(el.getAttribute('data-variant-id') || '').trim(),
+            isAddon: el.getAttribute('data-is-addon') === '1',
+            parentVariantId: String(el.getAttribute('data-parent-variant-id') || '').trim(),
+          }));
+        }
 
-        if (!linesToRemove.length) return;
-        linesToRemove.sort((a, b) => b - a);
+        const activeParentBundles = new Set(
+          rawItems
+            .filter((item) => !item.isAddon)
+            .map((item) => {
+              const vid = String(item.variantId || '').trim();
+              const sig = String(item.addonSignature || '').trim();
+              return vid ? `${vid}::${sig}` : '';
+            })
+            .filter(Boolean)
+        );
 
-        for (const line of linesToRemove) {
-          await removeLineSilent(line);
+        const updates = {};
+        const fallbackLines = [];
+
+        rawItems.forEach((item) => {
+          const cat = String(item.category || '').trim();
+          const line = parseInt(item.line || '0', 10);
+          const key = String(item.key || '').trim();
+          const isAddon = Boolean(item.isAddon);
+          const parentVid = String(item.parentVariantId || '').trim();
+          const parentSig = String(item.parentSignature || '').trim();
+
+          const isBlocked = Boolean(cat && BLOCKED.has(cat));
+          const isOrphanAddon = isAddon && (!parentVid || !activeParentBundles.has(`${parentVid}::${parentSig}`));
+
+          if (!isBlocked && !isOrphanAddon) return;
+
+          if (key) {
+            updates[key] = 0;
+          } else if (line) {
+            fallbackLines.push(line);
+          }
+        });
+
+        const hasKeyUpdates = Object.keys(updates).length > 0;
+        if (!hasKeyUpdates && !fallbackLines.length) return;
+
+        if (hasKeyUpdates) {
+          await fetch('{{ routes.cart_update_url }}.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ updates }),
+          });
+        }
+
+        if (fallbackLines.length) {
+          fallbackLines.sort((a, b) => b - a);
+          for (const line of fallbackLines) {
+            await removeLineSilent(line);
+          }
         }
 
         if (typeof window.refreshCartSection === 'function') {
@@ -1150,21 +1508,92 @@
       return '';
     }
 
+    function buildNormalizedProductItems(rawItems) {
+      const mainItems = [];
+      const insuranceByVariantId = new Map();
+      const addonRows = [];
+
+      (rawItems || []).forEach((item) => {
+        if (item.isAddon) {
+          addonRows.push(item);
+          return;
+        }
+
+        if (item.category === 'Insurance') {
+          const vidKey = String(item.variantId);
+          if (insuranceByVariantId.has(vidKey)) {
+            const existing = insuranceByVariantId.get(vidKey);
+            existing.quantity = (parseInt(existing.quantity, 10) || 0) + (parseInt(item.quantity, 10) || 0);
+            return;
+          }
+          const insuranceItem = {
+            productTitle: item.productTitle,
+            category: item.category,
+            variantType: item.variantType,
+            variantId: item.variantId,
+            variantTitle: item.variantTitle,
+            quantity: item.quantity,
+            variantCoverage: item.variantCoverage,
+            defaultPurpose: item.defaultPurpose,
+            addonItems: []
+          };
+          insuranceByVariantId.set(vidKey, insuranceItem);
+          mainItems.push(insuranceItem);
+          return;
+        }
+
+        mainItems.push({
+          productTitle: item.productTitle,
+          category: item.category,
+          variantType: item.variantType,
+          variantId: item.variantId,
+          variantTitle: item.variantTitle,
+          quantity: item.quantity,
+          variantCoverage: item.variantCoverage,
+          defaultPurpose: item.defaultPurpose
+        });
+      });
+
+      addonRows.forEach((addon) => {
+        const parentItem = insuranceByVariantId.get(String(addon.parentVariantId || ''));
+        if (!parentItem) return;
+
+        const existingAddon = parentItem.addonItems.find(
+          (a) => String(a.variantId) === String(addon.variantId)
+        );
+        if (existingAddon) {
+          existingAddon.quantity = (parseInt(existingAddon.quantity, 10) || 0) + (parseInt(addon.quantity, 10) || 0);
+        } else {
+          parentItem.addonItems.push({
+            productTitle: addon.productTitle,
+            variantId: addon.variantId,
+            variantTitle: addon.variantTitle,
+            quantity: addon.quantity,
+            option1: addon.option1 || '',
+            option2: addon.option2 || '',
+            option3: addon.option3 || ''
+          });
+        }
+      });
+
+      return mainItems;
+    }
+
     function readSmartCheckoutData() {
       const root = document.querySelector('[data-cart-section]');
       if (!root) return { items: [], loggedIn: false };
       const dataEl = root.querySelector('script[type="application/json"][data-smart-checkout-data]');
-      let items = [];
+      let rawItems = [];
       if (dataEl) {
         try {
-          items = JSON.parse(dataEl.textContent || '[]') || [];
+          rawItems = JSON.parse(dataEl.textContent || '[]') || [];
         } catch (e) {
           console.warn('Failed to parse smart checkout data:', e);
-          items = [];
+          rawItems = [];
         }
       }
       const loggedIn = root.getAttribute('data-customer-logged-in') === '1';
-      return { items, loggedIn };
+      return { items: buildNormalizedProductItems(rawItems), loggedIn };
     }
 
     async function handleSmartCheckout(btn) {

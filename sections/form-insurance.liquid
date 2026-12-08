@@ -2149,16 +2149,25 @@
         // ✅ TAMBAHAN BARU: add addon items ke cart
         if (product.addonItems && product.addonItems.length > 0) {
           for (const addon of product.addonItems) {
+            const addonBody = {
+              id: Number(addon.variantId) || addon.variantId,
+              quantity: Number(addon.quantity) || product.quantity,
+              attributes: {
+                'Add On For': product.variantTitle || product.productTitle,
+              },
+            };
+            if (product.category === 'Insurance') {
+              addonBody.properties = {
+                'Add On For': product.variantTitle || product.productTitle,
+                '_parent_variant_id': String(product.variantId),
+                '_is_insurance_addon': '1',
+                '_addon_label': addon.variantTitle || addon.productTitle || '',
+              };
+            }
             await fetch('/cart/add.js', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                id: addon.variantId,
-                quantity: product.quantity,
-                attributes: {
-                  'Add On For': product.variantTitle || product.productTitle,
-                },
-              }),
+              body: JSON.stringify(addonBody),
             });
           }
         }

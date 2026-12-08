@@ -1299,10 +1299,19 @@
         if (Array.isArray(product.addonItems)) {
           for (const addon of product.addonItems) {
             if (addon.variantId && addon.quantity) {
+              const addonBody = { id: addon.variantId, quantity: addon.quantity };
+              if (product.category === 'Insurance') {
+                addonBody.properties = {
+                  'Add On For': product.variantTitle || product.productTitle,
+                  '_parent_variant_id': String(product.variantId),
+                  '_is_insurance_addon': '1',
+                  '_addon_label': addon.variantTitle || addon.productTitle || '',
+                };
+              }
               await fetch('/cart/add.js', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: addon.variantId, quantity: addon.quantity }),
+                body: JSON.stringify(addonBody),
               });
             }
           }

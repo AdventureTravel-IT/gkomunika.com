@@ -633,6 +633,14 @@
     }
   </style>
 
+  {% assign visible_cart_count = 0 %}
+  {% for cart_item in cart.items %}
+    {% assign cart_item_parent_vid = cart_item.properties._parent_variant_id | default: '' | strip %}
+    {% unless cart_item.properties._is_insurance_addon == '1' or cart_item_parent_vid != blank %}
+      {% assign visible_cart_count = visible_cart_count | plus: cart_item.quantity %}
+    {% endunless %}
+  {% endfor %}
+
   <header class="site-header">
     <div class="header-inner">
       <!-- LEFT -->
@@ -697,8 +705,8 @@
             <span
               class="header-cart-badge"
               data-header-cart-badge
-              style="{% if cart.item_count == 0 %}display: none;{% else %}display: inline-flex;{% endif %}">
-              {{- cart.item_count -}}
+              style="{% if visible_cart_count == 0 %}display: none;{% else %}display: inline-flex;{% endif %}">
+              {{- visible_cart_count -}}
             </span>
           </span>
         </a>
@@ -946,8 +954,8 @@
                   <span
                     class="header-cart-badge"
                     data-header-cart-badge
-                    style="{% if cart.item_count == 0 %}display: none;{% else %}display: inline-flex;{% endif %}">
-                    {{- cart.item_count -}}
+                    style="{% if visible_cart_count == 0 %}display: none;{% else %}display: inline-flex;{% endif %}">
+                    {{- visible_cart_count -}}
                   </span>
                 </span>
                 <span class="nav-item-label">Cart</span>

@@ -1,0 +1,487 @@
+{%- assign current_lang = localization.language.iso_code | default: request.locale.iso_code | downcase -%}
+{%- assign is_en = true -%}
+{%- if current_lang contains 'id' or request.locale.root_url contains '/id' or routes.root_url contains '/id' or request.path contains '/id' -%}
+  {%- assign is_en = false -%}
+{%- endif -%}
+
+{%- assign whatsapp_url = section.settings.whatsapp_url | default: 'https://wa.me/628986454071' -%}
+{%- assign refund_policy_url = section.settings.refund_policy_url | default: '/pages/refund-policy' -%}
+{%- unless is_en -%}
+  {%- if refund_policy_url == '/pages/refund-policy' -%}
+    {%- assign refund_policy_url = '/id/pages/refund-policy' -%}
+  {%- endif -%}
+{%- endunless -%}
+
+{%- assign faq_categories = 'general:5,esim:8,gsim:5,sim:4,orders:5,insurance:3' | split: ',' -%}
+
+<style>
+  .gkfaq {
+    --gkfaq-blue: #005496;
+    --gkfaq-cyan: #00ADEE;
+    --gkfaq-ink: #222120;
+    --gkfaq-mute: #555B62;
+    --gkfaq-bg: #F2F9FE;
+    --gkfaq-line: #D6E6F2;
+    font-family: 'Gotham', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    color: var(--gkfaq-ink);
+    background: var(--gkfaq-bg);
+    padding: 56px 24px;
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .gkfaq *,
+  .gkfaq *::before,
+  .gkfaq *::after {
+    box-sizing: border-box;
+  }
+  .gkfaq-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .gkfaq-title {
+    margin: 0 0 16px;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.2;
+    color: var(--gkfaq-blue);
+  }
+  .gkfaq-sub {
+    margin: 0;
+    font-size: 16px;
+    color: var(--gkfaq-mute);
+    text-align: justify;
+  }
+  .gkfaq-cats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .gkfaq-cat {
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 84, 149, 0.08);
+    transition: border-color 0.2s;
+  }
+  .gkfaq-cat.gkfaq-open {
+    border-color: var(--gkfaq-cyan);
+  }
+  .gkfaq-ch,
+  .gkfaq-q {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .gkfaq-cbtn,
+  .gkfaq-qbtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: none;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    color: var(--gkfaq-ink);
+  }
+  .gkfaq-cbtn {
+    min-height: 76px;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--gkfaq-blue);
+  }
+  .gkfaq-qbtn {
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .gkfaq-cbtn:focus-visible,
+  .gkfaq-qbtn:focus-visible {
+    outline: 3px solid var(--gkfaq-cyan);
+    outline-offset: -3px;
+  }
+  .gkfaq-chev {
+    flex: 0 0 24px;
+    color: var(--gkfaq-blue);
+    transition: transform 0.25s;
+  }
+  .gkfaq-open > h2 .gkfaq-chev,
+  .gkfaq-open > h3 .gkfaq-chev {
+    transform: rotate(180deg);
+  }
+  .gkfaq-pane {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .gkfaq-open > .gkfaq-pane {
+    grid-template-rows: 1fr;
+  }
+  .gkfaq-pane-in {
+    overflow: hidden;
+  }
+  .gkfaq-list {
+    padding: 0 8px 8px;
+    border-top: 0;
+  }
+  .gkfaq-list::before {
+    content: "";
+    display: block;
+    height: 1px;
+    background: var(--gkfaq-line);
+    margin: 0 16px 8px;
+  }
+  .gkfaq-item {
+    border-radius: 12px;
+    position: relative;
+  }
+  .gkfaq-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0;
+    height: 1px;
+    background: var(--gkfaq-line);
+  }
+  .gkfaq-item.gkfaq-open {
+    background: var(--gkfaq-bg);
+  }
+  .gkfaq-item.gkfaq-open::after {
+    display: none;
+  }
+  .gkfaq-a {
+    padding: 0 16px 20px;
+    color: var(--gkfaq-mute);
+  }
+  .gkfaq-a p {
+    margin: 0 0 8px;
+  }
+  .gkfaq-a p:last-child {
+    margin-bottom: 0;
+  }
+  .gkfaq-a ol,
+  .gkfaq-a ul {
+    margin: 0 0 8px;
+    padding-left: 24px;
+  }
+  .gkfaq-a ol {
+    list-style: decimal;
+  }
+  .gkfaq-a ul {
+    list-style: disc;
+  }
+  .gkfaq-a li {
+    margin-bottom: 4px;
+  }
+  .gkfaq-foot {
+    margin: 24px 0 0;
+    font-size: 16px;
+    color: var(--gkfaq-mute);
+  }
+  .gkfaq-wa,
+  .gkfaq-link {
+    color: var(--gkfaq-blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .gkfaq-wa:hover,
+  .gkfaq-link:hover {
+    color: var(--gkfaq-cyan);
+  }
+  .gkfaq-wa:focus-visible,
+  .gkfaq-link:focus-visible {
+    outline: 3px solid var(--gkfaq-cyan);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @media (min-width: 900px) {
+    .gkfaq {
+      padding: 88px 40px;
+    }
+    .gkfaq-title {
+      font-size: 44px;
+    }
+    .gkfaq-cbtn {
+      font-size: 20px;
+    }
+    .gkfaq-qbtn {
+      font-size: 17px;
+    }
+    .gkfaq-intro {
+      margin-bottom: 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gkfaq * {
+      transition: none !important;
+    }
+  }
+</style>
+
+<section class="gkfaq" id="gkfaq" lang="{% if is_en %}en{% else %}id{% endif %}" aria-labelledby="gkfaq-title">
+  <div class="gkfaq-wrap">
+    <div class="gkfaq-intro">
+      <h1 class="gkfaq-title" id="gkfaq-title">{{ 'faq_page.title' | t }}</h1>
+      <p class="gkfaq-sub">{{ 'faq_page.subtitle' | t }}</p>
+    </div>
+    <div>
+      <div class="gkfaq-cats">
+        {%- for cat_entry in faq_categories -%}
+          {%- assign cat_parts = cat_entry | split: ':' -%}
+          {%- assign cat_key = cat_parts[0] -%}
+          {%- assign cat_count = cat_parts[1] | plus: 0 -%}
+          {%- assign cat_last = cat_count | minus: 1 -%}
+          {%- assign cat_title_key = 'faq_page.cat_' | append: cat_key -%}
+          <div class="gkfaq-cat">
+            <h2 class="gkfaq-ch">
+              <button
+                class="gkfaq-cbtn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="gkfaq-c-{{ cat_key }}"
+                id="gkfaq-cb-{{ cat_key }}"
+              >
+                <span>{{ cat_title_key | t }}</span>
+                <svg class="gkfaq-chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </h2>
+            <div class="gkfaq-pane" id="gkfaq-c-{{ cat_key }}" hidden="until-found">
+              <div class="gkfaq-pane-in">
+                <div class="gkfaq-list">
+                  {%- for i in (0..cat_last) -%}
+                    {%- assign q_key = 'faq_page.' | append: cat_key | append: '_' | append: i | append: '_q' -%}
+                    {%- assign a_key = 'faq_page.' | append: cat_key | append: '_' | append: i | append: '_a_html' -%}
+                    <div class="gkfaq-item">
+                      <h3 class="gkfaq-q">
+                        <button
+                          class="gkfaq-qbtn"
+                          type="button"
+                          aria-expanded="false"
+                          aria-controls="gkfaq-a-{{ cat_key }}-{{ i }}"
+                          id="gkfaq-qb-{{ cat_key }}-{{ i }}"
+                        >
+                          <span>{{ q_key | t }}</span>
+                          <svg class="gkfaq-chev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </button>
+                      </h3>
+                      <div class="gkfaq-pane" id="gkfaq-a-{{ cat_key }}-{{ i }}" hidden="until-found">
+                        <div class="gkfaq-pane-in">
+                          <div class="gkfaq-a">
+                            {{ a_key | t: refund_url: refund_policy_url }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <p class="gkfaq-foot">{{ 'faq_page.footer_html' | t: whatsapp_url: whatsapp_url }}</p>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- assign is_first_ld = true -%}
+      {%- for cat_entry in faq_categories -%}
+        {%- assign cat_parts = cat_entry | split: ':' -%}
+        {%- assign cat_key = cat_parts[0] -%}
+        {%- assign cat_count = cat_parts[1] | plus: 0 -%}
+        {%- assign cat_last = cat_count | minus: 1 -%}
+        {%- for i in (0..cat_last) -%}
+          {%- assign q_key = 'faq_page.' | append: cat_key | append: '_' | append: i | append: '_q' -%}
+          {%- assign a_key = 'faq_page.' | append: cat_key | append: '_' | append: i | append: '_a_html' -%}
+          {%- assign q_ld = q_key | t -%}
+          {%- assign a_raw = a_key | t: refund_url: refund_policy_url -%}
+          {%- assign a_ld = a_raw | replace: '</p>', ' ' | replace: '</li>', ' ' | strip_html | strip_newlines | split: ' ' | join: ' ' -%}
+          {%- unless is_first_ld -%},{%- endunless -%}
+          {%- assign is_first_ld = false -%}
+          {
+            "@type": "Question",
+            "name": {{ q_ld | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ a_ld | json }}
+            }
+          }
+        {%- endfor -%}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+<script>
+  (function () {
+    var root = document.getElementById('gkfaq');
+    if (!root) return;
+
+    var supportsUntilFound = 'onbeforematch' in HTMLElement.prototype;
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var allPanes = root.querySelectorAll('.gkfaq-pane');
+
+    if (!supportsUntilFound) {
+      for (var p = 0; p < allPanes.length; p++) {
+        allPanes[p].removeAttribute('hidden');
+        allPanes[p].inert = true;
+      }
+    }
+
+    function getDirectPane(item) {
+      return item.querySelector(':scope > .gkfaq-pane');
+    }
+
+    function getDirectButton(item) {
+      return item.querySelector(':scope > h2 > button, :scope > h3 > button');
+    }
+
+    function clearTransitionHandler(pane) {
+      if (pane._gkfaqEnd) {
+        pane.removeEventListener('transitionend', pane._gkfaqEnd);
+        pane._gkfaqEnd = null;
+      }
+    }
+
+    function closeItem(item) {
+      var btn = getDirectButton(item);
+      var pane = getDirectPane(item);
+      item.classList.remove('gkfaq-open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (!pane) return;
+
+      clearTransitionHandler(pane);
+
+      if (!supportsUntilFound) {
+        pane.inert = true;
+        return;
+      }
+
+      if (reducedMotion) {
+        pane.hidden = 'until-found';
+        return;
+      }
+
+      pane._gkfaqEnd = function (ev) {
+        if (ev.target !== pane || ev.propertyName !== 'grid-template-rows') return;
+        clearTransitionHandler(pane);
+        if (!item.classList.contains('gkfaq-open')) {
+          pane.hidden = 'until-found';
+        }
+      };
+      pane.addEventListener('transitionend', pane._gkfaqEnd);
+    }
+
+    function openItem(item, skipAnimation) {
+      var btn = getDirectButton(item);
+      var pane = getDirectPane(item);
+      if (pane) {
+        clearTransitionHandler(pane);
+        if (supportsUntilFound) {
+          pane.removeAttribute('hidden');
+        } else {
+          pane.inert = false;
+        }
+      }
+      if (!skipAnimation && pane && supportsUntilFound) {
+        void pane.offsetHeight;
+      }
+      item.classList.add('gkfaq-open');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+    }
+
+    function toggle(item, scope, open, skipAnimation) {
+      var siblings = scope.querySelectorAll(':scope > .gkfaq-open');
+      for (var i = 0; i < siblings.length; i++) {
+        if (siblings[i] !== item) {
+          closeItem(siblings[i]);
+        }
+      }
+      if (open) {
+        openItem(item, skipAnimation);
+      } else {
+        closeItem(item);
+      }
+    }
+
+    var cats = root.querySelector('.gkfaq-cats');
+
+    [].slice.call(root.querySelectorAll('.gkfaq-cbtn')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var cat = b.closest('.gkfaq-cat');
+        toggle(cat, cats, !cat.classList.contains('gkfaq-open'), false);
+      });
+    });
+
+    [].slice.call(root.querySelectorAll('.gkfaq-qbtn')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var item = b.closest('.gkfaq-item');
+        toggle(item, item.parentNode, !item.classList.contains('gkfaq-open'), false);
+      });
+    });
+
+    if (supportsUntilFound) {
+      root.addEventListener('beforematch', function (e) {
+        var pane = e.target.closest('.gkfaq-pane');
+        if (!pane) return;
+        var item = pane.closest('.gkfaq-item');
+        var cat = pane.closest('.gkfaq-cat');
+        if (cat && !cat.classList.contains('gkfaq-open')) {
+          toggle(cat, cats, true, true);
+        }
+        if (item && !item.classList.contains('gkfaq-open')) {
+          toggle(item, item.parentNode, true, true);
+        }
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "url",
+      "id": "whatsapp_url",
+      "label": "WhatsApp Support URL"
+    },
+    {
+      "type": "url",
+      "id": "refund_policy_url",
+      "label": "Refund Policy URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Page"
+    }
+  ]
+}
+{% endschema %}

@@ -144,11 +144,6 @@
     },
     "content_for_index": [],
     "blocks": {
-      "15796953133730294439": {
-        "type": "shopify://apps/growave-loyalty-wishlist/blocks/block.embed.socialshopwave-helper/b3d2efbe-110a-4e27-84a8-1f2ed63996a4",
-        "disabled": false,
-        "settings": {}
-      },
       "776302416715791028": {
         "type": "shopify://apps/bucks/blocks/app-embed/4f0a9b06-9da4-4a49-b378-2de9d23a3af3",
         "disabled": false,
@@ -175,6 +170,11 @@
         "settings": {
           "widget_type": "review-widget"
         }
+      },
+      "11242429557760608184": {
+        "type": "shopify://apps/referrly/blocks/main-app-embed/75b5ccd5-af90-4f81-ab89-2c28499171fd",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {

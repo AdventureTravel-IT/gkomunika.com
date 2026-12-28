@@ -10,7 +10,476 @@
     },
     "landing_page_esim_thailand_main": {
       "type": "landing-page-esim-thailand",
-      "settings": {}
+      "settings": {
+        "hero_image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Thai_Longtail_Boats_Beneath_Limestone_Karsts.png?v=1798009941",
+        "hero_image_alt": "Perahu longtail di pantai Thailand dengan tebing karst batu kapur dan laut berwarna toska",
+        "compat_text_desktop": "Cek HP yang support eSIM",
+        "compat_text_mobile": "Cek HP support",
+        "compat_url": "#gkth-cek-hp",
+        "hero_highlight": "eSIM",
+        "hero_title": "Thailand",
+        "hero_subtitle": "Internet Praktis untuk Traveling Tanpa Ganti SIM Card",
+        "intro_paragraph_1": "Berburu street food di Bangkok, belanja di night market, hingga menikmati pantai di Phuket? Tetap online selama liburan tanpa ribet ganti SIM Card!",
+        "intro_paragraph_2": "eSIM Thailand dari Global Komunika menyediakan internet 4G/5G dengan pilihan paket mulai <span class=\"gkth-price-val\" data-gkth-handle=\"esim-thailand\" data-gkth-fallback=\"39000\">Rp39.000</span> dan masa aktif 3–30 hari. QR Code dikirim ke email setelah pembayaran, praktis disiapkan sebelum berangkat.",
+        "hero_cta_label": "Pilih paket eSIM Thailand",
+        "hero_cta_url": "#gkth-paket",
+        "hero_note": "QR code dikirim ke email setelah pembayaran",
+        "paket_title": "Pilih Paket Internet Thailand Sesuai Gaya Travelingmu",
+        "paket_lead": "Cek harga eSIM Thailand dan pilih paket data sesuai durasi perjalanan serta kebutuhan internet kamu",
+        "paket_group_label": "eSIM",
+        "gsim_heading": "gSim!",
+        "gsim_description": "Aktivasi sekali, bisa top up kapan saja, dan tetap terkoneksi saat transit. Satu gSim! untuk berbagai perjalanan!",
+        "compare_title": "eSIM atau SIM Card, atau gSim! Mana Yang Lebih Cocok?",
+        "compare_col_criteria": "Kriteria",
+        "compare_col_esim": "eSIM",
+        "compare_col_gsim": "gSim!",
+        "compare_col_sim": "SIM Card",
+        "compare_note": "*Cek informasi coverage pada halaman produk",
+        "hp_title": "Cara Cek HP Support eSIM Sebelum Membeli eSIM Thailand",
+        "hp_lead": "3 cara mudah untuk mengetahui apakah HP kamu mendukung penggunaan eSIM.",
+        "alt_title": "HP Tidak Mendukung eSIM?",
+        "alt_body": "Jika HP kamu belum mendukung eSIM, jangan khawatir! Global Komunika juga menyediakan SIM Card Thailand mulai dari Rp59.000 sebagai alternatif agar kamu tetap terhubung selama perjalanan.",
+        "alt_btn_label": "Cek SIM Card Thailand",
+        "sim_card_url": "https://gkomunika.com/products/sim-card-asia-10-countries",
+        "act_title": "Cara Aktivasi eSIM Thailand",
+        "act_lead": "Ikuti 3 langkah berikut agar eSIM siap digunakan selama perjalanan ke Thailand.",
+        "activation_note": "Khusus paket eSIM Thailand, scan QR code setelah kamu tiba di Thailand. Masa aktif dihitung sejak QR di-scan.",
+        "why_title": "Mengapa Membeli eSIM Thailand di Global Komunika?",
+        "show_testimonials": true,
+        "review_title": "Testimoni Pelanggan eSIM Thailand Global Komunika",
+        "review_autoscroll_ms": 2000,
+        "faq_title": "FAQ eSIM Thailand",
+        "final_title": "Mau liburan ke Thailand tanpa khawatir kehabisan koneksi internet?",
+        "final_body": "Siapkan eSIM Thailand dari Global Komunika sebelum berangkat!",
+        "final_btn_label": "Pilih paket eSIM Thailand",
+        "final_btn_url": "#gkth-paket"
+      },
+      "blocks": {
+        "hero_chip_1": {
+          "type": "hero_chip",
+          "settings": {
+            "icon": "wifi",
+            "prefix_text": "",
+            "text": "4G/5G",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
+          }
+        },
+        "hero_chip_2": {
+          "type": "hero_chip",
+          "settings": {
+            "icon": "tag",
+            "prefix_text": "Mulai ",
+            "text": "",
+            "use_live_price": true,
+            "price_handle": "esim-thailand",
+            "price_fallback": 39000,
+            "price_text": "Rp39.000"
+          }
+        },
+        "hero_chip_3": {
+          "type": "hero_chip",
+          "settings": {
+            "icon": "cal",
+            "prefix_text": "",
+            "text": "Masa aktif 3–30 hari",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
+          }
+        },
+        "package_card_1": {
+          "type": "package_card",
+          "settings": {
+            "placement": "slider",
+            "tag": "eSIM",
+            "title": "Thailand",
+            "coverage": "1 negara",
+            "flag_1": "th",
+            "flag_2": "",
+            "flag_3": "",
+            "flag_4": "",
+            "flag_more_label": "",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-thailand",
+            "price_fallback": 39000,
+            "price_text": "Rp39.000",
+            "button_url": "https://gkomunika.com/products/esim-thailand",
+            "button_label": "Lihat paket"
+          }
+        },
+        "package_card_2": {
+          "type": "package_card",
+          "settings": {
+            "placement": "slider",
+            "tag": "eSIM",
+            "title": "Thailand Singapore Malaysia",
+            "coverage": "3 negara",
+            "flag_1": "th",
+            "flag_2": "sg",
+            "flag_3": "my",
+            "flag_4": "",
+            "flag_more_label": "",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-singapore-malaysia-thailand-indonesia",
+            "price_fallback": 49000,
+            "price_text": "Rp49.000",
+            "button_url": "https://gkomunika.com/products/esim-singapore-malaysia-thailand-indonesia",
+            "button_label": "Lihat paket"
+          }
+        },
+        "package_card_3": {
+          "type": "package_card",
+          "settings": {
+            "placement": "slider",
+            "tag": "eSIM",
+            "title": "Thailand Singapore Malaysia Vietnam",
+            "coverage": "4 negara",
+            "flag_1": "th",
+            "flag_2": "sg",
+            "flag_3": "my",
+            "flag_4": "vn",
+            "flag_more_label": "",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-singapore-malaysia-thailand-vietnam-indonesia",
+            "price_fallback": 49000,
+            "price_text": "Rp49.000",
+            "button_url": "https://gkomunika.com/products/esim-singapore-malaysia-thailand-vietnam-indonesia",
+            "button_label": "Lihat paket"
+          }
+        },
+        "package_card_4": {
+          "type": "package_card",
+          "settings": {
+            "placement": "gsim",
+            "tag": "eSIM",
+            "title": "gSim! Asia",
+            "coverage": "10 negara",
+            "flag_1": "th",
+            "flag_2": "jp",
+            "flag_3": "kr",
+            "flag_4": "",
+            "flag_more_label": "+7",
+            "price_prefix": "Mulai dari",
+            "handle": "gsim-asia",
+            "price_fallback": 59000,
+            "price_text": "Rp59.000",
+            "button_url": "https://gkomunika.com/products/gsim-asia",
+            "button_label": "Lihat gSim! Asia"
+          }
+        },
+        "comparison_row_1": {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Cara pasang",
+            "esim_text": "Scan QR code",
+            "esim_positive": true,
+            "gsim_text": "Scan QR code",
+            "gsim_positive": true
+          }
+        },
+        "comparison_row_2": {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Aktivasi",
+            "esim_text": "Setiap membeli eSIM baru",
+            "esim_positive": true,
+            "gsim_text": "1x Aktivasi",
+            "gsim_positive": true
+          }
+        },
+        "comparison_row_3": {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Top Up Kuota",
+            "esim_text": "Tidak Bisa*",
+            "esim_positive": true,
+            "gsim_text": "Bisa",
+            "gsim_positive": true
+          }
+        },
+        "comparison_row_4": {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Negara Transit",
+            "esim_text": "Tidak mengcover",
+            "esim_positive": true,
+            "gsim_text": "Mengcover negara transit*",
+            "gsim_positive": true
+          }
+        },
+        "hp_check_1": {
+          "type": "hp_check",
+          "settings": {
+            "icon": "android",
+            "title": "Android",
+            "path": "Pengaturan > Koneksi > Pengelola SIM > Tambah eSIM",
+            "result": "Jika opsi tersebut tersedia, HP kamu mendukung fitur eSIM."
+          }
+        },
+        "hp_check_2": {
+          "type": "hp_check",
+          "settings": {
+            "icon": "ios",
+            "title": "iPhone",
+            "path": "Pengaturan > Seluler > Tambah eSIM",
+            "result": "Jika tersedia, iPhone kamu mendukung teknologi eSIM."
+          }
+        },
+        "hp_check_3": {
+          "type": "hp_check",
+          "settings": {
+            "icon": "hash",
+            "title": "*#06#",
+            "path": "",
+            "result": "Ketik *#06#. Jika muncul nomor EID (Embedded Identity Document), berarti perangkat kamu mendukung penggunaan eSIM."
+          }
+        },
+        "activation_step_1": {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Scan QR Code eSIM",
+            "body": "Buka menu Pengaturan di smartphone, lalu pilih Tambah eSIM. Pindai QR Code yang dikirimkan ke email kamu dan ikuti petunjuk hingga proses instalasi selesai."
+          }
+        },
+        "activation_step_2": {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Aktifkan Data Roaming",
+            "body": "Setelah eSIM berhasil ditambahkan, aktifkan Data Roaming pada profil eSIM dan atur eSIM sebagai sumber Data Seluler di pengaturan smartphone."
+          }
+        },
+        "activation_step_3": {
+          "type": "activation_step",
+          "settings": {
+            "is_done": true,
+            "title": "Selesai! eSIM Siap Digunakan",
+            "body": "Setelah tiba di Thailand dan smartphone terhubung ke jaringan yang didukung, eSIM siap digunakan untuk mengakses internet, membuka Google Maps, WhatsApp, dan berbagai aplikasi lainnya."
+          }
+        },
+        "why_item_1": {
+          "type": "why_item",
+          "settings": {
+            "badge": "2016",
+            "title": "Global Komunika Pelopor eSIM Sejak 2016",
+            "body": "Koneksi andal di 150+ negara, didukung pengalaman satu dekade lebih"
+          }
+        },
+        "why_item_2": {
+          "type": "why_item",
+          "settings": {
+            "badge": "500.000+",
+            "title": "Lebih dari 500.000 eSIM terjual sejak 2016",
+            "body": "Dipercaya oleh para traveler untuk tetap terhubung ke mana pun perjalanan membawa mereka."
+          }
+        },
+        "why_item_3": {
+          "type": "why_item",
+          "settings": {
+            "badge": "100%",
+            "title": "Garansi Aktivasi 100%",
+            "body": "Aktivasi mudah, koneksi andal, dan harga bersaing untuk perjalanan tanpa khawatir."
+          }
+        },
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Langsung dipakai begitu tiba di Don Mueang. Lancar dan stabil selama 7 hari di 3 kota berbeda",
+            "author": "G***n",
+            "trip": "Paket 8 Hari, 15GB"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Puas bgt! Admin fast response, cara aktifkannya mudah bahkan bagi yang gaptek. Sampai Thai lgsg aktif tanpa harus ganti fisik simcard. Recommended! Next ke KN pake lagi e-SIM dari sini insyaAllah",
+            "author": "D***a",
+            "trip": "Paket 8 Hari, 15GB"
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Respon cepat dan sangat membantu saat sy butuh dadakan. Signal bagus dan gampang meng aktifkan nya. Akan beli dari sini selalu ke negara mana pun. Makasih bantuan nya",
+            "author": "Yuli",
+            "trip": "Paket 8 Hari, 15GB"
+          }
+        },
+        "testimonial_4": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Selalu langganan disini. Kode QR dikirim secepat kilat. Jaringan 5G di Singapore dan Thailand. Recommended seller.",
+            "author": "g*****a",
+            "trip": "Paket 5 Hari, 3GB"
+          }
+        },
+        "testimonial_5": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Repeat order eSim Global komunika. Pemakaian mudah dan koneksi bagus. 5 hari dithailand dan 1 hari disingapore jaringan lancar",
+            "author": "rouzaliyana",
+            "trip": "Paket 10 Hari, 20GB"
+          }
+        },
+        "testimonial_6": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Tokcer lagi! Sudah yg kedua kalinya beli dari sini. Tidak ada masalah aktivasi sama sekali. Tidak perlu pusing dengan kartu sim fisik jg yg biasanya mungil dan perlu buka HP. Very recommended.",
+            "author": "Karinina",
+            "trip": "Paket 10 Hari, 50GB"
+          }
+        },
+        "testimonial_7": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "E-Sim berfungsi. Petunjuk pemasangannya sangat mudah. Penjualnya sangat cepat merespons dan mengirim. Sangat merekomendasikan etalase ini.",
+            "author": "Gregg",
+            "trip": "Paket 4 Hari, 2GB/Hari"
+          }
+        },
+        "testimonial_8": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Udah langganan esim aku sama toko ini. Gak pernah kecewakan aku dah ini toko. servisnya juga bagus. Harga bersahabat. Overall toko rekomen.",
+            "author": "f*****5",
+            "trip": "Paket 3 Hari, 3GB"
+          }
+        },
+        "testimonial_9": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Sudah sering kali belanja di global komunika ke berbagai negara, semua nya bagus signal nya rekomen",
+            "author": "v*****i",
+            "trip": "Paket 5 Hari, 1GB/Hari"
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "open_default": true,
+            "question": "Apa itu eSIM Thailand?",
+            "answer": "<p class=\"gkth-faq-p\">eSIM Thailand adalah kartu SIM digital yang memungkinkan kamu mengakses internet selama berada di Thailand tanpa perlu menggunakan kartu SIM fisik. eSIM dipasang langsung pada smartphone yang sudah mendukung teknologi eSIM.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah eSIM Thailand bisa digunakan untuk hotspot?",
+            "answer": "<p class=\"gkth-faq-p\">Ya. Produk eSIM Thailand Global Komunika mendukung personal hotspot atau tethering. Kamu bisa membagikan koneksi internet ke perangkat lain yang kompatibel sesuai ketentuan paket.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah eSIM Thailand tersedia dalam paket unlimited?",
+            "answer": "<p class=\"gkth-faq-p\">Ya, tersedia pilihan paket dengan skema Daily Data Unlimited. Setelah mencapai batas penggunaan wajar, kecepatan dapat diturunkan menjadi 128 kbps dan direset pada hari berikutnya.</p><p class=\"gkth-faq-p\">Selain itu, tersedia juga pilihan Big Data dengan kuota yang dapat digunakan selama masa berlaku tanpa batas harian. Jika kuota habis, layanan internet akan terputus.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "eSIM Thailand Global Komunika memakai jaringan operator apa?",
+            "answer": "<p class=\"gkth-faq-p\">eSIM Thailand Global Komunika terhubung ke jaringan operator lokal di Thailand. Jaringan yang didukung antara lain AIS dan DTAC, tergantung paket yang kamu pilih. Daftar lengkap jaringan tiap paket ada di bagian Product Details pada halaman produk.</p><p class=\"gkth-faq-p\">Setelah tiba di Thailand, HP kamu tersambung ke jaringan yang tersedia di lokasi. Pastikan data roaming pada eSIM sudah aktif.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah semua HP bisa menggunakan eSIM Thailand?",
+            "answer": "<p class=\"gkth-faq-p\">Tidak semua smartphone mendukung eSIM. Pastikan perangkat kamu memiliki dukungan eSIM, tidak terkunci operator (carrier lock), dan kompatibel dengan produk yang dipilih sebelum membeli.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Bagaimana jika HP saya tidak mendukung eSIM?",
+            "answer": "<p class=\"gkth-faq-p\">Jangan khawatir! Global Komunika juga menyediakan SIM Card Thailand mulai dari Rp59.000 sebagai alternatif. <a class=\"gkth-link\" href=\"https://gkomunika.com/products/sim-card-asia-10-countries\">Cek di sini</a>.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah eSIM Thailand bisa digunakan juga di Singapore dan Malaysia?",
+            "answer": "<p class=\"gkth-faq-p\">Bisa. Tersedia pilihan paket <a class=\"gkth-link\" href=\"https://gkomunika.com/products/esim-singapore-malaysia-thailand-indonesia\">eSIM Thailand, Singapore, dan Malaysia</a> yang bisa kamu pilih.</p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Bagaimana cara membeli eSIM Thailand di Global Komunika?",
+            "answer": "<p class=\"gkth-faq-p\">Kamu bisa membeli eSIM Thailand langsung melalui website Global Komunika dengan langkah berikut:</p><ol class=\"gkth-faq-ol\"><li>Pilih produk eSIM sesuai negara tujuan perjalanan.</li><li>Tentukan masa aktif dan pilihan kuota.</li><li>Masukkan email aktif untuk menerima informasi pesanan.</li><li>Selesaikan pembayaran melalui metode yang tersedia.</li><li>Ikuti petunjuk instalasi eSIM yang dikirimkan setelah pembelian.</li></ol>"
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Kapan barcode eSIM bisa diterima?",
+            "answer": "<p class=\"gkth-faq-p\">Barcode akan dikirimkan melalui alamat email yang terdaftar setelah pembayaran pesanan selesai.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "hero_chip_1",
+        "hero_chip_2",
+        "hero_chip_3",
+        "package_card_1",
+        "package_card_2",
+        "package_card_3",
+        "package_card_4",
+        "comparison_row_1",
+        "comparison_row_2",
+        "comparison_row_3",
+        "comparison_row_4",
+        "hp_check_1",
+        "hp_check_2",
+        "hp_check_3",
+        "activation_step_1",
+        "activation_step_2",
+        "activation_step_3",
+        "why_item_1",
+        "why_item_2",
+        "why_item_3",
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3",
+        "testimonial_4",
+        "testimonial_5",
+        "testimonial_6",
+        "testimonial_7",
+        "testimonial_8",
+        "testimonial_9",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9"
+      ]
     }
   },
   "order": [

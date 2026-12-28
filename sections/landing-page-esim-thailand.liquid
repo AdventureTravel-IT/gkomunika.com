@@ -1,19 +1,18 @@
 {% comment %}
-  Shopify Section for Global Komunika eSIM Thailand Landing Page.
-  Exact 1:1 match with LP_eSIM_Thailand_FINAL.html with dynamic Customizer settings.
+  Shopify Section for Global Komunika Landing Page Thailand
+  Exact 1:1 match with LP_eSIM_Thailand_FINAL (1).html with full dynamic Customizer settings and blocks.
 {% endcomment %}
 
-{%- assign hero_img_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/LP_Thailand.png?v=1794971931' -%}
+{%- assign hero_img_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Thai_Longtail_Boats_Beneath_Limestone_Karsts.png?v=1798009941' -%}
 {%- if section.settings.hero_image != blank -%}
-  {%- assign hero_img_url = section.settings.hero_image | image_url: width: 1440 -%}
+  {%- assign hero_img_url = section.settings.hero_image | image_url: width: 1600 -%}
 {%- elsif section.settings.hero_image_url != blank -%}
   {%- assign hero_img_url = section.settings.hero_image_url -%}
 {%- endif -%}
-
+{%- assign sim_card_url = section.settings.sim_card_url | default: 'https://gkomunika.com/products/sim-card-asia-10-countries' -%}
 <style>
 @font-face{font-family:"Gotham";font-weight:400;font-style:normal;font-display:swap;src:url("https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Book.otf?v=1794546841") format("opentype");}
 @font-face{font-family:"Gotham";font-weight:700;font-style:normal;font-display:swap;src:url("https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Bold.otf?v=1794546841") format("opentype");}
-
 .gkth-page{--gkth-blue:#005496;--gkth-cyan:#00ADEE;--gkth-ink:#222222;--gkth-text:#2B2F33;--gkth-muted:#5A6570;--gkth-mist:#F4F7FA;--gkth-tint:#CCEFFC;--gkth-tint2:#E3F6FD;--gkth-line:#DDE4EA;--gkth-green:#2E884A;--gkth-star:#FBB526;box-sizing:border-box;color-scheme:light;position:relative;background:#fff;color:var(--gkth-text);font-family:"Gotham","Gotham Rounded","Montserrat",Arial,Helvetica,sans-serif;font-weight:400;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;overflow-x:hidden}
 .gkth-page *,.gkth-page *::before,.gkth-page *::after{box-sizing:border-box}
 :where(.gkth-page) :is(h1,h2,h3,p,ul,ol,li,blockquote,small,figure){margin:0;padding:0}
@@ -37,27 +36,28 @@
 @media (prefers-reduced-motion:no-preference){.gkth-page{scroll-behavior:smooth}}
 
 /* ===== HERO ===== */
-.gkth-hero{position:relative;height:440px;overflow:hidden;background:linear-gradient(180deg,#00487F 0%,#0A6BB0 38%,#2F9BD6 68%,#8FCBEA 88%,#fff 100%);color:#fff}
+.gkth-hero{position:relative;height:500px;overflow:hidden;background:linear-gradient(180deg,#00487F 0%,#0A6BB0 38%,#2F9BD6 68%,#8FCBEA 88%,#fff 100%);color:#fff}
 .gkth-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .gkth-hero-img[src=""]{display:none}
 .gkth-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,35,75,.52) 0%,rgba(0,35,75,.3) 42%,rgba(0,35,75,0) 72%),linear-gradient(180deg,rgba(0,40,80,.34) 0%,rgba(0,40,80,.12) 70%,rgba(0,40,80,0) 100%)}
 .gkth-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 92%)}
 .gkth-hero-in{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 32px;height:100%}
 .gkth-hero-top{display:flex;justify-content:flex-end;padding-top:28px}
-.gkth-compat{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:#FBB526;color:#003F73;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,30,70,.25)}
-.gkth-compat .gkth-i{width:18px;height:18px;flex:0 0 18px;color:#003F73}
+.gkth-compat{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--gkth-blue);color:#fff;border:0;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,30,70,.25);transition:background .2s}
+.gkth-compat:hover{background:#003F73}
+.gkth-compat .gkth-i{width:18px;height:18px;flex:0 0 18px;color:#fff}
 .gkth-cmp-m{display:none}
-.gkth-hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:84px}
+.gkth-hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:112px}
 .gkth-h1{font-weight:700;line-height:1.1;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 14px rgba(0,30,70,.45)}
 .gkth-hl{text-shadow:none}
 .gkth-h1-big{display:flex;align-items:center;gap:14px;font-size:48px}
-.gkth-hl{display:inline-block;background:#FBB526;color:var(--gkth-blue);border-radius:12px;padding:0 14px 4px}
+.gkth-hl{display:inline-block;background:var(--gkth-blue);color:#fff;border-radius:12px;padding:0 14px 4px}
 .gkth-h1-sub{display:block;margin-top:14px;font-weight:400;font-size:22px;line-height:1.35;max-width:700px;color:#fff}
 .gkth-chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:420px;padding-bottom:6px}
 .gkth-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--gkth-ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 4px 14px rgba(0,30,70,.18)}
 .gkth-chip .gkth-i{width:18px;height:18px;flex:0 0 18px;color:var(--gkth-blue)}
 .gkth-intro{max-width:1120px;margin:0 auto;padding:8px 32px 8px}
-.gkth-intro-p{max-width:680px}
+.gkth-intro-p{max-width:none}
 .gkth-cta-row{display:flex;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap}
 .gkth-cta-row .gkth-btn{min-height:52px;padding:12px 28px}
 .gkth-note{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gkth-muted)}
@@ -102,19 +102,18 @@
 
 /* ===== BANDING ===== */
 .gkth-seg{display:none}
-.gkth-vs-grid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
-.gkth-vs-esim{background:var(--gkth-tint2);border-radius:24px;padding-bottom:10px}
-.gkth-vs-h{display:flex;align-items:center;min-height:64px;padding:22px 28px 6px}
-.gkth-vs-col li{display:flex;align-items:center;gap:16px;min-height:96px;padding:14px 28px}
-.gkth-ic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
-.gkth-ic .gkth-i{width:22px;height:22px}
-.gkth-vs-esim .gkth-ic{background:var(--gkth-blue);color:#fff}
-.gkth-vs-sim .gkth-ic{background:#EEF2F5;color:#8A97A3}
-.gkth-vs-sim li{border-bottom:1px solid #E3E9EE}
-.gkth-vs-sim li:last-child{border-bottom:0}
-.gkth-vs-col small{display:block;font-size:14px;line-height:1.3;color:var(--gkth-muted)}
-.gkth-vs-esim b{display:block;font-size:17px;line-height:1.35;color:var(--gkth-blue);font-weight:700}
-.gkth-val{display:block;font-size:17px;line-height:1.35;color:var(--gkth-muted)}
+.gkth-vs-t{margin-top:40px;display:flex;flex-direction:column}
+.gkth-vs-r{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;column-gap:12px;align-items:stretch}
+.gkth-vs-c{display:flex;align-items:center;min-height:84px;padding:18px 24px;border-bottom:1px solid #E3E9EE;font-size:17px;line-height:1.4;color:var(--gkth-muted)}
+.gkth-vs-k{font-weight:700;color:var(--gkth-ink)}
+.gkth-vs-hd .gkth-vs-c{min-height:64px;padding-top:22px;padding-bottom:8px;border-bottom:0}
+.gkth-vs-kh{font-size:15px;font-weight:400;color:var(--gkth-muted)}
+.gkth-vs-c[data-col="esim"],.gkth-vs-c[data-col="gsim"]{background:var(--gkth-tint2);border-bottom-color:#CFE9F5;color:var(--gkth-blue);font-weight:700}
+.gkth-vs-hd .gkth-vs-c[data-col="esim"],.gkth-vs-hd .gkth-vs-c[data-col="gsim"]{border-radius:24px 24px 0 0}
+.gkth-vs-fn{margin-top:16px;font-size:14px;line-height:1.5;color:var(--gkth-muted)}
+.gkth-vs-r:last-child .gkth-vs-c{border-bottom:0}
+.gkth-vs-r:last-child .gkth-vs-c[data-col="esim"],.gkth-vs-r:last-child .gkth-vs-c[data-col="gsim"]{border-radius:0 0 24px 24px}
+@media (max-width:1000px){.gkth-vs-c{padding:16px}.gkth-vs-r{column-gap:8px}}
 
 /* ===== CEK HP ===== */
 .gkth-hp-list{margin-top:36px;display:flex;flex-direction:column;gap:16px}
@@ -222,17 +221,17 @@
   .gkth-gpts li span{flex:0 0 44px;width:44px;height:44px}
   .gkth-seg{display:flex;margin-top:28px;background:var(--gkth-mist);border-radius:999px;padding:4px;gap:4px}
   .gkth-seg-b{flex:1;display:grid;place-items:center;min-height:48px;border:0;border-radius:999px;background:transparent;font-weight:700;font-size:16px;color:var(--gkth-muted);cursor:pointer}
-  .gkth-seg-b[data-gkth-tab="esim"].is-on{background:var(--gkth-blue);color:#fff}
+  .gkth-seg-b[data-gkth-tab="esim"].is-on,.gkth-seg-b[data-gkth-tab="gsim"].is-on{background:var(--gkth-blue);color:#fff}
   .gkth-seg-b[data-gkth-tab="sim"].is-on{background:#8A97A3;color:#fff}
-  .gkth-vs-grid{display:block;margin-top:8px}
-  .gkth-vs-esim{background:none;border-radius:0;padding-bottom:0}
-  .gkth-vs-h{display:none}
-  .gkth-vs[data-active="esim"] .gkth-vs-sim{display:none}
-  .gkth-vs[data-active="sim"] .gkth-vs-esim{display:none}
-  .gkth-vs-col li{min-height:0;padding:16px 0;border-bottom:1px solid #E3E9EE}
-  .gkth-vs-col li:last-child{border-bottom:0}
-  .gkth-vs-esim .gkth-ic{background:var(--gkth-tint);color:var(--gkth-blue)}
-  .gkth-val{color:var(--gkth-text)}
+  .gkth-vs-t{margin-top:8px}
+  .gkth-vs-r{display:block;padding:16px 0;border-bottom:1px solid #E3E9EE}
+  .gkth-vs-r:last-child{border-bottom:0}
+  .gkth-vs-r.gkth-vs-hd{display:none}
+  .gkth-vs-c,.gkth-vs-c[data-col]{display:none;min-height:0;padding:0;border:0;background:none !important;border-radius:0 !important;font-size:17px;line-height:1.35}
+  .gkth-vs-r:last-child .gkth-vs-c{border-bottom:0}
+  .gkth-vs-c.gkth-vs-k{display:block;font-size:14px;font-weight:400;color:var(--gkth-muted);margin-bottom:2px}
+  .gkth-vs[data-active="esim"] .gkth-vs-c[data-col="esim"],.gkth-vs[data-active="gsim"] .gkth-vs-c[data-col="gsim"]{display:block;font-weight:700;color:var(--gkth-blue)}
+  .gkth-vs[data-active="sim"] .gkth-vs-c[data-col="sim"]{display:block;font-weight:400;color:var(--gkth-text)}
   .gkth-hp-list{margin-top:28px;gap:12px}
   .gkth-hp{grid-template-columns:1fr;gap:14px;padding:20px;border-radius:22px;min-height:0;align-items:start}
   .gkth-ico{flex:0 0 44px;width:44px;height:44px}.gkth-ico .gkth-i{width:22px;height:22px}
@@ -272,9 +271,16 @@
 @media (max-width:380px){.gkth-price b{font-size:21px}.gkth-c-foot .gkth-btn{padding:12px 12px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.gkth-page *{transition:none !important}}
 
+/* ===== UPDATE COPY: PAKET & INTRO ===== */
+.gkth-intro-p+.gkth-intro-p{margin-top:14px}
+.gkth-pk-label{margin-top:36px;font-size:22px;line-height:1.3;font-weight:700;color:var(--gkth-blue)}
+.gkth-pk-label+.gkth-track{margin-top:14px}
+.gkth-gp{margin-top:14px;max-width:440px;font-size:17px;line-height:1.6;color:var(--gkth-muted)}
+@media (max-width:767px){.gkth-pk-label{margin-top:28px;font-size:20px}.gkth-pk-label+.gkth-track{margin-top:12px}.gkth-gp{margin-top:10px;font-size:16px;width:min(340px,calc(100vw - 40px))}}
+
 /* ===== TAMBAHAN VERSI THAILAND ===== */
 .gkth-h2{text-wrap:balance}
-.gkth-hero-img{object-position:50% 9%}
+.gkth-hero-img{object-position:50% 60%}
 .gkth-act-note{margin-top:20px;display:flex;align-items:flex-start;gap:12px;background:#FFF6DD;border:1px solid #F6DFA0;border-radius:16px;padding:16px 20px;color:#5B4510;max-width:820px}
 .gkth-act-note .gkth-ni{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#FBB526;color:#003F73;display:grid;place-items:center;margin-top:1px}
 .gkth-act-note .gkth-ni .gkth-i{width:14px;height:14px}
@@ -284,17 +290,15 @@
 .gkth-nosim-btn{margin-top:20px}
 @media (max-width:767px){.gkth-nosim{padding:20px;border-radius:22px}.gkth-nosim-btn{display:flex;width:100%;white-space:normal;text-align:center}}
 @media (max-width:767px){
-  .gkth-hero-img{object-position:24% 50%}
+  .gkth-hero-img{object-position:62% 30%}
   .gkth-act-note{margin-top:14px;padding:14px 16px}
 }
 
-#MainContent:has(#gk-section-{{ section.id }}) {
-  max-width: 100% !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
+.gkth-faq-a p + p{margin-top:10px}
+.gkth-faq-a ol{margin-top:10px;display:flex;flex-direction:column;gap:6px;list-style:decimal;padding-left:20px}
+.gkth-faq-a ol li{display:list-item}
+.gkth-faq-a a{color:var(--gkth-blue);font-weight:700}
+#MainContent:has(#gk-section-{{ section.id }}) {max-width:100% !important;padding-left:0 !important;padding-right:0 !important;padding-top:0 !important;padding-bottom:0 !important;}
 </style>
 
 <div id="gk-section-{{ section.id }}" class="gk-landing-wrapper">
@@ -304,30 +308,32 @@
 <!-- ============ HERO ============ -->
 <section class="gkth-hero-wrap" id="gkth-hero">
   <div class="gkth-hero">
-    <!-- ISI src gambar hero dengan: https://cdn.shopify.com/s/files/1/0735/4204/1817/files/LP_Thailand.png?v=1794971931 -->
-    <img class="gkth-hero-img" src="{{ hero_img_url }}" alt="Wat Arun di tepi Sungai Chao Phraya saat matahari terbenam di Bangkok, Thailand" width="1440" height="440" fetchpriority="high">
+    <img class="gkth-hero-img" src="{{ hero_img_url }}" alt="{{ section.settings.hero_image_alt | default: 'Perahu longtail di pantai Thailand dengan tebing karst batu kapur dan laut berwarna toska' | escape }}" width="1440" height="440" fetchpriority="high">
     <div class="gkth-hero-in">
       <div class="gkth-hero-top">
-        <a class="gkth-compat" href="#gkth-cek-hp"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-phone"/></svg><span class="gkth-cmp-d">Cek HP yang support eSIM</span><span class="gkth-cmp-m">Cek HP support</span></a>
+        <a class="gkth-compat" href="{{ section.settings.compat_url | default: '#gkth-cek-hp' }}"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-phone"/></svg><span class="gkth-cmp-d">{{ section.settings.compat_text_desktop | default: 'Cek HP yang support eSIM' | escape }}</span><span class="gkth-cmp-m">{{ section.settings.compat_text_mobile | default: 'Cek HP support' | escape }}</span></a>
       </div>
       <div class="gkth-hero-row">
         <h1 class="gkth-h1">
-          <span class="gkth-h1-big"><span class="gkth-hl">eSIM</span> <span>Thailand<span class="gkth-sr">,</span></span></span>
-          <span class="gkth-h1-sub">Internet Praktis untuk Traveling Tanpa Ganti SIM Card</span>
+          <span class="gkth-h1-big"><span class="gkth-hl">{{ section.settings.hero_highlight | default: 'eSIM' | escape }}</span> <span>{{ section.settings.hero_title | default: 'Thailand' | escape }}<span class="gkth-sr">,</span></span></span>
+          <span class="gkth-h1-sub">{{ section.settings.hero_subtitle | default: 'Internet Praktis untuk Traveling Tanpa Ganti SIM Card' | escape }}</span>
         </h1>
         <div class="gkth-chips">
-          <span class="gkth-chip"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-wifi"/></svg>4G/5G</span>
-          <span class="gkth-chip"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-tag"/></svg><span>Mulai <span class="gkth-price-val" data-gkth-handle="esim-thailand" data-gkth-fallback="39000">Rp39.000</span></span></span>
-          <span class="gkth-chip"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-cal"/></svg>Masa aktif 1-30 hari</span>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'hero_chip' -%}
+              <span class="gkth-chip" {{ block.shopify_attributes }}><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-{{ block.settings.icon }}"/></svg>{%- if block.settings.use_live_price -%}<span>{{ block.settings.prefix_text | escape }}<span class="gkth-price-val" data-gkth-handle="{{ block.settings.price_handle | escape }}" data-gkth-fallback="{{ block.settings.price_fallback }}">{{ block.settings.price_text | escape }}</span></span>{%- else -%}{{ block.settings.text | escape }}{%- endif -%}</span>
+            {%- endif -%}
+          {%- endfor -%}
         </div>
       </div>
     </div>
   </div>
   <div class="gkth-intro">
-    <p class="gkth-intro-p">eSIM Thailand dari Global Komunika adalah kartu SIM digital untuk internet 4G/5G selama di Thailand, tanpa mengganti SIM utama. Paket mulai <span class="gkth-price-val" data-gkth-handle="esim-thailand" data-gkth-fallback="39000">Rp39.000</span> dengan masa aktif mulai dari 1-30 hari. QR code dikirim ke email setelah pembayaran, lalu kamu tinggal scan dan aktifkan.</p>
+    {%- if section.settings.intro_paragraph_1 != blank -%}<p class="gkth-intro-p">{{ section.settings.intro_paragraph_1 }}</p>{%- endif -%}
+    {%- if section.settings.intro_paragraph_2 != blank -%}<p class="gkth-intro-p">{{ section.settings.intro_paragraph_2 }}</p>{%- endif -%}
     <div class="gkth-cta-row">
-      <a class="gkth-btn" href="#gkth-paket">Pilih paket eSIM Thailand</a>
-      <span class="gkth-note"><span class="gkth-ni"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span>QR code dikirim ke email setelah pembayaran</span>
+      <a class="gkth-btn" href="{{ section.settings.hero_cta_url | default: '#gkth-paket' }}">{{ section.settings.hero_cta_label | default: 'Pilih paket eSIM Thailand' | escape }}</a>
+      {%- if section.settings.hero_note != blank -%}<span class="gkth-note"><span class="gkth-ni"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span>{{ section.settings.hero_note | escape }}</span>{%- endif -%}
     </div>
   </div>
 </section>
@@ -337,70 +343,95 @@
   <div class="gkth-wrap">
     <div class="gkth-head-row">
       <div>
-        <h2 class="gkth-h2">Pilih Paket Internet Thailand Sesuai Kebutuhan</h2>
-        <p class="gkth-lead">Cek harga eSIM Thailand dan pilih paket data sesuai durasi perjalanan serta kebutuhan internet kamu</p>
+        <h2 class="gkth-h2">{{ section.settings.paket_title | escape }}</h2>
+        {%- if section.settings.paket_lead != blank -%}<p class="gkth-lead">{{ section.settings.paket_lead | escape }}</p>{%- endif -%}
       </div>
       <div class="gkth-arrows" data-gkth-for="gkth-track-paket">
         <button type="button" class="gkth-arrow" data-gkth-dir="-1" aria-label="Paket sebelumnya"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-al"/></svg></button>
         <button type="button" class="gkth-arrow" data-gkth-dir="1" aria-label="Paket berikutnya"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-ar"/></svg></button>
       </div>
     </div>
+    <h3 class="gkth-pk-label">{{ section.settings.paket_group_label | default: "eSIM" | escape }}</h3>
     <div class="gkth-track gkth-track-pk" id="gkth-track-paket" tabindex="0" role="region" aria-label="Pilihan paket eSIM, geser ke samping">
-<article class="gkth-card ">
-<div class="gkth-c-head"><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-th"/></svg></span><h3 class="gkth-c-title"><span class="gkth-tag">eSIM</span> <span class="gkth-c-name">Thailand</span></h3></div>
-<div class="gkth-cover"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-globe"/></svg><b>1 negara</b></div>
-<div class="gkth-c-foot"><div class="gkth-price"><small>Mulai dari</small><b class="gkth-price-val" data-gkth-handle="esim-thailand" data-gkth-fallback="39000">Rp39.000</b></div><a class="gkth-btn" href="https://gkomunika.com/products/esim-thailand">Lihat paket</a></div>
+{%- for block in section.blocks -%}
+  {%- if block.type == 'package_card' and block.settings.placement == 'slider' -%}
+    {%- assign card_product = block.settings.product -%}
+    {%- assign card_handle = block.settings.handle -%}
+    {%- if card_handle == blank and card_product != blank -%}{%- assign card_handle = card_product.handle -%}{%- endif -%}
+    {%- assign card_url = block.settings.button_url -%}
+    {%- if card_url == blank and card_product != blank -%}{%- assign card_url = card_product.url -%}{%- elsif card_url == blank and card_handle != blank -%}{%- assign card_url = '/products/' | append: card_handle -%}{%- endif -%}
+    {%- assign card_title = block.settings.title -%}
+    {%- if card_title == blank and card_product != blank -%}{%- assign card_title = card_product.title -%}{%- endif -%}
+    {%- assign card_fb = block.settings.price_fallback -%}
+    {%- if card_fb == 0 and card_product != blank -%}{%- assign card_fb = card_product.price_min | divided_by: 100 -%}{%- endif -%}
+    {%- assign flag_count = 0 -%}
+    {%- if block.settings.flag_1 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_2 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_3 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_4 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_more_label != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+<article class="gkth-card " {{ block.shopify_attributes }}>
+<div class="gkth-c-head">{%- if flag_count > 1 -%}<span class="gkth-fg">{%- if block.settings.flag_1 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_1 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_2 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_2 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_3 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_3 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_4 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_4 }}"/></svg></span>{%- elsif block.settings.flag_more_label != blank -%}<span class="gkth-ft gkth-ft-more">{{ block.settings.flag_more_label | escape }}</span>{%- endif -%}</span>{%- elsif block.settings.flag_1 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_1 }}"/></svg></span>{%- endif -%}<h3 class="gkth-c-title"><span class="gkth-tag">{{ block.settings.tag | escape }}</span> <span class="gkth-c-name">{{ card_title | escape }}</span></h3></div>
+<div class="gkth-cover"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-globe"/></svg><b>{{ block.settings.coverage | escape }}</b></div>
+<div class="gkth-c-foot"><div class="gkth-price"><small>{{ block.settings.price_prefix | escape }}</small><b class="gkth-price-val"{%- if card_handle != blank -%} data-gkth-handle="{{ card_handle | escape }}"{%- endif -%} data-gkth-fallback="{{ card_fb }}">{{ block.settings.price_text | escape }}</b></div><a class="gkth-btn" href="{{ card_url }}">{{ block.settings.button_label | escape }}</a></div>
 </article>
-<article class="gkth-card ">
-<div class="gkth-c-head"><span class="gkth-fg"><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-th"/></svg></span><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-sg"/></svg></span><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-my"/></svg></span></span><h3 class="gkth-c-title"><span class="gkth-tag">eSIM</span> <span class="gkth-c-name">Thailand Singapore Malaysia</span></h3></div>
-<div class="gkth-cover"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-globe"/></svg><b>3 negara</b></div>
-<div class="gkth-c-foot"><div class="gkth-price"><small>Mulai dari</small><b class="gkth-price-val" data-gkth-handle="esim-singapore-malaysia-thailand-indonesia" data-gkth-fallback="49000">Rp49.000</b></div><a class="gkth-btn" href="https://gkomunika.com/products/esim-singapore-malaysia-thailand-indonesia">Lihat paket</a></div>
-</article>
-<article class="gkth-card ">
-<div class="gkth-c-head"><span class="gkth-fg"><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-th"/></svg></span><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-sg"/></svg></span><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-my"/></svg></span><span class="gkth-ft gkth-ft-more">+2</span></span><h3 class="gkth-c-title"><span class="gkth-tag">eSIM</span> <span class="gkth-c-name">Thailand Singapore Malaysia Vietnam Indonesia</span></h3></div>
-<div class="gkth-cover"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-globe"/></svg><b>5 negara</b></div>
-<div class="gkth-c-foot"><div class="gkth-price"><small>Mulai dari</small><b class="gkth-price-val" data-gkth-handle="esim-singapore-malaysia-thailand-vietnam-indonesia" data-gkth-fallback="49000">Rp49.000</b></div><a class="gkth-btn" href="https://gkomunika.com/products/esim-singapore-malaysia-thailand-vietnam-indonesia">Lihat paket</a></div>
-</article>
+  {%- endif -%}
+{%- endfor -%}
     </div>
 
     <div class="gkth-gsim">
       <div class="gkth-gmsg">
-        <h3 class="gkth-gh">Satu gSim!™ Banyak Destinasi</h3>
-        <ul class="gkth-gpts">
-          <li><span><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-cc"/></svg></span>1x aktivasi untuk berbagai trip</li>
-          <li><span><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-refresh"/></svg></span>Top up</li>
-          <li><span><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-plane"/></svg></span>Tetap aktif di negara transit</li>
-        </ul>
+        <h3 class="gkth-gh">{{ section.settings.gsim_heading | escape }}</h3>
+        <p class="gkth-gp">{{ section.settings.gsim_description | escape }}</p>
       </div>
-<article class="gkth-card gkth-card-g">
-<div class="gkth-c-head"><span class="gkth-fg"><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-th"/></svg></span><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-jp"/></svg></span><span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-kr"/></svg></span><span class="gkth-ft gkth-ft-more">+7</span></span><h3 class="gkth-c-title"><span class="gkth-tag">eSIM</span> <span class="gkth-c-name">gSim! Asia</span></h3></div>
-<div class="gkth-cover"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-globe"/></svg><b>10 negara</b></div>
-<div class="gkth-c-foot"><div class="gkth-price"><small>Mulai dari</small><b class="gkth-price-val" data-gkth-handle="gsim-asia" data-gkth-fallback="59000">Rp59.000</b></div><a class="gkth-btn" href="https://gkomunika.com/products/gsim-asia">Lihat gSim! Asia</a></div>
+{%- for block in section.blocks -%}
+  {%- if block.type == 'package_card' and block.settings.placement == 'gsim' -%}
+    {%- assign card_product = block.settings.product -%}
+    {%- assign card_handle = block.settings.handle -%}
+    {%- if card_handle == blank and card_product != blank -%}{%- assign card_handle = card_product.handle -%}{%- endif -%}
+    {%- assign card_url = block.settings.button_url -%}
+    {%- if card_url == blank and card_product != blank -%}{%- assign card_url = card_product.url -%}{%- elsif card_url == blank and card_handle != blank -%}{%- assign card_url = '/products/' | append: card_handle -%}{%- endif -%}
+    {%- assign card_title = block.settings.title -%}
+    {%- if card_title == blank and card_product != blank -%}{%- assign card_title = card_product.title -%}{%- endif -%}
+    {%- assign card_fb = block.settings.price_fallback -%}
+    {%- if card_fb == 0 and card_product != blank -%}{%- assign card_fb = card_product.price_min | divided_by: 100 -%}{%- endif -%}
+    {%- assign flag_count = 0 -%}
+    {%- if block.settings.flag_1 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_2 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_3 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_4 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_more_label != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+<article class="gkth-card gkth-card-g" {{ block.shopify_attributes }}>
+<div class="gkth-c-head">{%- if flag_count > 1 -%}<span class="gkth-fg">{%- if block.settings.flag_1 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_1 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_2 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_2 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_3 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_3 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_4 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_4 }}"/></svg></span>{%- elsif block.settings.flag_more_label != blank -%}<span class="gkth-ft gkth-ft-more">{{ block.settings.flag_more_label | escape }}</span>{%- endif -%}</span>{%- elsif block.settings.flag_1 != blank -%}<span class="gkth-ft"><svg class="gkth-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkth-f-{{ block.settings.flag_1 }}"/></svg></span>{%- endif -%}<h3 class="gkth-c-title"><span class="gkth-tag">{{ block.settings.tag | escape }}</span> <span class="gkth-c-name">{{ card_title | escape }}</span></h3></div>
+<div class="gkth-cover"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-globe"/></svg><b>{{ block.settings.coverage | escape }}</b></div>
+<div class="gkth-c-foot"><div class="gkth-price"><small>{{ block.settings.price_prefix | escape }}</small><b class="gkth-price-val"{%- if card_handle != blank -%} data-gkth-handle="{{ card_handle | escape }}"{%- endif -%} data-gkth-fallback="{{ card_fb }}">{{ block.settings.price_text | escape }}</b></div><a class="gkth-btn" href="{{ card_url }}">{{ block.settings.button_label | escape }}</a></div>
 </article>
+  {%- endif -%}
+{%- endfor -%}
     </div>
   </div>
 </section>
 
-<!-- ============ ESIM VS SIM CARD ============ -->
+<!-- ============ ESIM VS GSIM VS SIM CARD ============ -->
 <section class="gkth-sec" id="gkth-bandingkan">
   <div class="gkth-wrap">
-    <h2 class="gkth-h2">eSIM atau SIM Card Mana Yang Lebih Baik?</h2>
-    <p class="gkth-lead">Dibandingkan kartu internet Thailand berbentuk fisik, eSIM lebih praktis karena tidak perlu mengganti kartu SIM utama.</p>
+    <h2 class="gkth-h2">{{ section.settings.compare_title | escape }}</h2>
+    {%- if section.settings.compare_lead != blank -%}<p class="gkth-lead">{{ section.settings.compare_lead | escape }}</p>{%- endif -%}
     <div class="gkth-vs" data-gkth-vs data-active="esim">
       <div class="gkth-seg" role="tablist" aria-label="Pilih perbandingan">
-        <button type="button" role="tab" class="gkth-seg-b is-on" data-gkth-tab="esim" aria-selected="true">eSIM</button>
-        <button type="button" role="tab" class="gkth-seg-b" data-gkth-tab="sim" aria-selected="false">SIM Card</button>
+        <button type="button" role="tab" class="gkth-seg-b is-on" data-gkth-tab="esim" aria-selected="true">{{ section.settings.compare_col_esim | default: 'eSIM' | escape }}</button>
+        <button type="button" role="tab" class="gkth-seg-b" data-gkth-tab="gsim" aria-selected="false">{{ section.settings.compare_col_gsim | default: 'gSim!' | escape }}</button>
+        <button type="button" role="tab" class="gkth-seg-b" data-gkth-tab="sim" aria-selected="false">{{ section.settings.compare_col_sim | default: 'SIM Card' | escape }}</button>
       </div>
-      <div class="gkth-vs-grid">
-        <div class="gkth-vs-col gkth-vs-esim">
-          <div class="gkth-vs-h"><span class="gkth-tag">eSIM</span></div>
-          <ul><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span><div><small>Cara pasang</small><b>Scan QR code</b></div></li><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span><div><small>Perlu membuka slot SIM</small><b>Tidak</b></div></li><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span><div><small>Penerimaan</small><b>Dikirim ke email setelah pembayaran</b></div></li><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span><div><small>Kartu fisik yang perlu disimpan</small><b>Tidak ada</b></div></li><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span><div><small>SIM utama (nomor Indonesia)</small><b>Tetap terpasang dan aktif</b></div></li></ul>
-        </div>
-        <div class="gkth-vs-col gkth-vs-sim">
-          <div class="gkth-vs-h"><span class="gkth-tag gkth-tag-s">SIM Card</span></div>
-          <ul><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-dash"/></svg></span><div><small>Cara pasang</small><span class="gkth-val">Pasang kartu di slot SIM</span></div></li><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-dash"/></svg></span><div><small>Perlu membuka slot SIM</small><span class="gkth-val">Ya</span></div></li><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-dash"/></svg></span><div><small>Penerimaan</small><span class="gkth-val">Kartu fisik dikirim melalui ekspedisi atau diambil</span></div></li><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-dash"/></svg></span><div><small>Kartu fisik yang perlu disimpan</small><span class="gkth-val">Ada, mudah hilang atau tertinggal</span></div></li><li><span class="gkth-ic"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-dash"/></svg></span><div><small>SIM utama (nomor Indonesia)</small><span class="gkth-val">Perlu dicabut, kecuali HP dual SIM</span></div></li></ul>
-        </div>
+      <div class="gkth-vs-t" role="table" aria-label="Perbandingan eSIM, gSim!, dan SIM Card">
+        <div class="gkth-vs-r gkth-vs-hd" role="row"><div class="gkth-vs-c gkth-vs-kh" role="columnheader">{{ section.settings.compare_col_criteria | default: 'Kriteria' | escape }}</div><div class="gkth-vs-c" data-col="esim" role="columnheader"><span class="gkth-tag">{{ section.settings.compare_col_esim | default: 'eSIM' | escape }}</span></div><div class="gkth-vs-c" data-col="gsim" role="columnheader"><span class="gkth-tag">{{ section.settings.compare_col_gsim | default: 'gSim!' | escape }}</span></div><div class="gkth-vs-c" data-col="sim" role="columnheader"><span class="gkth-tag gkth-tag-s">{{ section.settings.compare_col_sim | default: 'SIM Card' | escape }}</span></div></div>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'comparison_row' -%}
+            <div class="gkth-vs-r" role="row" {{ block.shopify_attributes }}><div class="gkth-vs-c gkth-vs-k" role="rowheader">{{ block.settings.criteria | escape }}</div><div class="gkth-vs-c" data-col="esim" role="cell">{{ block.settings.esim_text | escape }}</div><div class="gkth-vs-c" data-col="gsim" role="cell">{{ block.settings.gsim_text | escape }}</div><div class="gkth-vs-c" data-col="sim" role="cell">{{ block.settings.sim_text | escape }}</div></div>
+          {%- endif -%}
+        {%- endfor -%}
       </div>
+      {%- if section.settings.compare_note != blank -%}<p class="gkth-vs-fn">{{ section.settings.compare_note }}</p>{%- endif -%}
     </div>
   </div>
 </section>
@@ -408,58 +439,64 @@
 <!-- ============ CEK HP ============ -->
 <section class="gkth-sec gkth-sec--mist" id="gkth-cek-hp">
   <div class="gkth-wrap">
-    <h2 class="gkth-h2">Cara Cek HP Support eSIM Sebelum Membeli eSIM Thailand</h2>
-    <p class="gkth-lead">3 cara mudah untuk mengetahui apakah HP kamu mendukung penggunaan eSIM.</p>
+    <h2 class="gkth-h2">{{ section.settings.hp_title | escape }}</h2>
+    {%- if section.settings.hp_lead != blank -%}<p class="gkth-lead">{{ section.settings.hp_lead | escape }}</p>{%- endif -%}
     <div class="gkth-hp-list">
-<article class="gkth-hp"><div class="gkth-hp-who"><span class="gkth-ico"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-android"/></svg></span><h3 class="gkth-hp-t">Android</h3></div><div class="gkth-hp-how"><p class="gkth-path"><span class="gkth-pt">Pengaturan</span><span class="gkth-sr"> &gt; </span><i class="gkth-sep" aria-hidden="true"></i><span class="gkth-pt">Koneksi</span><span class="gkth-sr"> &gt; </span><i class="gkth-sep" aria-hidden="true"></i><span class="gkth-pt">Pengelola SIM</span><span class="gkth-sr"> &gt; </span><i class="gkth-sep" aria-hidden="true"></i><span class="gkth-pt gkth-pt-last">Tambah eSIM</span></p><p class="gkth-res"><span class="gkth-res-i"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span><span>Jika opsi tersebut tersedia, HP kamu mendukung fitur eSIM.</span></p></div></article>
-<article class="gkth-hp"><div class="gkth-hp-who"><span class="gkth-ico"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-ios"/></svg></span><h3 class="gkth-hp-t">iPhone</h3></div><div class="gkth-hp-how"><p class="gkth-path"><span class="gkth-pt">Pengaturan</span><span class="gkth-sr"> &gt; </span><i class="gkth-sep" aria-hidden="true"></i><span class="gkth-pt">Seluler</span><span class="gkth-sr"> &gt; </span><i class="gkth-sep" aria-hidden="true"></i><span class="gkth-pt gkth-pt-last">Tambah eSIM</span></p><p class="gkth-res"><span class="gkth-res-i"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span><span>Jika tersedia, iPhone kamu mendukung teknologi eSIM.</span></p></div></article>
-<article class="gkth-hp"><div class="gkth-hp-who"><span class="gkth-ico"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-hash"/></svg></span><h3 class="gkth-hp-t">*#06#</h3></div><div class="gkth-hp-how"><p class="gkth-res"><span class="gkth-res-i"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span><span>Ketik *#06#. Jika muncul nomor EID (Embedded Identity Document), berarti perangkat kamu mendukung penggunaan eSIM.</span></p></div></article>
-      <article class="gkth-nosim"><h3 class="gkth-nosim-t">HP Tidak Mendukung eSIM?</h3><p class="gkth-nosim-p">Jika HP kamu belum mendukung eSIM, jangan khawatir! Global Komunika juga menyediakan SIM Card Thailand mulai dari Rp59.000 sebagai alternatif agar kamu tetap terhubung selama perjalanan.</p><a class="gkth-btn gkth-nosim-btn" href="https://gkomunika.com/products/sim-card-asia-10-countries">Cek SIM Card Thailand</a></article>
+{%- for block in section.blocks -%}
+  {%- if block.type == 'hp_check' -%}
+<article class="gkth-hp" {{ block.shopify_attributes }}><div class="gkth-hp-who"><span class="gkth-ico"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-{{ block.settings.icon }}"/></svg></span><h3 class="gkth-hp-t">{{ block.settings.title | escape }}</h3></div><div class="gkth-hp-how">{%- if block.settings.path != blank -%}{%- assign path_parts = block.settings.path | split: '>' -%}<p class="gkth-path">{%- for part in path_parts -%}{%- assign trimmed_part = part | strip -%}{%- if forloop.last -%}<span class="gkth-pt gkth-pt-last">{{ trimmed_part | escape }}</span>{%- else -%}<span class="gkth-pt">{{ trimmed_part | escape }}</span><span class="gkth-sr"> &gt; </span><i class="gkth-sep" aria-hidden="true"></i>{%- endif -%}{%- endfor -%}</p>{%- endif -%}<p class="gkth-res"><span class="gkth-res-i"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-check"/></svg></span><span>{{ block.settings.result | escape }}</span></p></div></article>
+  {%- endif -%}
+{%- endfor -%}
+      <article class="gkth-nosim"><h3 class="gkth-nosim-t">{{ section.settings.alt_title | escape }}</h3><p class="gkth-nosim-p">{{ section.settings.alt_body }}</p><a class="gkth-btn gkth-nosim-btn" href="{{ sim_card_url }}">{{ section.settings.alt_btn_label | escape }}</a></article>
     </div>
+
   </div>
 </section>
 
 <!-- ============ AKTIVASI ============ -->
 <section class="gkth-sec" id="gkth-aktivasi">
   <div class="gkth-wrap">
-    <h2 class="gkth-h2">Cara Aktivasi eSIM Thailand</h2>
-    <p class="gkth-lead">Ikuti 3 langkah berikut agar eSIM siap digunakan selama perjalanan ke Thailand.</p>
+    <h2 class="gkth-h2">{{ section.settings.act_title | escape }}</h2>
+    {%- if section.settings.act_lead != blank -%}<p class="gkth-lead">{{ section.settings.act_lead | escape }}</p>{%- endif -%}
     <ol class="gkth-act">
-<li class="gkth-act-c"><div class="gkth-act-top"><span class="gkth-num">1</span><h3 class="gkth-act-t">Scan QR Code eSIM</h3></div><p class="gkth-act-p">Buka menu Pengaturan di smartphone, lalu pilih Tambah eSIM. Pindai QR Code yang dikirimkan ke email kamu dan ikuti petunjuk hingga proses instalasi selesai.</p></li>
-<li class="gkth-act-c"><div class="gkth-act-top"><span class="gkth-num">2</span><h3 class="gkth-act-t">Aktifkan Data Roaming</h3></div><p class="gkth-act-p">Setelah eSIM berhasil ditambahkan, aktifkan Data Roaming pada profil eSIM dan atur eSIM sebagai sumber Data Seluler di pengaturan smartphone.</p></li>
-<li class="gkth-act-c gkth-act-done"><div class="gkth-act-top"><span class="gkth-num">3</span><h3 class="gkth-act-t">Selesai! eSIM Siap Digunakan</h3></div><p class="gkth-act-p">Setelah tiba di Thailand dan smartphone terhubung ke jaringan yang didukung, eSIM siap digunakan untuk mengakses internet, membuka Google Maps, WhatsApp, dan berbagai aplikasi lainnya.</p></li>
+{%- assign step_num = 0 -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'activation_step' -%}
+    {%- assign step_num = step_num | plus: 1 -%}
+<li class="gkth-act-c{% if block.settings.is_done %} gkth-act-done{% endif %}" {{ block.shopify_attributes }}><div class="gkth-act-top"><span class="gkth-num">{{ step_num }}</span><h3 class="gkth-act-t">{{ block.settings.title | escape }}</h3></div><p class="gkth-act-p">{{ block.settings.body | escape }}</p></li>
+  {%- endif -%}
+{%- endfor -%}
     </ol>
-    <p class="gkth-act-note"><span class="gkth-ni"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-info"/></svg></span><span>Khusus paket eSIM Thailand, scan QR code setelah kamu tiba di Thailand. Masa aktif dihitung sejak QR di-scan.</span></p>
+    {%- if section.settings.activation_note != blank -%}<p class="gkth-act-note"><span class="gkth-ni"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-info"/></svg></span><span>{{ section.settings.activation_note | escape }}</span></p>{%- endif -%}
   </div>
 </section>
 
 <!-- ============ MENGAPA ============ -->
 <section class="gkth-sec gkth-sec--blue" id="gkth-mengapa">
   <div class="gkth-wrap">
-    <h2 class="gkth-h2">Mengapa Membeli eSIM Thailand di Global Komunika?</h2>
+    <h2 class="gkth-h2">{{ section.settings.why_title | escape }}</h2>
     <div class="gkth-why">
-<article class="gkth-why-c"><span class="gkth-badge">2016</span><h3 class="gkth-why-t">Global Komunika Pelopor eSIM Sejak 2016</h3><p class="gkth-why-p">Koneksi andal di 150+ negara, didukung pengalaman satu dekade lebih</p></article>
-<article class="gkth-why-c"><span class="gkth-badge">500.000+</span><h3 class="gkth-why-t">Lebih dari 500.000 eSIM terjual sejak 2016</h3><p class="gkth-why-p">Dipercaya oleh para traveler untuk tetap terhubung ke mana pun perjalanan membawa mereka.</p></article>
-<article class="gkth-why-c"><span class="gkth-badge">100%</span><h3 class="gkth-why-t">Garansi Aktivasi 100%</h3><p class="gkth-why-p">Aktivasi mudah, koneksi andal, dan harga bersaing untuk perjalanan tanpa khawatir.</p></article>
+{%- for block in section.blocks -%}
+  {%- if block.type == 'why_item' -%}
+<article class="gkth-why-c" {{ block.shopify_attributes }}><span class="gkth-badge">{{ block.settings.badge | escape }}</span><h3 class="gkth-why-t">{{ block.settings.title | escape }}</h3><p class="gkth-why-p">{{ block.settings.body | escape }}</p></article>
+  {%- endif -%}
+{%- endfor -%}
     </div>
   </div>
 </section>
 
 <!-- ============ TESTIMONI ============ -->
-<section class="gkth-sec" id="gkth-testimoni">
+<section class="gkth-sec" id="gkth-testimoni"{%- unless section.settings.show_testimonials -%} hidden{%- endunless -%}>
   <div class="gkth-wrap">
-    <h2 class="gkth-h2">Testimoni Pelanggan eSIM Thailand Global Komunika</h2>
+    <h2 class="gkth-h2">{{ section.settings.review_title | escape }}</h2>
     <div class="gkth-rv-box">
-      <div class="gkth-track gkth-track-rv" id="gkth-track-rev" data-gkth-auto="2000" tabindex="0" role="region" aria-label="Testimoni pelanggan, geser ke samping">
-<article class="gkth-rev"><span class="gkth-stars" role="img" aria-label="Bintang 5 dari 5"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg></span><blockquote class="gkth-q">“Langsung dipakai begitu tiba di Don Mueang. Lancar dan stabil selama 7 hari di 3 kota berbeda”</blockquote><div class="gkth-rev-who"><b>G***n</b><span>Paket 8 Hari, 15GB</span></div></article>
-<article class="gkth-rev"><span class="gkth-stars" role="img" aria-label="Bintang 5 dari 5"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg></span><blockquote class="gkth-q">“Puas bgt! Admin fast response, cara aktifkannya mudah bahkan bagi yang gaptek. Sampai Thai lgsg aktif tanpa harus ganti fisik simcard. Recommended! Next ke KN pake lagi e-SIM dari sini insyaAllah”</blockquote><div class="gkth-rev-who"><b>D***a</b><span>Paket 8 Hari, 15GB</span></div></article>
-<article class="gkth-rev"><span class="gkth-stars" role="img" aria-label="Bintang 5 dari 5"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg></span><blockquote class="gkth-q">“Respon cepat dan sangat membantu saat sy butuh dadakan. Signal bagus dan gampang meng aktifkan nya. Akan beli dari sini selalu ke negara mana pun. Makasih bantuan nya”</blockquote><div class="gkth-rev-who"><b>Yuli</b><span>Paket 8 Hari, 15GB</span></div></article>
-<article class="gkth-rev"><span class="gkth-stars" role="img" aria-label="Bintang 5 dari 5"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg></span><blockquote class="gkth-q">“Selalu langganan disini. Kode QR dikirim secepat kilat. Jaringan 5G di Singapore dan Thailand. Recommended seller.”</blockquote><div class="gkth-rev-who"><b>g*****a</b><span>Paket 5 Hari, 3GB</span></div></article>
-<article class="gkth-rev"><span class="gkth-stars" role="img" aria-label="Bintang 5 dari 5"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg></span><blockquote class="gkth-q">“Repeat order eSim Global komunika. Pemakaian mudah dan koneksi bagus. 5 hari dithailand dan 1 hari disingapore jaringan lancar”</blockquote><div class="gkth-rev-who"><b>rouzaliyana</b><span>Paket 10 Hari, 20GB</span></div></article>
-<article class="gkth-rev"><span class="gkth-stars" role="img" aria-label="Bintang 5 dari 5"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg></span><blockquote class="gkth-q">“Tokcer lagi! Sudah yg kedua kalinya beli dari sini. Tidak ada masalah aktivasi sama sekali. Tidak perlu pusing dengan kartu sim fisik jg yg biasanya mungil dan perlu buka HP. Very recommended.”</blockquote><div class="gkth-rev-who"><b>Karinina</b><span>Paket 10 Hari, 50GB</span></div></article>
-<article class="gkth-rev"><span class="gkth-stars" role="img" aria-label="Bintang 5 dari 5"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg></span><blockquote class="gkth-q">“E-Sim berfungsi. Petunjuk pemasangannya sangat mudah. Penjualnya sangat cepat merespons dan mengirim. Sangat merekomendasikan etalase ini.”</blockquote><div class="gkth-rev-who"><b>Gregg</b><span>Paket 4 Hari, 2GB/Hari</span></div></article>
-<article class="gkth-rev"><span class="gkth-stars" role="img" aria-label="Bintang 5 dari 5"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg></span><blockquote class="gkth-q">“Udah langganan esim aku sama toko ini. Gak pernah kecewakan aku dah ini toko. servisnya juga bagus. Harga bersahabat. Overall toko rekomen.”</blockquote><div class="gkth-rev-who"><b>f*****5</b><span>Paket 3 Hari, 3GB</span></div></article>
-<article class="gkth-rev"><span class="gkth-stars" role="img" aria-label="Bintang 5 dari 5"><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg><svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg></span><blockquote class="gkth-q">“Sudah sering kali belanja di global komunika ke berbagai negara, semua nya bagus signal nya rekomen”</blockquote><div class="gkth-rev-who"><b>v*****i</b><span>Paket 5 Hari, 1GB/Hari</span></div></article>
+      <div class="gkth-track gkth-track-rv" id="gkth-track-rev" data-gkth-auto="{{ section.settings.review_autoscroll_ms | default: 2000 }}" tabindex="0" role="region" aria-label="Testimoni pelanggan, geser ke samping">
+{%- for block in section.blocks -%}
+  {%- if block.type == 'testimonial' -%}
+    {%- assign rating_val = block.settings.rating | default: 5 -%}
+<article class="gkth-rev" {{ block.shopify_attributes }}><span class="gkth-stars" role="img" aria-label="Bintang {{ rating_val }} dari 5">{%- for i in (1..rating_val) -%}<svg class="gkth-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkth-i-star"/></svg>{%- endfor -%}</span><blockquote class="gkth-q">“{{ block.settings.quote | escape }}”</blockquote><div class="gkth-rev-who"><b>{{ block.settings.author | escape }}</b>{%- if block.settings.trip != blank -%}<span>{{ block.settings.trip | escape }}</span>{%- endif -%}</div></article>
+  {%- endif -%}
+{%- endfor -%}
       </div>
     </div>
     <div class="gkth-rv-ctrl gkth-arrows" data-gkth-for="gkth-track-rev">
@@ -472,17 +509,13 @@
 <!-- ============ FAQ ============ -->
 <section class="gkth-sec gkth-sec--mist" id="gkth-faq">
   <div class="gkth-wrap">
-    <h2 class="gkth-h2">FAQ eSIM Thailand</h2>
+    <h2 class="gkth-h2">{{ section.settings.faq_title | escape }}</h2>
     <div class="gkth-faq" data-gkth-faq>
-<details class="gkth-faq-i" open><summary class="gkth-faq-s"><h3 class="gkth-faq-q">Apa itu eSIM Thailand?</h3></summary><div class="gkth-faq-a"><p class="gkth-faq-p">eSIM Thailand adalah kartu SIM digital yang memungkinkan kamu mengakses internet selama berada di Thailand tanpa perlu menggunakan kartu SIM fisik. eSIM dipasang langsung pada smartphone yang sudah mendukung teknologi eSIM.</p></div></details>
-<details class="gkth-faq-i"><summary class="gkth-faq-s"><h3 class="gkth-faq-q">Apakah eSIM Thailand bisa digunakan untuk hotspot?</h3></summary><div class="gkth-faq-a"><p class="gkth-faq-p">Ya. Produk eSIM Thailand Global Komunika mendukung personal hotspot atau tethering. Kamu bisa membagikan koneksi internet ke perangkat lain yang kompatibel sesuai ketentuan paket.</p></div></details>
-<details class="gkth-faq-i"><summary class="gkth-faq-s"><h3 class="gkth-faq-q">Apakah eSIM Thailand tersedia dalam paket unlimited?</h3></summary><div class="gkth-faq-a"><p class="gkth-faq-p">Ya, tersedia pilihan paket dengan skema Daily Data Unlimited. Setelah mencapai batas penggunaan wajar, kecepatan dapat diturunkan menjadi 128 kbps dan direset pada hari berikutnya.</p><p class="gkth-faq-p">Selain itu, tersedia juga pilihan Big Data dengan kuota yang dapat digunakan selama masa berlaku tanpa batas harian. Jika kuota habis, layanan internet akan terputus.</p></div></details>
-<details class="gkth-faq-i"><summary class="gkth-faq-s"><h3 class="gkth-faq-q">eSIM Thailand Global Komunika memakai jaringan operator apa?</h3></summary><div class="gkth-faq-a"><p class="gkth-faq-p">eSIM Thailand Global Komunika terhubung ke jaringan operator lokal di Thailand. Jaringan yang didukung antara lain AIS dan DTAC, tergantung paket yang kamu pilih. Daftar lengkap jaringan tiap paket ada di bagian Product Details pada halaman produk.</p><p class="gkth-faq-p">Setelah tiba di Thailand, HP kamu tersambung ke jaringan yang tersedia di lokasi. Pastikan data roaming pada eSIM sudah aktif.</p></div></details>
-<details class="gkth-faq-i"><summary class="gkth-faq-s"><h3 class="gkth-faq-q">Apakah semua HP bisa menggunakan eSIM Thailand?</h3></summary><div class="gkth-faq-a"><p class="gkth-faq-p">Tidak semua smartphone mendukung eSIM. Pastikan perangkat kamu memiliki dukungan eSIM, tidak terkunci operator (carrier lock), dan kompatibel dengan produk yang dipilih sebelum membeli.</p></div></details>
-<details class="gkth-faq-i"><summary class="gkth-faq-s"><h3 class="gkth-faq-q">Bagaimana jika HP saya tidak mendukung eSIM?</h3></summary><div class="gkth-faq-a"><p class="gkth-faq-p">Jangan khawatir! Global Komunika juga menyediakan SIM Card Thailand mulai dari Rp59.000 sebagai alternatif. <a class="gkth-link" href="https://gkomunika.com/products/sim-card-asia-10-countries">Cek di sini</a>.</p></div></details>
-<details class="gkth-faq-i"><summary class="gkth-faq-s"><h3 class="gkth-faq-q">Apakah eSIM Thailand bisa digunakan juga di Singapore dan Malaysia?</h3></summary><div class="gkth-faq-a"><p class="gkth-faq-p">Bisa. Tersedia pilihan paket <a class="gkth-link" href="https://gkomunika.com/products/esim-singapore-malaysia-thailand-indonesia">eSIM Thailand, Singapore, dan Malaysia</a> yang bisa kamu pilih.</p></div></details>
-<details class="gkth-faq-i"><summary class="gkth-faq-s"><h3 class="gkth-faq-q">Bagaimana cara membeli eSIM Thailand di Global Komunika?</h3></summary><div class="gkth-faq-a"><p class="gkth-faq-p">Kamu bisa membeli eSIM Thailand langsung melalui website Global Komunika dengan langkah berikut:</p><ol class="gkth-faq-ol"><li>Pilih produk eSIM sesuai negara tujuan perjalanan.</li><li>Tentukan masa aktif dan pilihan kuota.</li><li>Masukkan email aktif untuk menerima informasi pesanan.</li><li>Selesaikan pembayaran melalui metode yang tersedia.</li><li>Ikuti petunjuk instalasi eSIM yang dikirimkan setelah pembelian.</li></ol></div></details>
-<details class="gkth-faq-i"><summary class="gkth-faq-s"><h3 class="gkth-faq-q">Kapan barcode eSIM bisa diterima?</h3></summary><div class="gkth-faq-a"><p class="gkth-faq-p">Barcode akan dikirimkan melalui alamat email yang terdaftar setelah pembayaran pesanan selesai.</p></div></details>
+{%- for block in section.blocks -%}
+  {%- if block.type == 'faq' -%}
+<details class="gkth-faq-i"{% if block.settings.open_default %} open{% endif %} {{ block.shopify_attributes }}><summary class="gkth-faq-s"><h3 class="gkth-faq-q">{{ block.settings.question | escape }}</h3></summary><div class="gkth-faq-a">{{ block.settings.answer | replace: '#GANTI-LINK-SIM-CARD-EROPA', sim_card_url }}</div></details>
+  {%- endif -%}
+{%- endfor -%}
     </div>
   </div>
 </section>
@@ -490,96 +523,39 @@
 <!-- ============ CTA AKHIR ============ -->
 <section class="gkth-final" id="gkth-final">
   <div class="gkth-wrap">
-    <h2 class="gkth-h2">Mau liburan ke Thailand tanpa khawatir kehabisan koneksi internet?</h2>
-    <p class="gkth-final-p">Siapkan eSIM Thailand dari Global Komunika sebelum berangkat!</p>
-    <a class="gkth-btn gkth-btn--light" href="#gkth-paket">Pilih paket eSIM Thailand</a>
+    <h2 class="gkth-h2">{{ section.settings.final_title | escape }}</h2>
+    <p class="gkth-final-p">{{ section.settings.final_body | escape }}</p>
+    <a class="gkth-btn gkth-btn--light" href="{{ section.settings.final_btn_url | default: '#gkth-paket' }}">{{ section.settings.final_btn_label | escape }}</a>
   </div>
 </section>
 
+{%- assign faq_blocks = section.blocks | where: 'type', 'faq' -%}
+{%- if faq_blocks.size > 0 -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {%- for block in faq_blocks -%}
     {
       "@type": "Question",
-      "name": "Apa itu eSIM Thailand?",
+      "name": {{ block.settings.question | json }},
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "eSIM Thailand adalah kartu SIM digital yang memungkinkan kamu mengakses internet selama berada di Thailand tanpa perlu menggunakan kartu SIM fisik. eSIM dipasang langsung pada smartphone yang sudah mendukung teknologi eSIM."
+        "text": {{ block.settings.answer | replace: '#GANTI-LINK-SIM-CARD-EROPA', sim_card_url | strip_html | strip_newlines | json }}
       }
-    },
-    {
-      "@type": "Question",
-      "name": "Apakah eSIM Thailand bisa digunakan untuk hotspot?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ya. Produk eSIM Thailand Global Komunika mendukung personal hotspot atau tethering. Kamu bisa membagikan koneksi internet ke perangkat lain yang kompatibel sesuai ketentuan paket."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Apakah eSIM Thailand tersedia dalam paket unlimited?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ya, tersedia pilihan paket dengan skema Daily Data Unlimited. Setelah mencapai batas penggunaan wajar, kecepatan dapat diturunkan menjadi 128 kbps dan direset pada hari berikutnya. Selain itu, tersedia juga pilihan Big Data dengan kuota yang dapat digunakan selama masa berlaku tanpa batas harian. Jika kuota habis, layanan internet akan terputus."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "eSIM Thailand Global Komunika memakai jaringan operator apa?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "eSIM Thailand Global Komunika terhubung ke jaringan operator lokal di Thailand. Jaringan yang didukung antara lain AIS dan DTAC, tergantung paket yang kamu pilih. Daftar lengkap jaringan tiap paket ada di bagian Product Details pada halaman produk. Setelah tiba di Thailand, HP kamu tersambung ke jaringan yang tersedia di lokasi. Pastikan data roaming pada eSIM sudah aktif."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Apakah semua HP bisa menggunakan eSIM Thailand?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Tidak semua smartphone mendukung eSIM. Pastikan perangkat kamu memiliki dukungan eSIM, tidak terkunci operator (carrier lock), dan kompatibel dengan produk yang dipilih sebelum membeli."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Bagaimana jika HP saya tidak mendukung eSIM?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Jangan khawatir! Global Komunika juga menyediakan SIM Card Thailand mulai dari Rp59.000 sebagai alternatif."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Apakah eSIM Thailand bisa digunakan juga di Singapore dan Malaysia?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Bisa. Tersedia pilihan paket eSIM Thailand, Singapore, dan Malaysia yang bisa kamu pilih."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Bagaimana cara membeli eSIM Thailand di Global Komunika?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Kamu bisa membeli eSIM Thailand langsung melalui website Global Komunika dengan langkah berikut: 1. Pilih produk eSIM sesuai negara tujuan perjalanan. 2. Tentukan masa aktif dan pilihan kuota. 3. Masukkan email aktif untuk menerima informasi pesanan. 4. Selesaikan pembayaran melalui metode yang tersedia. 5. Ikuti petunjuk instalasi eSIM yang dikirimkan setelah pembelian."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Kapan barcode eSIM bisa diterima?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Barcode akan dikirimkan melalui alamat email yang terdaftar setelah pembayaran pesanan selesai."
-      }
-    }
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
   ]
 }
 </script>
+{%- endif -%}
 </div>
 <script>
 (function () {
   'use strict';
+  var root = document.getElementById('gk-section-{{ section.id }}');
+  if (!root) return;
   /* ===== PENGATURAN (ubah di sini) ===== */
   var CONFIG = {
     autoScrollMs: 2000,      /* testimoni: geser otomatis tiap 2 detik */
@@ -594,7 +570,7 @@
   /* ===== Slider horizontal (paket + testimoni) ===== */
   function initTrack(track) {
     var id = track.id;
-    var ctrls = id ? document.querySelectorAll('[data-gkth-for="' + id + '"]') : [];
+    var ctrls = id ? root.querySelectorAll('[data-gkth-for="' + id + '"]') : [];
     var prev = null, next = null, groups = [];
     Array.prototype.forEach.call(ctrls, function (c) {
       var p = c.querySelector('[data-gkth-dir="-1"]'), n = c.querySelector('[data-gkth-dir="1"]');
@@ -716,7 +692,7 @@
     try { window.sessionStorage.setItem(key, JSON.stringify({ p: p, t: Date.now() })); } catch (e) {}
   }
   function initPrices() {
-    var els = document.querySelectorAll('.gkth-price-val[data-gkth-handle]');
+    var els = root.querySelectorAll('.gkth-price-val[data-gkth-handle]');
     var groups = {};
     Array.prototype.forEach.call(els, function (el) {
       var h = el.getAttribute('data-gkth-handle');
@@ -729,7 +705,8 @@
       var cached = readCache('gkth:price:' + h);
       if (cached) { apply(cached); return; }
       if (!window.fetch) return;
-      window.fetch('/products/' + h + '.js', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+      var u = window.location.protocol === 'file:' ? 'https://gkomunika.com/products/' + h + '.js' : '/products/' + h + '.js';
+      window.fetch(u, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
         .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
         .then(function (data) {
           var p = cheapest(data, fb);
@@ -740,9 +717,9 @@
   }
 
   function init() {
-    Array.prototype.forEach.call(document.querySelectorAll('.gkth-track'), initTrack);
-    Array.prototype.forEach.call(document.querySelectorAll('[data-gkth-vs]'), initVs);
-    Array.prototype.forEach.call(document.querySelectorAll('[data-gkth-faq]'), initFaq);
+    Array.prototype.forEach.call(root.querySelectorAll('.gkth-track'), initTrack);
+    Array.prototype.forEach.call(root.querySelectorAll('[data-gkth-vs]'), initVs);
+    Array.prototype.forEach.call(root.querySelectorAll('[data-gkth-faq]'), initFaq);
     initPrices();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -766,12 +743,1131 @@
       "type": "text",
       "id": "hero_image_url",
       "label": "Hero Image URL (CDN)",
-      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/LP_Thailand.png?v=1794971931"
+      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Thai_Longtail_Boats_Beneath_Limestone_Karsts.png?v=1798009941"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Hero Image Alt Text",
+      "default": "Perahu longtail di pantai Thailand dengan tebing karst batu kapur dan laut berwarna toska"
+    },
+    {
+      "type": "text",
+      "id": "compat_text_desktop",
+      "label": "Compat Button Text (Desktop)",
+      "default": "Cek HP yang support eSIM"
+    },
+    {
+      "type": "text",
+      "id": "compat_text_mobile",
+      "label": "Compat Button Text (Mobile)",
+      "default": "Cek HP support"
+    },
+    {
+      "type": "text",
+      "id": "compat_url",
+      "label": "Compat Button Link",
+      "default": "#gkth-cek-hp"
+    },
+    {
+      "type": "text",
+      "id": "hero_highlight",
+      "label": "Hero Highlight Badge",
+      "default": "eSIM"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "Thailand"
+    },
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "default": "Internet Praktis untuk Traveling Tanpa Ganti SIM Card"
+    },
+    {
+      "type": "html",
+      "id": "intro_paragraph_1",
+      "label": "Intro Paragraph 1",
+      "default": "Berburu street food di Bangkok, belanja di night market, hingga menikmati pantai di Phuket? Tetap online selama liburan tanpa ribet ganti SIM Card!"
+    },
+    {
+      "type": "html",
+      "id": "intro_paragraph_2",
+      "label": "Intro Paragraph 2",
+      "default": "eSIM Thailand dari Global Komunika menyediakan internet 4G/5G dengan pilihan paket mulai <span class=\"gkth-price-val\" data-gkth-handle=\"esim-thailand\" data-gkth-fallback=\"39000\">Rp39.000</span> dan masa aktif 3–30 hari. QR Code dikirim ke email setelah pembayaran, praktis disiapkan sebelum berangkat."
+    },
+    {
+      "type": "text",
+      "id": "hero_cta_label",
+      "label": "Hero CTA Label",
+      "default": "Pilih paket eSIM Thailand"
+    },
+    {
+      "type": "text",
+      "id": "hero_cta_url",
+      "label": "Hero CTA Link",
+      "default": "#gkth-paket"
+    },
+    {
+      "type": "text",
+      "id": "hero_note",
+      "label": "Hero Note",
+      "default": "QR code dikirim ke email setelah pembayaran"
+    },
+    {
+      "type": "text",
+      "id": "paket_title",
+      "label": "Paket Heading",
+      "default": "Pilih Paket Internet Thailand Sesuai Gaya Travelingmu"
+    },
+    {
+      "type": "textarea",
+      "id": "paket_lead",
+      "label": "Paket Lead",
+      "default": "Cek harga eSIM Thailand dan pilih paket data sesuai durasi perjalanan serta kebutuhan internet kamu"
+    },
+    {
+      "type": "text",
+      "id": "paket_group_label",
+      "label": "Paket Sub-Heading",
+      "default": "eSIM"
+    },
+    {
+      "type": "text",
+      "id": "gsim_heading",
+      "label": "gSim! Heading",
+      "default": "gSim!"
+    },
+    {
+      "type": "textarea",
+      "id": "gsim_description",
+      "label": "gSim! Description",
+      "default": "Aktivasi sekali, bisa top up kapan saja, dan tetap terkoneksi saat transit. Satu gSim! untuk berbagai perjalanan!"
+    },
+    {
+      "type": "text",
+      "id": "compare_title",
+      "label": "Comparison Heading",
+      "default": "eSIM atau SIM Card, atau gSim! Mana Yang Lebih Cocok?"
+    },
+    {
+      "type": "textarea",
+      "id": "compare_lead",
+      "label": "Comparison Lead (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_criteria",
+      "label": "Criteria Column Label",
+      "default": "Kriteria"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_esim",
+      "label": "Column 1 Label",
+      "default": "eSIM"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_gsim",
+      "label": "Column 2 Label",
+      "default": "gSim!"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_sim",
+      "label": "Column 3 Label",
+      "default": "SIM Card"
+    },
+    {
+      "type": "html",
+      "id": "compare_note",
+      "label": "Comparison Footnote",
+      "default": "*Cek informasi coverage pada halaman produk"
+    },
+    {
+      "type": "text",
+      "id": "hp_title",
+      "label": "Cek HP Heading",
+      "default": "Cara Cek HP Support eSIM Sebelum Membeli eSIM Thailand"
+    },
+    {
+      "type": "textarea",
+      "id": "hp_lead",
+      "label": "Cek HP Lead",
+      "default": "3 cara mudah untuk mengetahui apakah HP kamu mendukung penggunaan eSIM."
+    },
+    {
+      "type": "text",
+      "id": "alt_title",
+      "label": "Alt SIM Card Heading",
+      "default": "HP Tidak Mendukung eSIM?"
+    },
+    {
+      "type": "html",
+      "id": "alt_body",
+      "label": "Alt SIM Card Description",
+      "default": "Jika HP kamu belum mendukung eSIM, jangan khawatir! Global Komunika juga menyediakan SIM Card Thailand mulai dari Rp59.000 sebagai alternatif agar kamu tetap terhubung selama perjalanan."
+    },
+    {
+      "type": "text",
+      "id": "alt_btn_label",
+      "label": "Alt SIM Card Button Label",
+      "default": "Cek SIM Card Thailand"
+    },
+    {
+      "type": "text",
+      "id": "sim_card_url",
+      "label": "SIM Card Fallback Link",
+      "default": "https://gkomunika.com/products/sim-card-asia-10-countries"
+    },
+    {
+      "type": "text",
+      "id": "act_title",
+      "label": "Aktivasi Heading",
+      "default": "Cara Aktivasi eSIM Thailand"
+    },
+    {
+      "type": "textarea",
+      "id": "act_lead",
+      "label": "Aktivasi Lead",
+      "default": "Ikuti 3 langkah berikut agar eSIM siap digunakan selama perjalanan ke Thailand."
+    },
+    {
+      "type": "textarea",
+      "id": "activation_note",
+      "label": "Catatan Penting Aktivasi",
+      "default": "Khusus paket eSIM Thailand, scan QR code setelah kamu tiba di Thailand. Masa aktif dihitung sejak QR di-scan."
+    },
+    {
+      "type": "text",
+      "id": "why_title",
+      "label": "Mengapa Heading",
+      "default": "Mengapa Membeli eSIM Thailand di Global Komunika?"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_testimonials",
+      "label": "Tampilkan Section Testimoni",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "review_title",
+      "label": "Testimoni Heading",
+      "default": "Testimoni Pelanggan eSIM Thailand Global Komunika"
+    },
+    {
+      "type": "number",
+      "id": "review_autoscroll_ms",
+      "label": "Auto-scroll Interval (ms)",
+      "default": 2000
+    },
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "FAQ Heading",
+      "default": "FAQ eSIM Thailand"
+    },
+    {
+      "type": "text",
+      "id": "final_title",
+      "label": "Final CTA Heading",
+      "default": "Mau liburan ke Thailand tanpa khawatir kehabisan koneksi internet?"
+    },
+    {
+      "type": "textarea",
+      "id": "final_body",
+      "label": "Final CTA Description",
+      "default": "Siapkan eSIM Thailand dari Global Komunika sebelum berangkat!"
+    },
+    {
+      "type": "text",
+      "id": "final_btn_label",
+      "label": "Final CTA Button Label",
+      "default": "Pilih paket eSIM Thailand"
+    },
+    {
+      "type": "text",
+      "id": "final_btn_url",
+      "label": "Final CTA Button Link",
+      "default": "#gkth-paket"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero_chip",
+      "name": "Hero Chip",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "wifi",
+              "label": "WiFi / Signal"
+            },
+            {
+              "value": "tag",
+              "label": "Price Tag"
+            },
+            {
+              "value": "cal",
+              "label": "Calendar"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            }
+          ],
+          "default": "wifi"
+        },
+        {
+          "type": "text",
+          "id": "prefix_text",
+          "label": "Prefix Text (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Static Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_live_price",
+          "label": "Fetch Cheapest Product Price",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "price_handle",
+          "label": "Product Handle"
+        },
+        {
+          "type": "number",
+          "id": "price_fallback",
+          "label": "Fallback Price (Number)",
+          "default": 0
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Fallback Price Text"
+        }
+      ]
+    },
+    {
+      "type": "package_card",
+      "name": "Kartu Paket",
+      "settings": [
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "Penempatan",
+          "options": [
+            {
+              "value": "slider",
+              "label": "Slider Paket Utama"
+            },
+            {
+              "value": "gsim",
+              "label": "Slot gSim! Featured"
+            }
+          ],
+          "default": "slider"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produk Shopify (Opsional)"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Badge Tag",
+          "default": "eSIM"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nama Paket"
+        },
+        {
+          "type": "text",
+          "id": "coverage",
+          "label": "Cakupan Negara"
+        },
+        {
+          "type": "select",
+          "id": "flag_1",
+          "label": "Bendera 1",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "th",
+              "label": "Thailand"
+            },
+            {
+              "value": "sg",
+              "label": "Singapore"
+            },
+            {
+              "value": "my",
+              "label": "Malaysia"
+            },
+            {
+              "value": "vn",
+              "label": "Vietnam"
+            },
+            {
+              "value": "jp",
+              "label": "Japan"
+            },
+            {
+              "value": "kr",
+              "label": "South Korea"
+            }
+          ],
+          "default": "th"
+        },
+        {
+          "type": "select",
+          "id": "flag_2",
+          "label": "Bendera 2",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "th",
+              "label": "Thailand"
+            },
+            {
+              "value": "sg",
+              "label": "Singapore"
+            },
+            {
+              "value": "my",
+              "label": "Malaysia"
+            },
+            {
+              "value": "vn",
+              "label": "Vietnam"
+            },
+            {
+              "value": "jp",
+              "label": "Japan"
+            },
+            {
+              "value": "kr",
+              "label": "South Korea"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "flag_3",
+          "label": "Bendera 3",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "th",
+              "label": "Thailand"
+            },
+            {
+              "value": "sg",
+              "label": "Singapore"
+            },
+            {
+              "value": "my",
+              "label": "Malaysia"
+            },
+            {
+              "value": "vn",
+              "label": "Vietnam"
+            },
+            {
+              "value": "jp",
+              "label": "Japan"
+            },
+            {
+              "value": "kr",
+              "label": "South Korea"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "flag_4",
+          "label": "Bendera 4",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "th",
+              "label": "Thailand"
+            },
+            {
+              "value": "sg",
+              "label": "Singapore"
+            },
+            {
+              "value": "my",
+              "label": "Malaysia"
+            },
+            {
+              "value": "vn",
+              "label": "Vietnam"
+            },
+            {
+              "value": "jp",
+              "label": "Japan"
+            },
+            {
+              "value": "kr",
+              "label": "South Korea"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "flag_more_label",
+          "label": "Badge Flag Tambahan (e.g. +, +2, +7)"
+        },
+        {
+          "type": "text",
+          "id": "price_prefix",
+          "label": "Teks Sebelum Harga",
+          "default": "Mulai dari"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Handle Produk (Live Price)"
+        },
+        {
+          "type": "number",
+          "id": "price_fallback",
+          "label": "Harga Angka Fallback",
+          "default": 19000
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Teks Harga Fallback",
+          "default": "Rp19.000"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Teks Tombol",
+          "default": "Lihat paket"
+        },
+        {
+          "type": "text",
+          "id": "button_url",
+          "label": "Link Tombol"
+        }
+      ]
+    },
+    {
+      "type": "comparison_row",
+      "name": "Baris Perbandingan",
+      "settings": [
+        {
+          "type": "text",
+          "id": "criteria",
+          "label": "Kriteria"
+        },
+        {
+          "type": "text",
+          "id": "esim_text",
+          "label": "Nilai eSIM"
+        },
+        {
+          "type": "checkbox",
+          "id": "esim_positive",
+          "label": "eSIM Centang Biru (Positif)",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "gsim_text",
+          "label": "Nilai gSim!"
+        },
+        {
+          "type": "checkbox",
+          "id": "gsim_positive",
+          "label": "gSim! Centang Biru (Positif)",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "sim_text",
+          "label": "Nilai SIM Card"
+        },
+        {
+          "type": "checkbox",
+          "id": "sim_positive",
+          "label": "SIM Card Centang Biru (Positif)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "hp_check",
+      "name": "Cara Cek HP",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "android",
+              "label": "Android"
+            },
+            {
+              "value": "ios",
+              "label": "iPhone / iOS"
+            },
+            {
+              "value": "hash",
+              "label": "Dial *#06#"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            }
+          ],
+          "default": "android"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Judul Perangkat / Metode"
+        },
+        {
+          "type": "text",
+          "id": "path",
+          "label": "Langkah Menu (pisahkan dengan >)"
+        },
+        {
+          "type": "textarea",
+          "id": "result",
+          "label": "Penjelasan Hasil"
+        }
+      ]
+    },
+    {
+      "type": "activation_step",
+      "name": "Langkah Aktivasi",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Judul Langkah"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Deskripsi Langkah"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_done",
+          "label": "Langkah Terakhir (Badge Hijau)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "why_item",
+      "name": "Kartu Keunggulan",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Angka / Badge"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Judul"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Deskripsi"
+        }
+      ]
+    },
+    {
+      "type": "testimonial",
+      "name": "Testimoni Pelanggan",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating Bintang",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Isi Testimoni"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Nama Pelanggan"
+        },
+        {
+          "type": "text",
+          "id": "trip",
+          "label": "Keterangan Paket / Trip"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Pertanyaan FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pertanyaan"
+        },
+        {
+          "type": "html",
+          "id": "answer",
+          "label": "Jawaban (HTML)"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_default",
+          "label": "Terbuka Secara Default",
+          "default": false
+        }
+      ]
     }
   ],
   "presets": [
     {
-      "name": "Landing Page Thailand"
+      "name": "Landing Page Thailand",
+      "blocks": [
+        {
+          "type": "hero_chip",
+          "settings": {
+            "icon": "wifi",
+            "prefix_text": "",
+            "text": "4G/5G",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
+          }
+        },
+        {
+          "type": "hero_chip",
+          "settings": {
+            "icon": "tag",
+            "prefix_text": "Mulai ",
+            "text": "",
+            "use_live_price": true,
+            "price_handle": "esim-thailand",
+            "price_fallback": 39000,
+            "price_text": "Rp39.000"
+          }
+        },
+        {
+          "type": "hero_chip",
+          "settings": {
+            "icon": "cal",
+            "prefix_text": "",
+            "text": "Masa aktif 3–30 hari",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
+          }
+        },
+        {
+          "type": "package_card",
+          "settings": {
+            "placement": "slider",
+            "tag": "eSIM",
+            "title": "Thailand",
+            "coverage": "1 negara",
+            "flag_1": "th",
+            "flag_2": "",
+            "flag_3": "",
+            "flag_4": "",
+            "flag_more_label": "",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-thailand",
+            "price_fallback": 39000,
+            "price_text": "Rp39.000",
+            "button_url": "https://gkomunika.com/products/esim-thailand",
+            "button_label": "Lihat paket"
+          }
+        },
+        {
+          "type": "package_card",
+          "settings": {
+            "placement": "slider",
+            "tag": "eSIM",
+            "title": "Thailand Singapore Malaysia",
+            "coverage": "3 negara",
+            "flag_1": "th",
+            "flag_2": "sg",
+            "flag_3": "my",
+            "flag_4": "",
+            "flag_more_label": "",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-singapore-malaysia-thailand-indonesia",
+            "price_fallback": 49000,
+            "price_text": "Rp49.000",
+            "button_url": "https://gkomunika.com/products/esim-singapore-malaysia-thailand-indonesia",
+            "button_label": "Lihat paket"
+          }
+        },
+        {
+          "type": "package_card",
+          "settings": {
+            "placement": "slider",
+            "tag": "eSIM",
+            "title": "Thailand Singapore Malaysia Vietnam",
+            "coverage": "4 negara",
+            "flag_1": "th",
+            "flag_2": "sg",
+            "flag_3": "my",
+            "flag_4": "vn",
+            "flag_more_label": "",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-singapore-malaysia-thailand-vietnam-indonesia",
+            "price_fallback": 49000,
+            "price_text": "Rp49.000",
+            "button_url": "https://gkomunika.com/products/esim-singapore-malaysia-thailand-vietnam-indonesia",
+            "button_label": "Lihat paket"
+          }
+        },
+        {
+          "type": "package_card",
+          "settings": {
+            "placement": "gsim",
+            "tag": "eSIM",
+            "title": "gSim! Asia",
+            "coverage": "10 negara",
+            "flag_1": "th",
+            "flag_2": "jp",
+            "flag_3": "kr",
+            "flag_4": "",
+            "flag_more_label": "+7",
+            "price_prefix": "Mulai dari",
+            "handle": "gsim-asia",
+            "price_fallback": 59000,
+            "price_text": "Rp59.000",
+            "button_url": "https://gkomunika.com/products/gsim-asia",
+            "button_label": "Lihat gSim! Asia"
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Cara pasang",
+            "esim_text": "Scan QR code",
+            "esim_positive": true,
+            "gsim_text": "Scan QR code",
+            "gsim_positive": true
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Aktivasi",
+            "esim_text": "Setiap membeli eSIM baru",
+            "esim_positive": true,
+            "gsim_text": "1x Aktivasi",
+            "gsim_positive": true
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Top Up Kuota",
+            "esim_text": "Tidak Bisa*",
+            "esim_positive": true,
+            "gsim_text": "Bisa",
+            "gsim_positive": true
+          }
+        },
+        {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Negara Transit",
+            "esim_text": "Tidak mengcover",
+            "esim_positive": true,
+            "gsim_text": "Mengcover negara transit*",
+            "gsim_positive": true
+          }
+        },
+        {
+          "type": "hp_check",
+          "settings": {
+            "icon": "android",
+            "title": "Android",
+            "path": "Pengaturan > Koneksi > Pengelola SIM > Tambah eSIM",
+            "result": "Jika opsi tersebut tersedia, HP kamu mendukung fitur eSIM."
+          }
+        },
+        {
+          "type": "hp_check",
+          "settings": {
+            "icon": "ios",
+            "title": "iPhone",
+            "path": "Pengaturan > Seluler > Tambah eSIM",
+            "result": "Jika tersedia, iPhone kamu mendukung teknologi eSIM."
+          }
+        },
+        {
+          "type": "hp_check",
+          "settings": {
+            "icon": "hash",
+            "title": "*#06#",
+            "path": "",
+            "result": "Ketik *#06#. Jika muncul nomor EID (Embedded Identity Document), berarti perangkat kamu mendukung penggunaan eSIM."
+          }
+        },
+        {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Scan QR Code eSIM",
+            "body": "Buka menu Pengaturan di smartphone, lalu pilih Tambah eSIM. Pindai QR Code yang dikirimkan ke email kamu dan ikuti petunjuk hingga proses instalasi selesai."
+          }
+        },
+        {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Aktifkan Data Roaming",
+            "body": "Setelah eSIM berhasil ditambahkan, aktifkan Data Roaming pada profil eSIM dan atur eSIM sebagai sumber Data Seluler di pengaturan smartphone."
+          }
+        },
+        {
+          "type": "activation_step",
+          "settings": {
+            "is_done": true,
+            "title": "Selesai! eSIM Siap Digunakan",
+            "body": "Setelah tiba di Thailand dan smartphone terhubung ke jaringan yang didukung, eSIM siap digunakan untuk mengakses internet, membuka Google Maps, WhatsApp, dan berbagai aplikasi lainnya."
+          }
+        },
+        {
+          "type": "why_item",
+          "settings": {
+            "badge": "2016",
+            "title": "Global Komunika Pelopor eSIM Sejak 2016",
+            "body": "Koneksi andal di 150+ negara, didukung pengalaman satu dekade lebih"
+          }
+        },
+        {
+          "type": "why_item",
+          "settings": {
+            "badge": "500.000+",
+            "title": "Lebih dari 500.000 eSIM terjual sejak 2016",
+            "body": "Dipercaya oleh para traveler untuk tetap terhubung ke mana pun perjalanan membawa mereka."
+          }
+        },
+        {
+          "type": "why_item",
+          "settings": {
+            "badge": "100%",
+            "title": "Garansi Aktivasi 100%",
+            "body": "Aktivasi mudah, koneksi andal, dan harga bersaing untuk perjalanan tanpa khawatir."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Langsung dipakai begitu tiba di Don Mueang. Lancar dan stabil selama 7 hari di 3 kota berbeda",
+            "author": "G***n",
+            "trip": "Paket 8 Hari, 15GB"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Puas bgt! Admin fast response, cara aktifkannya mudah bahkan bagi yang gaptek. Sampai Thai lgsg aktif tanpa harus ganti fisik simcard. Recommended! Next ke KN pake lagi e-SIM dari sini insyaAllah",
+            "author": "D***a",
+            "trip": "Paket 8 Hari, 15GB"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Respon cepat dan sangat membantu saat sy butuh dadakan. Signal bagus dan gampang meng aktifkan nya. Akan beli dari sini selalu ke negara mana pun. Makasih bantuan nya",
+            "author": "Yuli",
+            "trip": "Paket 8 Hari, 15GB"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Selalu langganan disini. Kode QR dikirim secepat kilat. Jaringan 5G di Singapore dan Thailand. Recommended seller.",
+            "author": "g*****a",
+            "trip": "Paket 5 Hari, 3GB"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Repeat order eSim Global komunika. Pemakaian mudah dan koneksi bagus. 5 hari dithailand dan 1 hari disingapore jaringan lancar",
+            "author": "rouzaliyana",
+            "trip": "Paket 10 Hari, 20GB"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Tokcer lagi! Sudah yg kedua kalinya beli dari sini. Tidak ada masalah aktivasi sama sekali. Tidak perlu pusing dengan kartu sim fisik jg yg biasanya mungil dan perlu buka HP. Very recommended.",
+            "author": "Karinina",
+            "trip": "Paket 10 Hari, 50GB"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "E-Sim berfungsi. Petunjuk pemasangannya sangat mudah. Penjualnya sangat cepat merespons dan mengirim. Sangat merekomendasikan etalase ini.",
+            "author": "Gregg",
+            "trip": "Paket 4 Hari, 2GB/Hari"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Udah langganan esim aku sama toko ini. Gak pernah kecewakan aku dah ini toko. servisnya juga bagus. Harga bersahabat. Overall toko rekomen.",
+            "author": "f*****5",
+            "trip": "Paket 3 Hari, 3GB"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Sudah sering kali belanja di global komunika ke berbagai negara, semua nya bagus signal nya rekomen",
+            "author": "v*****i",
+            "trip": "Paket 5 Hari, 1GB/Hari"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": true,
+            "question": "Apa itu eSIM Thailand?",
+            "answer": "<p class=\"gkth-faq-p\">eSIM Thailand adalah kartu SIM digital yang memungkinkan kamu mengakses internet selama berada di Thailand tanpa perlu menggunakan kartu SIM fisik. eSIM dipasang langsung pada smartphone yang sudah mendukung teknologi eSIM.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah eSIM Thailand bisa digunakan untuk hotspot?",
+            "answer": "<p class=\"gkth-faq-p\">Ya. Produk eSIM Thailand Global Komunika mendukung personal hotspot atau tethering. Kamu bisa membagikan koneksi internet ke perangkat lain yang kompatibel sesuai ketentuan paket.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah eSIM Thailand tersedia dalam paket unlimited?",
+            "answer": "<p class=\"gkth-faq-p\">Ya, tersedia pilihan paket dengan skema Daily Data Unlimited. Setelah mencapai batas penggunaan wajar, kecepatan dapat diturunkan menjadi 128 kbps dan direset pada hari berikutnya.</p><p class=\"gkth-faq-p\">Selain itu, tersedia juga pilihan Big Data dengan kuota yang dapat digunakan selama masa berlaku tanpa batas harian. Jika kuota habis, layanan internet akan terputus.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "eSIM Thailand Global Komunika memakai jaringan operator apa?",
+            "answer": "<p class=\"gkth-faq-p\">eSIM Thailand Global Komunika terhubung ke jaringan operator lokal di Thailand. Jaringan yang didukung antara lain AIS dan DTAC, tergantung paket yang kamu pilih. Daftar lengkap jaringan tiap paket ada di bagian Product Details pada halaman produk.</p><p class=\"gkth-faq-p\">Setelah tiba di Thailand, HP kamu tersambung ke jaringan yang tersedia di lokasi. Pastikan data roaming pada eSIM sudah aktif.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah semua HP bisa menggunakan eSIM Thailand?",
+            "answer": "<p class=\"gkth-faq-p\">Tidak semua smartphone mendukung eSIM. Pastikan perangkat kamu memiliki dukungan eSIM, tidak terkunci operator (carrier lock), dan kompatibel dengan produk yang dipilih sebelum membeli.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Bagaimana jika HP saya tidak mendukung eSIM?",
+            "answer": "<p class=\"gkth-faq-p\">Jangan khawatir! Global Komunika juga menyediakan SIM Card Thailand mulai dari Rp59.000 sebagai alternatif. <a class=\"gkth-link\" href=\"https://gkomunika.com/products/sim-card-asia-10-countries\">Cek di sini</a>.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah eSIM Thailand bisa digunakan juga di Singapore dan Malaysia?",
+            "answer": "<p class=\"gkth-faq-p\">Bisa. Tersedia pilihan paket <a class=\"gkth-link\" href=\"https://gkomunika.com/products/esim-singapore-malaysia-thailand-indonesia\">eSIM Thailand, Singapore, dan Malaysia</a> yang bisa kamu pilih.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Bagaimana cara membeli eSIM Thailand di Global Komunika?",
+            "answer": "<p class=\"gkth-faq-p\">Kamu bisa membeli eSIM Thailand langsung melalui website Global Komunika dengan langkah berikut:</p><ol class=\"gkth-faq-ol\"><li>Pilih produk eSIM sesuai negara tujuan perjalanan.</li><li>Tentukan masa aktif dan pilihan kuota.</li><li>Masukkan email aktif untuk menerima informasi pesanan.</li><li>Selesaikan pembayaran melalui metode yang tersedia.</li><li>Ikuti petunjuk instalasi eSIM yang dikirimkan setelah pembelian.</li></ol>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Kapan barcode eSIM bisa diterima?",
+            "answer": "<p class=\"gkth-faq-p\">Barcode akan dikirimkan melalui alamat email yang terdaftar setelah pembayaran pesanan selesai.</p>"
+          }
+        }
+      ]
     }
   ]
 }

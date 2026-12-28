@@ -1,0 +1,447 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "landing_page_esim_eropa_main": {
+      "type": "landing-page-esim-eropa",
+      "settings": {
+        "hero_image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Paris_Springtime_Eiffel_Tower_Vista.png?v=1798078648",
+        "hero_image_alt": "Menara Eiffel di Paris pada musim semi",
+        "compat_text_desktop": "Cek HP yang support eSIM",
+        "compat_text_mobile": "Cek HP support",
+        "compat_url": "#gkeu-cek-hp",
+        "hero_highlight": "eSIM",
+        "hero_title": "Eropa",
+        "hero_subtitle": "Internet Praktis untuk Traveling ke Berbagai Negara",
+        "intro_paragraph_1": "Jalan-jalan keliling Eropa, menikmati suasana kota Paris, melihat pemandangan pegunungan Swiss, hingga naik kereta antarnegara? Tetap online selama perjalanan tanpa ribet ganti SIM Card!",
+        "intro_paragraph_2": "eSIM Eropa dari Global Komunika menyediakan internet 4G/5G dengan pilihan paket dan cakupan negara sesuai kebutuhan perjalanan. QR Code dikirim ke email setelah pembayaran, praktis disiapkan sebelum berangkat.",
+        "hero_cta_label": "Pilih paket eSIM Eropa",
+        "hero_cta_url": "#gkeu-paket",
+        "hero_note": "QR code dikirim ke email setelah pembayaran",
+        "paket_title": "Pilih Paket Internet Eropa Sesuai Gaya Travelingmu",
+        "paket_lead": "Cek harga eSIM Eropa dan pilih paket data sesuai durasi perjalanan serta kebutuhan internet kamu.",
+        "gsim_heading": "gSim!",
+        "gsim_description": "Aktivasi sekali, bisa top up kapan saja, dan tetap terkoneksi saat transit. Satu gSim! untuk berbagai perjalanan!",
+        "compare_title": "eSIM atau SIM Card, atau gSim! Mana yang Lebih Cocok?",
+        "compare_col_criteria": "Kriteria",
+        "compare_col_esim": "eSIM",
+        "compare_col_gsim": "gSim!",
+        "compare_col_sim": "SIM Card",
+        "compare_note": "*Cek informasi coverage pada <a class=\"gkeu-link\" href=\"https://gkomunika.com/products/gsim-europe\">halaman produk</a>",
+        "hp_title": "Cara Cek HP Support eSIM Sebelum Membeli eSIM Eropa",
+        "hp_lead": "3 cara mudah untuk mengetahui apakah HP kamu mendukung penggunaan eSIM.",
+        "alt_title": "HP Tidak Mendukung eSIM?",
+        "alt_body": "Jika HP kamu belum mendukung eSIM, jangan khawatir! Global Komunika juga menyediakan SIM Card Eropa mulai dari <span class=\"gkeu-price-val\" data-gkeu-handle=\"gsim-card-europe\" data-gkeu-fallback=\"79000\">Rp79.000</span> sebagai alternatif agar kamu tetap terhubung selama perjalanan.",
+        "alt_btn_label": "Cek SIM Card Eropa",
+        "sim_card_url": "https://gkomunika.com/products/gsim-card-europe",
+        "act_title": "Cara Aktivasi eSIM Eropa",
+        "act_lead": "Ikuti 3 langkah berikut agar eSIM siap digunakan selama perjalanan ke Eropa.",
+        "why_title": "Mengapa Membeli eSIM Eropa di Global Komunika?",
+        "show_testimonials": true,
+        "review_title": "Testimoni Pelanggan eSIM Eropa Global Komunika",
+        "review_autoscroll_ms": 2000,
+        "faq_title": "FAQ eSIM Eropa",
+        "final_title": "Mau keliling Eropa tanpa khawatir kehabisan koneksi internet?",
+        "final_body": "Siapkan eSIM Eropa dari Global Komunika sebelum berangkat!",
+        "final_btn_label": "Pilih paket eSIM Eropa",
+        "final_btn_url": "#gkeu-paket"
+      },
+      "blocks": {
+        "hero_chip_1": {
+          "type": "hero_chip",
+          "settings": {
+            "icon": "wifi",
+            "prefix_text": "",
+            "text": "4G/5G",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
+          }
+        },
+        "hero_chip_2": {
+          "type": "hero_chip",
+          "settings": {
+            "icon": "tag",
+            "prefix_text": "Mulai ",
+            "text": "",
+            "use_live_price": true,
+            "price_handle": "esim-europe-timur-balkan",
+            "price_fallback": 19000,
+            "price_text": "Rp19.000"
+          }
+        },
+        "hero_chip_3": {
+          "type": "hero_chip",
+          "settings": {
+            "icon": "cal",
+            "prefix_text": "",
+            "text": "Masa aktif 1-30 hari",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
+          }
+        },
+        "package_card_1": {
+          "type": "package_card",
+          "settings": {
+            "placement": "slider",
+            "tag": "eSIM",
+            "title": "Eropa Balkan",
+            "coverage": "45+ negara",
+            "flag_1": "bg",
+            "flag_2": "ro",
+            "flag_3": "gr",
+            "flag_4": "",
+            "flag_more_label": "+",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-europe-timur-balkan",
+            "price_fallback": 19000,
+            "price_text": "Rp19.000",
+            "button_url": "https://gkomunika.com/products/esim-europe-timur-balkan",
+            "button_label": "Lihat paket"
+          }
+        },
+        "package_card_2": {
+          "type": "package_card",
+          "settings": {
+            "placement": "slider",
+            "tag": "eSIM",
+            "title": "Eropa & Middle Asia",
+            "coverage": "75+ negara",
+            "flag_1": "fr",
+            "flag_2": "tr",
+            "flag_3": "ae",
+            "flag_4": "",
+            "flag_more_label": "+",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-europe-75-countries",
+            "price_fallback": 149000,
+            "price_text": "Rp149.000",
+            "button_url": "https://gkomunika.com/products/esim-europe-75-countries",
+            "button_label": "Lihat paket"
+          }
+        },
+        "package_card_3": {
+          "type": "package_card",
+          "settings": {
+            "placement": "slider",
+            "tag": "eSIM",
+            "title": "Eropa USA Australia New Zealand Singapore Indonesia",
+            "coverage": "60+ negara",
+            "flag_1": "fr",
+            "flag_2": "us",
+            "flag_3": "au",
+            "flag_4": "",
+            "flag_more_label": "+",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-australia-new-zealand-singapore-indonesia-kuota-besar-esim-big-data",
+            "price_fallback": 199000,
+            "price_text": "Rp199.000",
+            "button_url": "https://gkomunika.com/products/esim-australia-new-zealand-singapore-indonesia-kuota-besar-esim-big-data",
+            "button_label": "Lihat paket"
+          }
+        },
+        "package_card_4": {
+          "type": "package_card",
+          "settings": {
+            "placement": "gsim",
+            "tag": "gSim!",
+            "title": "Europe",
+            "coverage": "60+ negara",
+            "flag_1": "fr",
+            "flag_2": "de",
+            "flag_3": "it",
+            "flag_4": "",
+            "flag_more_label": "+",
+            "price_prefix": "Mulai dari",
+            "handle": "gsim-europe",
+            "price_fallback": 79000,
+            "price_text": "Rp79.000",
+            "button_url": "https://gkomunika.com/products/gsim-europe",
+            "button_label": "Lihat gSim!"
+          }
+        },
+        "comparison_row_1": {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Cara pasang",
+            "esim_text": "Scan QR code",
+            "esim_positive": true,
+            "gsim_text": "Scan QR code",
+            "gsim_positive": true,
+            "sim_text": "Pasang kartu di slot SIM",
+            "sim_positive": false
+          }
+        },
+        "comparison_row_2": {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Aktivasi",
+            "esim_text": "Setiap membeli eSIM baru",
+            "esim_positive": false,
+            "gsim_text": "1x aktivasi",
+            "gsim_positive": true,
+            "sim_text": "Setiap membeli SIM Card baru",
+            "sim_positive": false
+          }
+        },
+        "comparison_row_3": {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Top up kuota",
+            "esim_text": "Tidak bisa*",
+            "esim_positive": false,
+            "gsim_text": "Bisa",
+            "gsim_positive": true,
+            "sim_text": "Tidak bisa*",
+            "sim_positive": false
+          }
+        },
+        "comparison_row_4": {
+          "type": "comparison_row",
+          "settings": {
+            "criteria": "Negara transit",
+            "esim_text": "Tidak mengcover",
+            "esim_positive": false,
+            "gsim_text": "Mengcover negara transit*",
+            "gsim_positive": true,
+            "sim_text": "Tidak mengcover",
+            "sim_positive": false
+          }
+        },
+        "hp_check_1": {
+          "type": "hp_check",
+          "settings": {
+            "icon": "android",
+            "title": "Android",
+            "path": "Pengaturan > Koneksi > Pengelola SIM > Tambah eSIM",
+            "result": "Jika opsi tersebut tersedia, HP kamu mendukung fitur eSIM."
+          }
+        },
+        "hp_check_2": {
+          "type": "hp_check",
+          "settings": {
+            "icon": "ios",
+            "title": "iPhone",
+            "path": "Pengaturan > Seluler > Tambah eSIM",
+            "result": "Jika tersedia, iPhone kamu mendukung teknologi eSIM."
+          }
+        },
+        "hp_check_3": {
+          "type": "hp_check",
+          "settings": {
+            "icon": "hash",
+            "title": "*#06#",
+            "path": "",
+            "result": "Ketik *#06#. Jika muncul nomor EID (Embedded Identity Document), berarti perangkat kamu memiliki dukungan eSIM."
+          }
+        },
+        "activation_step_1": {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Scan QR Code eSIM",
+            "body": "Buka menu Pengaturan di smartphone, lalu pilih Tambah eSIM. Pindai QR Code yang dikirimkan ke email kamu dan ikuti petunjuk hingga proses instalasi selesai."
+          }
+        },
+        "activation_step_2": {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Aktifkan Data Roaming",
+            "body": "Setelah eSIM berhasil ditambahkan, aktifkan Data Roaming pada profil eSIM dan atur eSIM sebagai sumber Data Seluler di pengaturan smartphone."
+          }
+        },
+        "activation_step_3": {
+          "type": "activation_step",
+          "settings": {
+            "is_done": true,
+            "title": "Selesai! eSIM Siap Digunakan",
+            "body": "Setelah tiba di Eropa dan smartphone terhubung ke jaringan yang didukung, eSIM siap digunakan untuk mengakses internet, membuka Google Maps, WhatsApp, dan berbagai aplikasi lainnya."
+          }
+        },
+        "why_item_1": {
+          "type": "why_item",
+          "settings": {
+            "badge": "2016",
+            "title": "Global Komunika Pelopor eSIM Sejak 2016",
+            "body": "Koneksi andal di 150+ negara, didukung pengalaman satu dekade lebih"
+          }
+        },
+        "why_item_2": {
+          "type": "why_item",
+          "settings": {
+            "badge": "500.000+",
+            "title": "Lebih dari 500.000 eSIM terjual sejak 2016",
+            "body": "Dipercaya oleh para traveler untuk tetap terhubung ke mana pun perjalanan membawa mereka."
+          }
+        },
+        "why_item_3": {
+          "type": "why_item",
+          "settings": {
+            "badge": "100%",
+            "title": "Garansi Aktivasi 100%",
+            "body": "Aktivasi mudah, koneksi andal, dan harga bersaing untuk perjalanan tanpa khawatir."
+          }
+        },
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Hi Kak, terima kasih ya e-sim'nya sdh sy terima, berfungsi dengan baik & sinyalnya lancar selama saya berada di Kotor-Montenegro, saat transit di Dusseldorf-Germany, saya juga bisa mengunakan internet sangat lancar, skrng baru landing Malaga-Spain, ini saya liat sinyal internetnya juga cukup lancar. Thanks seller.",
+            "author": "p*****a",
+            "trip": "Paket 5 Hari, 3GB"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "27 hari perjalanan Amsterdam - Hamburg - Berlin lancarrrr. Bahkan kadang sinyal lebih baik dari sim card adik ipar yang orang lokal.",
+            "author": "a*****i",
+            "trip": "Paket 30 Hari, 20GB"
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Internet lancar gak ada susah signal sama sekali. Pindah-pindah negara gak ada hambatan juga. Harga juga paling murah dibandingkan yg lain. Recommended!",
+            "author": "f*****b",
+            "trip": "Paket 15 Hari, 10GB"
+          }
+        },
+        "testimonial_4": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Cepet bgt prosesnya fast respond! Buru2 karna dah sampe bandara dan langsung dikirim barcodenya lewat email. Gampang pakenya ga ribet, sinyal oke banget 👍🏻 makasih ya kak 🥰",
+            "author": "r*****o",
+            "trip": "Paket 10 Hari, 10GB"
+          }
+        },
+        "testimonial_5": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "mau kasi reviewwww terjujurrrrr,global komunika mantap bgtttt, dengan harga yg affordable, dan cara ngaktifinnya super gampang tinggal scan qr code,ini sangat membantu perjalanan saya dan sinyal oke bgt,gak ada drama sama sekali,dipake hotspot aman bgtttt, kuota jujurrrr ga cepet abis, ampe check out 4 kaliiiii mantappp next pasti aku order lagi disini. thank you global komunika",
+            "author": "r*****7",
+            "trip": "Paket 30 Hari, 10GB"
+          }
+        },
+        "testimonial_6": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "been a loyal customer for Global Komunika since day 1✨ easy and very convenient for my work. admin very fast response + helpful. everything is always super smooth! will always trust my travel esim from Global Komunika!",
+            "author": "g*****g",
+            "trip": "Paket 5 Hari, 5GB"
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "open_default": true,
+            "question": "Apa itu eSIM Eropa?",
+            "answer": "<p class=\"gkeu-faq-p\">eSIM Eropa adalah kartu SIM digital yang memungkinkan kamu mengakses internet selama berada di Eropa tanpa perlu menggunakan kartu SIM fisik. eSIM dipasang langsung pada smartphone yang sudah mendukung teknologi eSIM.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah eSIM Eropa bisa digunakan untuk hotspot?",
+            "answer": "<p class=\"gkeu-faq-p\">Ya. Produk eSIM Eropa Global Komunika mendukung personal hotspot atau tethering. Kamu bisa membagikan koneksi internet ke perangkat lain yang kompatibel sesuai ketentuan paket.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah eSIM Eropa tersedia dalam paket unlimited?",
+            "answer": "<p class=\"gkeu-faq-p\">Ya, tersedia pilihan paket dengan skema Daily Data Unlimited. Setelah mencapai batas penggunaan wajar, kecepatan dapat diturunkan menjadi 128 kbps dan direset pada hari berikutnya.</p><p class=\"gkeu-faq-p\">Selain itu, tersedia juga pilihan Big Data dengan kuota yang dapat digunakan selama masa berlaku tanpa batas harian. Jika kuota habis, layanan internet akan terputus.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Apakah semua HP bisa menggunakan eSIM Eropa?",
+            "answer": "<p class=\"gkeu-faq-p\">Tidak semua smartphone mendukung eSIM. Pastikan perangkat kamu memiliki dukungan eSIM, tidak terkunci operator (carrier lock), dan kompatibel dengan produk yang dipilih sebelum membeli.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Bagaimana jika HP saya tidak mendukung eSIM?",
+            "answer": "<p class=\"gkeu-faq-p\">Jangan khawatir! Global Komunika juga menyediakan SIM Card Eropa mulai dari <span class=\"gkeu-price-val\" data-gkeu-handle=\"gsim-card-europe\" data-gkeu-fallback=\"79000\">Rp79.000</span> sebagai alternatif. <a class=\"gkeu-link\" href=\"#GANTI-LINK-SIM-CARD-EROPA\" target=\"_blank\" rel=\"noopener noreferrer\">Cek SIM Card di sini</a>.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Bagaimana cara membeli eSIM Eropa di Global Komunika?",
+            "answer": "<p class=\"gkeu-faq-p\">Kamu bisa membeli eSIM Eropa langsung melalui website Global Komunika dengan langkah berikut:</p><ol class=\"gkeu-faq-ol\"><li>Pilih produk eSIM sesuai negara tujuan perjalanan.</li><li>Tentukan masa aktif dan pilihan kuota.</li><li>Masukkan email aktif untuk menerima informasi pesanan.</li><li>Selesaikan pembayaran melalui metode yang tersedia.</li><li>Ikuti petunjuk instalasi eSIM yang dikirimkan setelah pembelian.</li></ol>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Kapan barcode eSIM bisa diterima?",
+            "answer": "<p class=\"gkeu-faq-p\">Barcode akan dikirimkan melalui alamat email yang terdaftar setelah pembayaran pesanan selesai.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "hero_chip_1",
+        "hero_chip_2",
+        "hero_chip_3",
+        "package_card_1",
+        "package_card_2",
+        "package_card_3",
+        "package_card_4",
+        "comparison_row_1",
+        "comparison_row_2",
+        "comparison_row_3",
+        "comparison_row_4",
+        "hp_check_1",
+        "hp_check_2",
+        "hp_check_3",
+        "activation_step_1",
+        "activation_step_2",
+        "activation_step_3",
+        "why_item_1",
+        "why_item_2",
+        "why_item_3",
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3",
+        "testimonial_4",
+        "testimonial_5",
+        "testimonial_6",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "landing_page_esim_eropa_main"
+  ]
+}

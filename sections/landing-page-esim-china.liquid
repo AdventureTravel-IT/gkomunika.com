@@ -1,2419 +1,1328 @@
 {% comment %}
-  Shopify Section for Global Komunika eSIM & SIM Card China landing page.
-  Based on LP_China_Global_Komunika_FINAL.html with dynamic blocks for products, features, steps, testimonials, and FAQs.
+  Shopify Section for Global Komunika Landing Page eSIM China
+  Exact 1:1 match with landing-page-esim-china-final.html with full dynamic Customizer settings and blocks.
 {% endcomment %}
 
-{%- assign hero_img_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/hero_section.webp?v=1792133645' -%}
+{%- assign hero_img_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Golden_Fortress_Above_the_Cloud_Valley.png?v=1798078212' -%}
 {%- if section.settings.hero_image != blank -%}
-  {%- assign hero_img_url = section.settings.hero_image | image_url: width: 1200 -%}
+  {%- assign hero_img_url = section.settings.hero_image | image_url: width: 1600 -%}
 {%- elsif section.settings.hero_image_url != blank -%}
   {%- assign hero_img_url = section.settings.hero_image_url -%}
 {%- endif -%}
-
-{%- assign mascot_img_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/faq.webp?v=1792133641' -%}
-{%- if section.settings.mascot_image != blank -%}
-  {%- assign mascot_img_url = section.settings.mascot_image | image_url: width: 400 -%}
-{%- elsif section.settings.mascot_image_url != blank -%}
-  {%- assign mascot_img_url = section.settings.mascot_image_url -%}
+{%- assign hero_img_srcset = '' -%}
+{%- if section.settings.hero_image != blank -%}
+  {%- capture hero_img_srcset -%}{{ section.settings.hero_image | image_url: width: 800 }} 800w, {{ section.settings.hero_image | image_url: width: 1200 }} 1200w, {{ section.settings.hero_image | image_url: width: 1600 }} 1600w, {{ section.settings.hero_image | image_url: width: 2000 }} 2000w{%- endcapture -%}
+{%- elsif hero_img_url contains 'cdn.shopify.com' -%}
+  {%- capture hero_img_srcset -%}{{ hero_img_url }}&width=800 800w, {{ hero_img_url }}&width=1200 1200w, {{ hero_img_url }}&width=1600 1600w, {{ hero_img_url }}&width=2000 2000w{%- endcapture -%}
 {%- endif -%}
-
-{%- assign steps_img_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/3_langkah_mudah.webp?v=1792209712' -%}
-{%- if section.settings.steps_image != blank -%}
-  {%- assign steps_img_url = section.settings.steps_image | image_url: width: 400 -%}
-{%- elsif section.settings.steps_image_url != blank -%}
-  {%- assign steps_img_url = section.settings.steps_image_url -%}
-{%- endif -%}
-
-{%- assign founder_img_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/pak_andy_hijau.webp?v=1792133640' -%}
-{%- if section.settings.founder_image != blank -%}
-  {%- assign founder_img_url = section.settings.founder_image | image_url: width: 300 -%}
-{%- elsif section.settings.founder_image_url != blank -%}
-  {%- assign founder_img_url = section.settings.founder_image_url -%}
-{%- endif -%}
-
-{%- assign stats_mark_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/GK-logo.webp?v=1792145708' -%}
-{%- if section.settings.stats_mark_image != blank -%}
-  {%- assign stats_mark_url = section.settings.stats_mark_image | image_url: width: 600 -%}
-{%- elsif section.settings.stats_mark_image_url != blank -%}
-  {%- assign stats_mark_url = section.settings.stats_mark_image_url -%}
-{%- endif -%}
-
-{%- assign hero_icon_wa_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/whatsapp-tile.webp?v=1792394040' -%}
-{%- if section.settings.hero_icon_wa != blank -%}
-  {%- assign hero_icon_wa_url = section.settings.hero_icon_wa | image_url: width: 100 -%}
-{%- elsif section.settings.hero_icon_wa_url != blank and section.settings.hero_icon_wa_url != 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/whatsapp.webp?v=1792380556' -%}
-  {%- assign hero_icon_wa_url = section.settings.hero_icon_wa_url -%}
-{%- endif -%}
-
-{%- assign hero_icon_ig_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/instagram-tile.webp?v=1792394040' -%}
-{%- if section.settings.hero_icon_ig != blank -%}
-  {%- assign hero_icon_ig_url = section.settings.hero_icon_ig | image_url: width: 100 -%}
-{%- elsif section.settings.hero_icon_ig_url != blank and section.settings.hero_icon_ig_url != 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/instagram.webp?v=1792380557' -%}
-  {%- assign hero_icon_ig_url = section.settings.hero_icon_ig_url -%}
-{%- endif -%}
-
-{%- assign hero_icon_tt_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/tiktok-tile.webp?v=1792394040' -%}
-{%- if section.settings.hero_icon_tt != blank -%}
-  {%- assign hero_icon_tt_url = section.settings.hero_icon_tt | image_url: width: 100 -%}
-{%- elsif section.settings.hero_icon_tt_url != blank and section.settings.hero_icon_tt_url != 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/tiktok.webp?v=1792380556' -%}
-  {%- assign hero_icon_tt_url = section.settings.hero_icon_tt_url -%}
-{%- endif -%}
-
-{%- assign hero_icon_gg_url = 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/google-tile.webp?v=1792394039' -%}
-{%- if section.settings.hero_icon_google != blank -%}
-  {%- assign hero_icon_gg_url = section.settings.hero_icon_google | image_url: width: 100 -%}
-{%- elsif section.settings.hero_icon_google_url != blank and section.settings.hero_icon_google_url != 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Google.webp?v=1792380669' -%}
-  {%- assign hero_icon_gg_url = section.settings.hero_icon_google_url -%}
-{%- endif -%}
-
-{%- assign wa_number = section.settings.whatsapp_number | default: '628156080055' -%}
-{%- assign wa_text = section.settings.whatsapp_text | default: 'Halo Global Komunika, saya ingin tanya seputar paket internet China' | url_encode -%}
-
+{%- assign sim_card_url = section.settings.sim_card_url | default: 'https://gkomunika.com/products/sim-card-china' -%}
+<link rel="preload" href="https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Book.otf?v=1794546841" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Bold.otf?v=1794546841" as="font" type="font/otf" crossorigin>
 <style>
-#gk-section-{{ section.id }} {
-  --gkcn-blue: {{ section.settings.brand_blue | default: '#005496' }};
-  --gkcn-sky: {{ section.settings.brand_sky | default: '#00ADEE' }};
-  --gkcn-ink: #222222;
-  --gkcn-mute: #5b6670;
-  --gkcn-bg: #F5F8FB;
-  --gkcn-line: #dfe6ec;
-  --gkcn-white: #ffffff;
-  --gkcn-red: #F61708;
-  --gkcn-orange: #EA5A1B;
-  --gkcn-teal: #66C0B6;
-  --gkcn-green: #2E884A;
-  --gkcn-yellow: #FBB526;
-  font-family: "Gotham Rounded", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  color: var(--gkcn-ink);
-  font-size: 16px;
-  line-height: 1.65;
-  background: var(--gkcn-white);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  width: 100%;
-}
-
-#gk-section-{{ section.id }} *,
-#gk-section-{{ section.id }} *::before,
-#gk-section-{{ section.id }} *::after {
-  box-sizing: border-box;
-}
-
-#gk-section-{{ section.id }} img {
-  max-width: 100%;
-  display: block;
-}
-
-:where(#gk-section-{{ section.id }}) h1,
-:where(#gk-section-{{ section.id }}) h2,
-:where(#gk-section-{{ section.id }}) h3,
-:where(#gk-section-{{ section.id }}) p {
-  margin: 0;
-}
-
-#gk-section-{{ section.id }} .gkcn-wrap {
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-#gk-section-{{ section.id }} .gkcn-sec {
-  padding: 64px 0;
-}
-
-#gk-section-{{ section.id }} .gkcn-sec--alt {
-  background: var(--gkcn-bg);
-}
-
-#gk-section-{{ section.id }} .gkcn-h2 {
-  font-weight: 700;
-  font-size: 26px;
-  line-height: 1.25;
-  color: var(--gkcn-blue);
-  letter-spacing: -.01em;
-}
-
-#gk-section-{{ section.id }} .gkcn-lead {
-  margin-top: 12px;
-  color: var(--gkcn-mute);
-  max-width: 620px;
-}
-
-#gk-section-{{ section.id }} .gkcn-head {
-  margin-bottom: 32px;
-}
-
-#gk-section-{{ section.id }} .gkcn-head--c {
-  text-align: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-head--c .gkcn-lead {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* buttons */
-#gk-section-{{ section.id }} .gkcn-btn,
-.gkcn-sticky .gkcn-btn,
-#gkcn-sticky-{{ section.id }} .gkcn-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 0 28px;
-  border-radius: 999px;
-  font: 700 16px/1 "Gotham Rounded", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  text-decoration: none;
-  cursor: pointer;
-  border: 2px solid var(--gkcn-blue, #005496);
-  box-sizing: border-box;
-  transition: background .2s, transform .2s, box-shadow .2s, border-color .2s;
-}
-
-#gk-section-{{ section.id }} .gkcn-btn--main,
-.gkcn-sticky .gkcn-btn--main,
-#gkcn-sticky-{{ section.id }} .gkcn-btn--main {
-  background: var(--gkcn-blue, #005496);
-  color: #fff;
-  border: 2px solid var(--gkcn-blue, #005496);
-  box-shadow: 0 8px 20px rgba(0,84,150,.25);
-}
-
-#gk-section-{{ section.id }} .gkcn-btn--main:hover,
-.gkcn-sticky .gkcn-btn--main:hover,
-#gkcn-sticky-{{ section.id }} .gkcn-btn--main:hover {
-  background: #00427a;
-  border-color: #00427a;
-  color: #fff;
-  transform: translateY(-1px);
-}
-
-#gk-section-{{ section.id }} .gkcn-btn--ghost,
-.gkcn-sticky .gkcn-btn--ghost,
-#gkcn-sticky-{{ section.id }} .gkcn-btn--ghost {
-  background: #fff;
-  color: var(--gkcn-blue, #005496);
-  border: 2px solid var(--gkcn-blue, #005496);
-}
-
-#gk-section-{{ section.id }} .gkcn-btn--ghost:hover,
-.gkcn-sticky .gkcn-btn--ghost:hover,
-#gkcn-sticky-{{ section.id }} .gkcn-btn--ghost:hover {
-  background: #eaf4fb;
-  border-color: var(--gkcn-blue, #005496);
-}
-
-#gk-section-{{ section.id }} .gkcn-btn:focus-visible,
-.gkcn-sticky .gkcn-btn:focus-visible,
-#gkcn-sticky-{{ section.id }} .gkcn-btn:focus-visible,
-#gk-section-{{ section.id }} .gkcn-tab:focus-visible,
-#gk-section-{{ section.id }} .gkcn-faq summary:focus-visible {
-  outline: 3px solid var(--gkcn-sky, #00ADEE);
-  outline-offset: 3px;
-}
-
-/* hero */
-#gk-section-{{ section.id }} .gkcn-hero {
-  padding: 0 0 40px;
-  background: linear-gradient(180deg, #eaf6fd 0%, #fff 100%);
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-grid {
-  display: grid;
-  gap: 24px;
-  align-items: center;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-media {
-  order: -1;
-  position: relative;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-media img {
-  background: transparent;
-  width: 100%;
-  aspect-ratio: 4/3.3;
-  object-fit: cover;
-  object-position: 50% 30%;
-  display: block;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-text {
-  padding: 0 20px;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero h1 {
-  font-weight: 700;
-  font-size: 31px;
-  line-height: 1.25;
-  color: var(--gkcn-blue);
-  letter-spacing: -.015em;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-app {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  vertical-align: middle;
-  gap: 0.15em;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-app-icon {
-  display: inline-block;
-  width: 0.8em;
-  height: 0.8em;
-  object-fit: contain;
-  vertical-align: middle;
-  flex-shrink: 0;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-amp-br {
-  display: inline;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-amp-wrap {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  vertical-align: middle;
-  gap: 0.18em;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-amp {
-  font-weight: 700;
-  color: inherit;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-sub {
-  margin-top: 16px;
-  font-size: 17px;
-  color: #33414d;
-  max-width: 520px;
-}
-
-#gk-section-{{ section.id }} .gkcn-price {
-  margin-top: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  line-height: 1.2;
-}
-
-#gk-section-{{ section.id }} .gkcn-price small {
-  font-size: 14px;
-  color: var(--gkcn-mute);
-  margin-bottom: 2px;
-}
-
-#gk-section-{{ section.id }} .gkcn-price strong {
-  font-size: 34px;
-  font-weight: 700;
-  color: var(--gkcn-ink);
-  letter-spacing: -.02em;
-}
-
-#gk-section-{{ section.id }} .gkcn-hero-cta {
-  margin-top: 20px;
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* stats — biru + watermark GK sesuai hero.png Opsi 4 */
-#gk-section-{{ section.id }} .gkcn-stats {
-  position: relative;
-  overflow: hidden;
-  background: var(--gkcn-blue);
-  color: #fff;
-}
-
-#gk-section-{{ section.id }} .gkcn-stats-wrap {
-  position: relative;
-}
-
-#gk-section-{{ section.id }} .gkcn-stats-mark {
-  position: absolute;
-  right: -20px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 220px;
-  height: auto;
-  opacity: {{ section.settings.stats_mark_opacity | default: 100 | divided_by: 100.0 }};
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  z-index: 0;
-}
-
-#gk-section-{{ section.id }} .gkcn-stats-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding: 26px 0 24px;
-  text-align: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-stats-grid::before {
-  content: "";
-  position: absolute;
-  left: 16.6%;
-  right: 16.6%;
-  top: 44px;
-  border-top: 2px dashed rgba(255,255,255,.45);
-  z-index: 0;
-  pointer-events: none;
-}
-
-#gk-section-{{ section.id }} .gkcn-stat {
-  position: relative;
-  z-index: 1;
-}
-
-#gk-section-{{ section.id }} .gkcn-stat svg {
-  position: relative;
-  z-index: 1;
-  width: 40px;
-  height: 40px;
-  padding: 9px;
-  border-radius: 50%;
-  background: var(--gkcn-sky);
-  box-shadow: 0 0 0 6px var(--gkcn-blue);
-  stroke: #fff;
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  margin: 0 auto 10px;
-  display: block;
-}
-
-#gk-section-{{ section.id }} .gkcn-stat b {
-  display: block;
-  font-size: 17px;
-  line-height: 1.25;
-}
-
-#gk-section-{{ section.id }} .gkcn-stat span {
-  font-size: 12px;
-  color: #cfe8f7;
-  line-height: 1.3;
-  display: block;
-  margin-top: 2px;
-}
-
-/* problem + compare */
-#gk-section-{{ section.id }} .gkcn-problem {
-  display: grid;
-  gap: 28px;
-  align-items: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-compare {
-  border: 1px solid var(--gkcn-line);
-  border-radius: 20px;
-  overflow: hidden;
-  background: #fff;
-}
-
-#gk-section-{{ section.id }} .gkcn-compare table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14.5px;
-}
-
-#gk-section-{{ section.id }} .gkcn-compare th,
-#gk-section-{{ section.id }} .gkcn-compare td {
-  padding: 14px 14px;
-  text-align: left;
-  border-bottom: 1px solid var(--gkcn-line);
-  vertical-align: middle;
-}
-
-#gk-section-{{ section.id }} .gkcn-compare tr:last-child td {
-  border-bottom: 0;
-}
-
-#gk-section-{{ section.id }} .gkcn-compare thead th {
-  background: var(--gkcn-bg);
-  font-size: 13px;
-  color: var(--gkcn-mute);
-  font-weight: 500;
-}
-
-#gk-section-{{ section.id }} .gkcn-compare thead th.gkcn-us {
-  background: var(--gkcn-blue);
-  color: #fff;
-  font-weight: 700;
-}
-
-#gk-section-{{ section.id }} .gkcn-compare td.gkcn-us {
-  background: #eef7fd;
-  text-align: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-compare td.gkcn-them,
-#gk-section-{{ section.id }} .gkcn-compare th.gkcn-them {
-  text-align: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-yes,
-#gk-section-{{ section.id }} .gkcn-no {
-  display: inline-flex;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-#gk-section-{{ section.id }} .gkcn-yes {
-  background: var(--gkcn-green);
-  color: #fff;
-}
-
-#gk-section-{{ section.id }} .gkcn-no {
-  background: #fde4e2;
-  color: #b3140a;
-}
-
-#gk-section-{{ section.id }} .gkcn-small {
-  display: block;
-  font-size: 12px;
-  color: var(--gkcn-mute);
-  margin-top: 4px;
-}
-
-/* benefits (feature cards) */
-#gk-section-{{ section.id }} .gkcn-benefits {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: 1fr;
-}
-
-#gk-section-{{ section.id }} .gkcn-benefit {
-  display: flex;
-  gap: 16px;
-  background: #fff;
-  border: 1px solid var(--gkcn-line);
-  border-radius: 18px;
-  padding: 18px;
-}
-
-#gk-section-{{ section.id }} .gkcn-benefit i {
-  flex: 0 0 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: #e6f5fd;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-benefit svg {
-  width: 24px;
-  height: 24px;
-  stroke: var(--gkcn-blue);
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-#gk-section-{{ section.id }} .gkcn-benefit h3 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--gkcn-ink);
-  line-height: 1.35;
-}
-
-#gk-section-{{ section.id }} .gkcn-benefit p {
-  font-size: 14.5px;
-  color: var(--gkcn-mute);
-  margin-top: 4px;
-}
-
-/* steps */
-#gk-section-{{ section.id }} .gkcn-steps {
-  display: grid;
-  gap: 16px;
-  counter-reset: gkcnstep;
-}
-
-#gk-section-{{ section.id }} .gkcn-step {
-  position: relative;
-  background: #fff;
-  border-radius: 20px;
-  padding: 22px 20px 22px 76px;
-  border: 1px solid var(--gkcn-line);
-}
-
-#gk-section-{{ section.id }} .gkcn-step::before {
-  counter-increment: gkcnstep;
-  content: counter(gkcnstep);
-  position: absolute;
-  left: 20px;
-  top: 20px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--gkcn-sky);
-  color: #fff;
-  font-weight: 700;
-  font-size: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-step h3 {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--gkcn-blue);
-}
-
-#gk-section-{{ section.id }} .gkcn-step p {
-  margin-top: 4px;
-  font-size: 15px;
-  color: var(--gkcn-mute);
-}
-
-/* reviews */
-#gk-section-{{ section.id }} .gkcn-rv {
-  position: relative;
-  padding: 0 26px;
-}
-
-#gk-section-{{ section.id }} .gkcn-rv-view {
-  overflow: hidden;
-}
-
-#gk-section-{{ section.id }} .gkcn-rv-track {
-  --pv: 1;
-  display: flex;
-  gap: 14px;
-  transition: transform .45s ease;
-  will-change: transform;
-}
-
-#gk-section-{{ section.id }} .gkcn-rv-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid var(--gkcn-line);
-  color: var(--gkcn-blue);
-  font: 700 28px/1 "Gotham Rounded", system-ui, sans-serif;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,.12);
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 3px;
-}
-
-#gk-section-{{ section.id }} .gkcn-rv-btn:hover {
-  background: #eaf4fb;
-}
-
-#gk-section-{{ section.id }} .gkcn-rv-btn:focus-visible {
-  outline: 3px solid var(--gkcn-sky);
-  outline-offset: 2px;
-}
-
-#gk-section-{{ section.id }} .gkcn-rv-prev {
-  left: -14px;
-}
-
-#gk-section-{{ section.id }} .gkcn-rv-next {
-  right: -14px;
-}
-
-#gk-section-{{ section.id }} .gkcn-review {
-  flex: 0 0 calc((100% - 14px * (var(--pv) - 1)) / var(--pv));
-  background: #fff;
-  border: 1px solid var(--gkcn-line);
-  border-radius: 18px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-}
-
-#gk-section-{{ section.id }} .gkcn-stars {
-  color: var(--gkcn-yellow);
-  letter-spacing: 2px;
-  font-size: 16px;
-  line-height: 1;
-}
-
-#gk-section-{{ section.id }} .gkcn-review p {
-  margin-top: 10px;
-  font-size: 15px;
-  flex: 1;
-}
-
-#gk-section-{{ section.id }} .gkcn-who {
-  margin-top: 12px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--gkcn-blue);
-}
-
-#gk-section-{{ section.id }} .gkcn-who span {
-  font-weight: 400;
-  color: var(--gkcn-mute);
-}
-
-/* packages / products */
-#gk-section-{{ section.id }} .gkcn-tabs {
-  display: inline-flex;
-  background: #e8eef4;
-  border-radius: 999px;
-  padding: 5px;
-  margin-bottom: 22px;
-}
-
-#gk-section-{{ section.id }} .gkcn-tab {
-  min-height: 44px;
-  padding: 0 24px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  font: 700 15px/1 "Gotham Rounded", system-ui, sans-serif;
-  color: var(--gkcn-mute);
-  cursor: pointer;
-}
-
-#gk-section-{{ section.id }} .gkcn-tab[aria-selected="true"] {
-  background: #fff;
-  color: var(--gkcn-blue);
-  box-shadow: 0 2px 8px rgba(0,0,0,.1);
-}
-
-#gk-section-{{ section.id }} .gkcn-pk {
-  position: relative;
-  padding: 0 26px;
-}
-
-#gk-section-{{ section.id }} .gkcn-pk[hidden] {
-  display: none;
-}
-
-#gk-section-{{ section.id }} .gkcn-pk .gkcn-rv-btn {
-  top: 30%;
-}
-
-#gk-section-{{ section.id }} .gkcn-track {
-  --pv: 1;
-  display: flex;
-  gap: 16px;
-  transition: transform .45s ease;
-  will-change: transform;
-}
-
-#gk-section-{{ section.id }} .gkcn-card {
-  flex: 0 0 calc((100% - 16px * (var(--pv) - 1)) / var(--pv));
-  background: #fff;
-  border: 1px solid var(--gkcn-line);
-  border-radius: 22px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-#gk-section-{{ section.id }} .gkcn-card-img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 809/581;
-  display: block;
-  background: #e8eef4;
-  object-fit: cover;
-}
-
-#gk-section-{{ section.id }} .gkcn-card-body {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-#gk-section-{{ section.id }} .gkcn-card-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-#gk-section-{{ section.id }} .gkcn-flags {
-  display: flex;
-  padding-right: 6px;
-}
-
-#gk-section-{{ section.id }} .gkcn-flag {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  overflow: hidden;
-  display: inline-block;
-  margin-right: -8px;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,.15);
-  position: relative;
-  background: #f0f0f0;
-}
-
-#gk-section-{{ section.id }} .gkcn-flag:first-child {
-  z-index: 3;
-}
-
-#gk-section-{{ section.id }} .gkcn-flag:nth-child(2) {
-  z-index: 2;
-}
-
-#gk-section-{{ section.id }} .gkcn-flag:nth-child(3) {
-  z-index: 1;
-}
-
-#gk-section-{{ section.id }} .gkcn-flag svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-}
-
-#gk-section-{{ section.id }} .gkcn-tag {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--gkcn-blue);
-  background: #e6f5fd;
-  padding: 4px 10px;
-  border-radius: 999px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-
-#gk-section-{{ section.id }} .gkcn-card h3 {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--gkcn-ink);
-  line-height: 1.3;
-}
-
-#gk-section-{{ section.id }} .gkcn-meta {
-  font-size: 13.5px;
-  color: var(--gkcn-mute);
-  margin: 6px 0 14px;
-  line-height: 1.4;
-  flex: 1;
-}
-
-#gk-section-{{ section.id }} .gkcn-from {
-  font-size: 12px;
-  color: var(--gkcn-mute);
-  margin-bottom: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--gkcn-line);
-}
-
-#gk-section-{{ section.id }} .gkcn-from b {
-  display: block;
-  font-size: 19px;
-  color: var(--gkcn-ink);
-  line-height: 1.15;
-  margin-top: 2px;
-}
-
-#gk-section-{{ section.id }} .gkcn-card .gkcn-btn {
-  width: 100%;
-  min-height: 44px;
-  font-size: 14.5px;
-  padding: 0 16px;
-  border-radius: 16px;
-}
-
-/* faq */
-#gk-section-{{ section.id }} .gkcn-faq {
-  max-width: 760px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-#gk-section-{{ section.id }} .gkcn-faq details {
-  background: #fff;
-  border: 1px solid var(--gkcn-line);
-  border-radius: 16px;
-  padding: 16px 20px;
-  transition: box-shadow .2s;
-}
-
-#gk-section-{{ section.id }} .gkcn-faq details[open] {
-  box-shadow: 0 6px 18px rgba(0,84,150,.08);
-}
-
-#gk-section-{{ section.id }} .gkcn-faq summary {
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-  position: relative;
-  padding-right: 28px;
-  font-size: 16px;
-  color: var(--gkcn-blue);
-}
-
-#gk-section-{{ section.id }} .gkcn-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-#gk-section-{{ section.id }} .gkcn-faq summary::after {
-  content: "+";
-  position: absolute;
-  right: 0;
-  top: -2px;
-  font-size: 22px;
-  color: var(--gkcn-blue);
-  font-weight: 700;
-  line-height: 1;
-}
-
-#gk-section-{{ section.id }} .gkcn-faq details[open] summary::after {
-  content: "\2212";
-}
-
-#gk-section-{{ section.id }} .gkcn-faq p {
-  margin-top: 10px;
-  font-size: 14.5px;
-  color: #33414d;
-}
-
-/* founder */
-#gk-section-{{ section.id }} .gkcn-founder {
-  max-width: 760px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-founder-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-#gk-section-{{ section.id }} .gkcn-founder-photo {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #e6f5fd;
-}
-
-#gk-section-{{ section.id }} .gkcn-quote-by b {
-  display: block;
-  font-size: 16px;
-  color: var(--gkcn-ink);
-}
-
-#gk-section-{{ section.id }} .gkcn-quote-by {
-  font-size: 13px;
-  color: var(--gkcn-mute);
-  margin: 0;
-}
-
-#gk-section-{{ section.id }} .gkcn-quote {
-  font-style: italic;
-  color: var(--gkcn-ink);
-  font-size: 15.5px;
-  line-height: 1.7;
-}
-
-/* final */
-#gk-section-{{ section.id }} .gkcn-final {
-  background: var(--gkcn-blue);
-  color: #fff;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-#gk-section-{{ section.id }} .gkcn-final h2 {
-  font-size: 28px;
-  line-height: 1.25;
-  font-weight: 700;
-}
-
-#gk-section-{{ section.id }} .gkcn-final p {
-  margin-top: 12px;
-  color: #d6e8f6;
-  max-width: 520px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-#gk-section-{{ section.id }} .gkcn-final .gkcn-price strong {
-  color: var(--gkcn-yellow);
-}
-
-#gk-section-{{ section.id }} .gkcn-final .gkcn-price small {
-  color: #cfe3f3;
-}
-
-#gk-section-{{ section.id }} .gkcn-final .gkcn-price {
-  align-items: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-final .gkcn-hero-cta {
-  justify-content: center;
-}
-
-#gk-section-{{ section.id }} .gkcn-final .gkcn-btn--main {
-  background: #fff;
-  color: var(--gkcn-blue, #005496);
-  border: 2px solid #fff;
-  box-shadow: none;
-}
-
-#gk-section-{{ section.id }} .gkcn-final .gkcn-btn--main:hover {
-  background: #eaf4fb;
-  border-color: #eaf4fb;
-}
-
-#gk-section-{{ section.id }} .gkcn-final .gkcn-btn--ghost {
-  background: transparent;
-  color: #fff;
-  border: 2px solid #fff;
-}
-
-#gk-section-{{ section.id }} .gkcn-final .gkcn-btn--ghost:hover {
-  background: rgba(255,255,255,.12);
-  border-color: #fff;
-}
-
-/* sticky */
-#gk-section-{{ section.id }} .gkcn-sticky,
-.gkcn-sticky,
-#gkcn-sticky-{{ section.id }} {
-  --gkcn-blue: {{ section.settings.brand_blue | default: '#005496' }};
-  --gkcn-sky: {{ section.settings.brand_sky | default: '#00ADEE' }};
-  --gkcn-ink: #222222;
-  --gkcn-mute: #5b6670;
-  --gkcn-bg: #F5F8FB;
-  --gkcn-line: #dfe6ec;
-  font-family: "Gotham Rounded", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 998;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-  background: rgba(255, 255, 255, 0.96);
-  border-top: 1px solid var(--gkcn-line, #dfe6ec);
-  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
-  transform: translateY(110%);
-  visibility: hidden;
-  transition: transform 0.3s ease, visibility 0.3s ease;
-  pointer-events: none;
-  box-sizing: border-box;
-}
-
-.gkcn-sticky *,
-.gkcn-sticky *::before,
-.gkcn-sticky *::after,
-#gkcn-sticky-{{ section.id }} *,
-#gkcn-sticky-{{ section.id }} *::before,
-#gkcn-sticky-{{ section.id }} *::after {
-  box-sizing: border-box;
-}
-
-#gk-section-{{ section.id }} .gkcn-sticky.gkcn-on,
-.gkcn-sticky.gkcn-on,
-#gkcn-sticky-{{ section.id }}.gkcn-on {
-  transform: translateY(0);
-  visibility: visible;
-  pointer-events: auto;
-}
-
-#gk-section-{{ section.id }} .gkcn-sticky-in,
-.gkcn-sticky-in,
-#gkcn-sticky-{{ section.id }} .gkcn-sticky-in {
-  max-width: 1080px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-#gk-section-{{ section.id }} .gkcn-sticky small,
-.gkcn-sticky small,
-#gkcn-sticky-{{ section.id }} small {
-  display: block;
-  font-size: 12px;
-  color: var(--gkcn-mute, #5b6670);
-  line-height: 1.2;
-}
-
-#gk-section-{{ section.id }} .gkcn-sticky b,
-.gkcn-sticky b,
-#gkcn-sticky-{{ section.id }} b {
-  font-size: 20px;
-  line-height: 1.2;
-  color: var(--gkcn-ink, #222222);
-}
-
-#gk-section-{{ section.id }} .gkcn-sticky .gkcn-btn,
-.gkcn-sticky .gkcn-btn,
-#gkcn-sticky-{{ section.id }} .gkcn-btn {
-  min-height: 48px;
-  padding: 0 24px;
-  font: 700 16px/1 "Gotham Rounded", system-ui, -apple-system, sans-serif;
-  white-space: nowrap;
-}
-
-.gkcn-pad {
-  height: 76px;
-}
-
-/* mascot & general images */
-#gk-section-{{ section.id }} .gkcn-masc[src=""],
-#gk-section-{{ section.id }} img[src=""] {
-  visibility: hidden;
-}
-
-#gk-section-{{ section.id }} .gkcn-masc {
-  display: block;
-  margin: 0 auto 14px;
-  height: 118px;
-  width: auto;
-  object-fit: contain;
-}
-
-/* Responsive Styles */
-@media (min-width: 760px) {
-  #gk-section-{{ section.id }} .gkcn-sec {
-    padding: 88px 0;
-  }
-  #gk-section-{{ section.id }} .gkcn-h2 {
-    font-size: 34px;
-  }
-  #gk-section-{{ section.id }} .gkcn-hero {
-    padding: 72px 0 80px;
-  }
-  #gk-section-{{ section.id }} .gkcn-hero-grid {
-    grid-template-columns: 1fr 1.1fr;
-    gap: 56px;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-  #gk-section-{{ section.id }} .gkcn-hero-text {
-    padding: 0;
-  }
-  #gk-section-{{ section.id }} .gkcn-hero-media {
-    order: 0;
-  }
-  #gk-section-{{ section.id }} .gkcn-hero-media img {
-    position: relative;
-    aspect-ratio: 1/1;
-    border-radius: 32px;
-    object-position: 10% 50%;
-    box-shadow: 0 22px 48px rgba(0,0,0,.1);
-  }
-  #gk-section-{{ section.id }} .gkcn-hero-amp-br {
-    display: none !important;
-  }
-  #gk-section-{{ section.id }} .gkcn-hero h1 {
-    font-size: 46px;
-  }
-  #gk-section-{{ section.id }} .gkcn-hero-sub {
-    font-size: 18px;
-  }
-  #gk-section-{{ section.id }} .gkcn-stats-grid {
-    padding: 30px 0 28px;
-  }
-  #gk-section-{{ section.id }} .gkcn-stats-grid::before {
-    top: 52px;
-  }
-  #gk-section-{{ section.id }} .gkcn-stats-mark {
-    width: 420px;
-    right: -24px;
-  }
-  #gk-section-{{ section.id }} .gkcn-stat svg {
-    width: 46px;
-    height: 46px;
-    padding: 11px;
-  }
-  #gk-section-{{ section.id }} .gkcn-stat b {
-    font-size: 28px;
-  }
-  #gk-section-{{ section.id }} .gkcn-stat span {
-    font-size: 14px;
-  }
-  #gk-section-{{ section.id }} .gkcn-problem {
-    grid-template-columns: .8fr 1.2fr;
-    gap: 48px;
-  }
-  #gk-section-{{ section.id }} .gkcn-compare table {
-    font-size: 15.5px;
-  }
-  #gk-section-{{ section.id }} .gkcn-benefits {
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  #gk-section-{{ section.id }} .gkcn-steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  #gk-section-{{ section.id }} .gkcn-step {
-    padding: 80px 22px 24px;
-  }
-  #gk-section-{{ section.id }} .gkcn-step::before {
-    left: 22px;
-    top: 22px;
-  }
-  #gk-section-{{ section.id }} .gkcn-rv {
-    padding: 0 30px;
-  }
-  #gk-section-{{ section.id }} .gkcn-rv-track {
-    --pv: 3;
-  }
-  #gk-section-{{ section.id }} .gkcn-rv-prev {
-    left: -22px;
-  }
-  #gk-section-{{ section.id }} .gkcn-rv-next {
-    right: -22px;
-  }
-  #gk-section-{{ section.id }} .gkcn-pk {
-    padding: 0 30px;
-  }
-  #gk-section-{{ section.id }} .gkcn-track {
-    --pv: 3;
-  }
-  #gk-section-{{ section.id }} .gkcn-founder-photo {
-    width: 104px;
-    height: 104px;
-    flex-basis: 104px;
-  }
-  #gk-section-{{ section.id }} .gkcn-founder-head {
-    gap: 22px;
-  }
-  #gk-section-{{ section.id }} .gkcn-final h2 {
-    font-size: 38px;
-  }
-  #gk-section-{{ section.id }} .gkcn-sticky,
-  .gkcn-sticky,
-  #gkcn-sticky-{{ section.id }} {
-    display: none !important;
-  }
-  .gkcn-pad {
-    display: none !important;
-  }
-  #gk-section-{{ section.id }} .gkcn-masc {
-    height: 140px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #gk-section-{{ section.id }} * {
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
+@font-face{font-family:"Gotham";font-weight:400;font-style:normal;font-display:swap;src:url("https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Book.otf?v=1794546841") format("opentype");}
+@font-face{font-family:"Gotham";font-weight:700;font-style:normal;font-display:swap;src:url("https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Bold.otf?v=1794546841") format("opentype");}
+
+.gkcn-page{--gkcn-blue:#005496;--gkcn-cyan:#00ADEE;--gkcn-ink:#222222;--gkcn-text:#2B2F33;--gkcn-muted:#5A6570;--gkcn-mist:#F4F7FA;--gkcn-tint:#CCEFFC;--gkcn-tint2:#E3F6FD;--gkcn-line:#DDE4EA;--gkcn-green:#2E884A;--gkcn-star:#FBB526;box-sizing:border-box;color-scheme:light;position:relative;background:#fff;color:var(--gkcn-text);font-family:"Gotham","Gotham Rounded","Montserrat",Arial,Helvetica,sans-serif;font-weight:400;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.gkcn-page *,.gkcn-page *::before,.gkcn-page *::after{box-sizing:border-box}
+:where(.gkcn-page) :is(h1,h2,h3,p,ul,ol,li,blockquote,small,figure){margin:0;padding:0}
+:where(.gkcn-page) :is(ul,ol){list-style:none}
+:where(.gkcn-page) a{color:inherit}
+.gkcn-page button{font-family:inherit}
+.gkcn-page :focus-visible{outline:3px solid var(--gkcn-cyan);outline-offset:3px;border-radius:6px}
+.gkcn-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.gkcn-i{display:block;width:100%;height:100%}
+.gkcn-wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 32px}
+.gkcn-sec{padding:72px 0 80px}
+.gkcn-sec--mist{background:var(--gkcn-mist)}
+.gkcn-h2{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--gkcn-blue);max-width:760px}
+.gkcn-lead{margin-top:12px;color:var(--gkcn-muted);max-width:640px}
+.gkcn-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border-radius:999px;background:var(--gkcn-blue);color:#fff;font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;border:2px solid var(--gkcn-blue);white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}
+.gkcn-btn:hover{background:#003F73;border-color:#003F73}
+.gkcn-btn--light{background:#fff;color:var(--gkcn-blue);border-color:#fff}
+.gkcn-btn--light:hover{background:var(--gkcn-tint2);border-color:var(--gkcn-tint2)}
+.gkcn-tag{display:inline-block;font-weight:700;font-size:15px;line-height:1.45;color:#fff;background:var(--gkcn-blue);border-radius:8px;padding:1px 10px;white-space:nowrap}
+.gkcn-tag-s{background:#8A97A3}
+@media (prefers-reduced-motion:no-preference){.gkcn-page{scroll-behavior:smooth}}
+
+/* ===== HERO ===== */
+.gkcn-hero{position:relative;height:440px;overflow:hidden;background:linear-gradient(180deg,#00487F 0%,#0A6BB0 38%,#2F9BD6 68%,#8FCBEA 88%,#fff 100%);color:#fff}
+.gkcn-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.gkcn-hero-img[src=""]{display:none}
+.gkcn-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,35,75,.52) 0%,rgba(0,35,75,.3) 42%,rgba(0,35,75,0) 72%),linear-gradient(180deg,rgba(0,40,80,.34) 0%,rgba(0,40,80,.12) 70%,rgba(0,40,80,0) 100%)}
+.gkcn-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 92%)}
+.gkcn-hero-in{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 32px;height:100%}
+.gkcn-hero-top{display:flex;justify-content:flex-end;padding-top:28px}
+.gkcn-compat{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--gkcn-blue);color:#fff;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,30,70,.25)}
+.gkcn-compat .gkcn-i{width:18px;height:18px;flex:0 0 18px;color:#fff}
+.gkcn-cmp-m{display:none}
+.gkcn-hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:84px}
+.gkcn-h1{font-weight:700;line-height:1.1;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 14px rgba(0,30,70,.45)}
+.gkcn-hl{text-shadow:none}
+.gkcn-h1-big{display:flex;align-items:center;gap:14px;font-size:48px}
+.gkcn-hl{display:inline-block;background:var(--gkcn-blue);color:#fff;border-radius:12px;padding:0 14px 4px}
+.gkcn-h1-sub{display:block;margin-top:14px;font-weight:400;font-size:22px;line-height:1.35;max-width:700px;color:#fff}
+.gkcn-chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:420px;padding-bottom:6px}
+.gkcn-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--gkcn-ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 4px 14px rgba(0,30,70,.18)}
+.gkcn-chip .gkcn-i{width:18px;height:18px;flex:0 0 18px;color:var(--gkcn-blue)}
+.gkcn-intro{max-width:1120px;margin:0 auto;padding:8px 32px 8px}
+.gkcn-intro-p{max-width:none}.gkcn-intro-p+.gkcn-intro-p{margin-top:12px}
+.gkcn-cta-row{display:flex;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap}
+.gkcn-cta-row .gkcn-btn{min-height:52px;padding:12px 28px}
+.gkcn-note{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gkcn-muted)}
+.gkcn-note span.gkcn-ni{width:24px;height:24px;border-radius:50%;background:var(--gkcn-green);color:#fff;display:grid;place-items:center;flex:0 0 24px}
+.gkcn-note span.gkcn-ni .gkcn-i{width:13px;height:13px}
+
+/* ===== PAKET ===== */
+.gkcn-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.gkcn-arrows{display:flex;gap:10px;flex:0 0 auto}
+.gkcn-arrow{width:48px;height:48px;border-radius:50%;border:2px solid var(--gkcn-blue);background:#fff;color:var(--gkcn-blue);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,color .2s,opacity .2s}
+.gkcn-arrow .gkcn-i{width:20px;height:20px}
+.gkcn-arrow:hover:not(:disabled){background:var(--gkcn-blue);color:#fff}
+.gkcn-arrow:disabled{opacity:.35;cursor:default}
+.gkcn-arrows.gkcn-is-static{display:none}
+.gkcn-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:36px;padding:4px 0 10px}
+.gkcn-track::-webkit-scrollbar{display:none}
+.gkcn-track>*{scroll-snap-align:start}
+.gkcn-track-pk>*{flex:0 0 480px}
+.gkcn-card{background:#fff;border:1px solid var(--gkcn-line);border-radius:24px;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.gkcn-c-head{display:flex;align-items:center;gap:16px;min-height:113px;padding-bottom:16px;border-bottom:1px solid var(--gkcn-line)}
+.gkcn-ft{display:block;width:60px;height:60px;border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.12);background:#fff;flex:0 0 auto}
+.gkcn-fl{display:block;width:100%;height:100%}
+.gkcn-fg{display:grid;grid-template-columns:repeat(2,28px);grid-auto-rows:28px;gap:4px;width:60px;min-height:60px;align-content:center;flex:0 0 60px}
+.gkcn-fg .gkcn-ft{width:28px;height:28px;border-radius:8px}
+.gkcn-ft-more{display:grid;place-items:center;background:#E8F0F7;border-color:#D3E0EB;color:var(--gkcn-blue);font-weight:700;font-size:13px;line-height:1}
+.gkcn-c-title{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:22px;line-height:1.3;font-weight:700;color:var(--gkcn-blue)}
+.gkcn-cover{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.3;color:var(--gkcn-ink)}
+.gkcn-cover .gkcn-i{width:22px;height:22px;flex:0 0 22px;color:var(--gkcn-blue)}
+.gkcn-cover b{font-weight:700}
+.gkcn-c-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--gkcn-line);padding-top:16px}
+.gkcn-price small{display:block;font-size:14px;color:var(--gkcn-muted);line-height:1.2}
+.gkcn-price b{display:block;font-size:28px;line-height:1.15;color:var(--gkcn-ink);font-weight:700}
+.gkcn-gsim{margin-top:64px;display:grid;grid-template-columns:480px 480px;gap:20px;align-items:stretch}
+.gkcn-gmsg{display:flex;flex-direction:column}
+.gkcn-gh{font-size:28px;line-height:1.3;font-weight:700;color:var(--gkcn-blue);max-width:480px}
+.gkcn-grp{margin:28px 0 14px;font-size:22px;line-height:1.3;font-weight:700;color:var(--gkcn-blue)}.gkcn-gp{margin-top:12px;max-width:440px;font-size:17px;line-height:1.6;color:var(--gkcn-ink)}.gkcn-gpts{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.gkcn-gpts li{display:flex;align-items:center;gap:14px;min-height:48px;font-weight:700;font-size:17px;line-height:1.35;color:var(--gkcn-blue)}
+.gkcn-gpts li span{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--gkcn-tint);color:var(--gkcn-blue);display:grid;place-items:center}
+.gkcn-gpts li span .gkcn-i{width:24px;height:24px}
+.gkcn-gsim .gkcn-card{width:100%}
+@media (max-width:1100px){.gkcn-gsim{grid-template-columns:1fr;gap:28px}.gkcn-gsim .gkcn-card{max-width:480px}}
+
+/* ===== BANDING ===== */
+.gkcn-seg{display:none}.gkcn-vs-note{margin-top:20px;font-size:14px;line-height:1.5;color:var(--gkcn-muted)}
+.gkcn-vs-grid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:20px;align-items:start}
+.gkcn-vs-esim,.gkcn-vs-gsim{background:var(--gkcn-tint2);border-radius:24px;padding-bottom:10px}
+.gkcn-vs-h{display:flex;align-items:center;min-height:64px;padding:22px 28px 6px}
+.gkcn-vs-col li{display:flex;align-items:center;gap:16px;min-height:96px;padding:14px 28px}
+.gkcn-ic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.gkcn-ic .gkcn-i{width:22px;height:22px}
+.gkcn-vs-esim .gkcn-ic,.gkcn-vs-gsim .gkcn-ic{background:var(--gkcn-blue);color:#fff}
+.gkcn-vs-sim .gkcn-ic{background:#EEF2F5;color:#8A97A3}
+.gkcn-vs-sim li{border-bottom:1px solid #E3E9EE}
+.gkcn-vs-sim li:last-child{border-bottom:0}
+.gkcn-vs-col small{display:block;font-size:14px;line-height:1.3;color:var(--gkcn-muted)}
+.gkcn-vs-esim b,.gkcn-vs-gsim b{display:block;font-size:17px;line-height:1.35;color:var(--gkcn-blue);font-weight:700}
+.gkcn-val{display:block;font-size:17px;line-height:1.35;color:var(--gkcn-muted)}
+
+/* ===== CEK HP ===== */
+.gkcn-hp-list{margin-top:36px;display:flex;flex-direction:column;gap:16px}
+.gkcn-hp{background:#fff;border:1px solid var(--gkcn-line);border-radius:24px;padding:24px 32px;display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;min-height:113px}
+.gkcn-hp-who{display:flex;align-items:center;gap:14px}
+.gkcn-ico{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:var(--gkcn-tint);color:var(--gkcn-blue);display:grid;place-items:center}
+.gkcn-ico .gkcn-i{width:26px;height:26px}
+.gkcn-hp-t{font-size:22px;line-height:1.3;color:var(--gkcn-blue);font-weight:700}
+.gkcn-hp-how{border-left:1px solid var(--gkcn-line);padding-left:32px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.gkcn-path{font-weight:700;font-size:17px;line-height:1.5;color:var(--gkcn-ink)}
+.gkcn-pt{white-space:nowrap}
+.gkcn-pt-last{color:var(--gkcn-blue)}
+.gkcn-sep{display:inline-block;width:7px;height:7px;border-right:2px solid #8A97A3;border-top:2px solid #8A97A3;transform:rotate(45deg);margin:0 11px 1px 7px}
+.gkcn-res{display:flex;gap:12px;align-items:flex-start}
+.gkcn-res-i{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--gkcn-green);color:#fff;display:grid;place-items:center;margin-top:1px}
+.gkcn-res-i .gkcn-i{width:14px;height:14px}
+
+
+.gkcn-nohp{margin-top:24px;background:#fff;border:1px solid var(--gkcn-line);border-radius:24px;padding:28px 32px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.gkcn-nohp-t{font-size:20px;line-height:1.3;font-weight:700;color:var(--gkcn-blue)}
+.gkcn-nohp-p{margin-top:8px;color:var(--gkcn-muted);max-width:680px}
+
+/* ===== AKTIVASI ===== */
+.gkcn-act{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.gkcn-act-c{background:var(--gkcn-mist);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px;position:relative}
+.gkcn-act-top{display:flex;flex-direction:column;gap:16px}
+.gkcn-num{width:48px;height:48px;border-radius:50%;background:var(--gkcn-blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.gkcn-act-done .gkcn-num{background:var(--gkcn-green)}
+.gkcn-act-t{font-size:22px;line-height:1.3;color:var(--gkcn-blue);font-weight:700;min-height:58px}
+.gkcn-act-p{color:#4A545E}
+.gkcn-act-c:not(:last-child)::after{content:"";position:absolute;top:52px;left:88px;right:-20px;height:2px;background:repeating-linear-gradient(90deg,#B8C4CE 0 6px,transparent 6px 12px)}
+
+/* ===== MENGAPA ===== */
+.gkcn-sec--blue{background:var(--gkcn-blue);color:#fff;padding:88px 0 96px}
+.gkcn-sec--blue .gkcn-h2{color:#fff;font-size:32px;max-width:none}
+.gkcn-why{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:40px 0}
+.gkcn-why-c{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:0 36px}
+.gkcn-why-c+.gkcn-why-c{border-left:1px solid rgba(255,255,255,.22)}
+.gkcn-badge{display:inline-grid;place-items:center;min-height:48px;padding:0 24px;border-radius:14px;background:#fff;color:var(--gkcn-blue);font-size:22px;line-height:1;font-weight:700;white-space:nowrap}
+.gkcn-why-t{font-size:20px;line-height:1.35;font-weight:700;color:#fff;min-height:54px}
+.gkcn-why-p{margin-top:-8px;color:#DCEBF7}
+
+/* ===== TESTIMONI ===== */
+.gkcn-track-rv>*{flex:0 0 380px}
+.gkcn-rev{background:var(--gkcn-mist);border-radius:24px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px}
+.gkcn-stars{display:flex;gap:3px}
+.gkcn-stars .gkcn-i{width:20px;height:20px;color:var(--gkcn-star)}
+.gkcn-q{margin:0;color:var(--gkcn-text)}
+.gkcn-rev-who{margin-top:auto;padding-top:16px;border-top:1px solid var(--gkcn-line)}
+.gkcn-rev-who b{display:block;font-weight:700;color:var(--gkcn-ink)}
+.gkcn-rev-who span{font-size:14px;color:var(--gkcn-muted)}
+.gkcn-rv-ctrl{display:flex;gap:10px;margin-top:20px}
+
+/* ===== FAQ ===== */
+.gkcn-faq{margin-top:32px;display:flex;flex-direction:column;gap:12px;max-width:820px}
+.gkcn-faq-i{background:#fff;border-radius:16px;border:1px solid var(--gkcn-line)}
+.gkcn-faq-i[open]{border-color:var(--gkcn-blue)}
+.gkcn-faq-s{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 20px}
+.gkcn-faq-s::-webkit-details-marker{display:none}
+.gkcn-faq-s::after{content:"";flex:0 0 12px;width:12px;height:12px;border-right:2px solid var(--gkcn-blue);border-bottom:2px solid var(--gkcn-blue);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+.gkcn-faq-i[open] .gkcn-faq-s::after{transform:rotate(-135deg);margin-top:4px}
+.gkcn-faq-q{font-size:16px;line-height:1.4;font-weight:700;color:var(--gkcn-ink)}
+.gkcn-faq-a{padding:0 20px 20px;color:var(--gkcn-muted)}
+.gkcn-faq-p+.gkcn-faq-p{margin-top:10px}
+.gkcn-faq-ol{margin-top:10px;display:flex;flex-direction:column;gap:6px;list-style:decimal;padding-left:20px}
+.gkcn-faq-ol li{display:list-item}
+.gkcn-link{color:var(--gkcn-blue);font-weight:700}
+
+/* ===== CTA AKHIR ===== */
+.gkcn-final{background:var(--gkcn-blue);color:#fff;padding:88px 0;position:relative;overflow:hidden}
+.gkcn-final::before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:linear-gradient(45deg,#005496 0%,#00ADEE 100%);opacity:.55}
+.gkcn-final .gkcn-wrap{position:relative}
+.gkcn-final .gkcn-h2{color:#fff;font-size:34px;max-width:640px}
+.gkcn-final-p{margin-top:14px;color:#DCEBF7;max-width:560px}
+.gkcn-final .gkcn-btn{margin-top:28px}
+
+/* ===== MOBILE ===== */
+@media (max-width:767px){
+  .gkcn-wrap{padding:0 20px}
+  .gkcn-sec{padding:48px 0 56px}
+  .gkcn-h2{font-size:24px}
+  .gkcn-hero{height:470px}
+  .gkcn-hero::before{background:linear-gradient(180deg,rgba(0,35,75,.62) 0%,rgba(0,35,75,.52) 58%,rgba(0,35,75,0) 92%)}
+  .gkcn-hero-in{padding:0 20px}
+  .gkcn-hero-top{padding-top:20px}
+  .gkcn-compat{padding:8px 14px;font-size:14px}
+  .gkcn-cmp-d{display:none}.gkcn-cmp-m{display:inline}
+  .gkcn-hero-row{flex-direction:column;align-items:flex-start;gap:16px;margin-top:64px}
+  .gkcn-h1-big{font-size:32px;gap:10px}
+  .gkcn-hl{padding:0 10px 3px;border-radius:10px}
+  .gkcn-h1-sub{font-size:18px;margin-top:10px}
+  .gkcn-chips{justify-content:flex-start;max-width:none;padding-bottom:0}
+  .gkcn-chip{font-size:14px;padding:7px 12px}
+  .gkcn-intro{padding:4px 20px 0}
+  .gkcn-cta-row .gkcn-btn{width:100%}
+  .gkcn-head-row{flex-direction:column;align-items:flex-start;gap:20px}
+  .gkcn-track{margin:28px -20px 0;padding:4px 20px 10px;gap:14px;scroll-padding:0 20px}
+  .gkcn-track-pk>*{flex:0 0 min(340px,calc(100vw - 40px))}
+  .gkcn-card{padding:20px}
+  .gkcn-c-head{min-height:117px}
+  .gkcn-c-title{font-size:18px}
+  .gkcn-price b{font-size:24px}
+  .gkcn-c-foot .gkcn-btn{padding:12px 14px;font-size:15px}
+  .gkcn-c-foot{gap:10px}
+  .gkcn-gsim{margin-top:44px;grid-template-columns:1fr;gap:24px}
+  .gkcn-gmsg{width:min(340px,calc(100vw - 40px))}
+  .gkcn-gsim .gkcn-card{width:min(340px,calc(100vw - 40px))}
+  .gkcn-gh{font-size:22px}
+  .gkcn-gpts{margin-top:20px;gap:12px}
+  .gkcn-gpts li{font-size:16px;gap:12px}
+  .gkcn-gpts li span{flex:0 0 44px;width:44px;height:44px}
+  .gkcn-seg{display:flex;margin-top:28px;background:var(--gkcn-mist);border-radius:999px;padding:4px;gap:4px}
+  .gkcn-seg-b{flex:1;display:grid;place-items:center;min-height:48px;border:0;border-radius:999px;background:transparent;font-weight:700;font-size:16px;color:var(--gkcn-muted);cursor:pointer}
+  .gkcn-seg-b[data-gkcn-tab="esim"].gkcn-is-on,.gkcn-seg-b[data-gkcn-tab="gsim"].gkcn-is-on{background:var(--gkcn-blue);color:#fff}
+  .gkcn-seg-b[data-gkcn-tab="sim"].gkcn-is-on{background:#8A97A3;color:#fff}
+  .gkcn-vs-grid{display:block;margin-top:8px}
+  .gkcn-vs-esim,.gkcn-vs-gsim{background:none;border-radius:0;padding-bottom:0}
+  .gkcn-vs-h{display:none}
+  .gkcn-vs[data-active="esim"] .gkcn-vs-sim,.gkcn-vs[data-active="esim"] .gkcn-vs-gsim{display:none}
+  .gkcn-vs[data-active="sim"] .gkcn-vs-esim,.gkcn-vs[data-active="sim"] .gkcn-vs-gsim{display:none}.gkcn-vs[data-active="gsim"] .gkcn-vs-esim,.gkcn-vs[data-active="gsim"] .gkcn-vs-sim{display:none}
+  .gkcn-vs-col li{min-height:0;padding:16px 0;border-bottom:1px solid #E3E9EE}
+  .gkcn-vs-col li:last-child{border-bottom:0}
+  .gkcn-vs-esim .gkcn-ic,.gkcn-vs-gsim .gkcn-ic{background:var(--gkcn-tint);color:var(--gkcn-blue)}
+  .gkcn-val{color:var(--gkcn-text)}
+  .gkcn-hp-list{margin-top:28px;gap:12px}
+  .gkcn-hp{grid-template-columns:1fr;gap:14px;padding:20px;border-radius:22px;min-height:0;align-items:start}
+  .gkcn-ico{flex:0 0 44px;width:44px;height:44px}.gkcn-ico .gkcn-i{width:22px;height:22px}
+  .gkcn-hp-t{font-size:20px}
+  .gkcn-hp-how{border-left:0;padding-left:0}
+  .gkcn-path{font-size:16px}
+  .gkcn-nohp{grid-template-columns:1fr;gap:18px;padding:22px;border-radius:22px;margin-top:16px}
+  .gkcn-nohp .gkcn-btn{width:100%}
+  .gkcn-act{grid-template-columns:1fr;gap:12px;margin-top:28px}
+  .gkcn-act-c{padding:22px;gap:14px;border-radius:22px}
+  .gkcn-act-top{flex-direction:row;align-items:center;gap:14px}
+  .gkcn-num{flex:0 0 44px;width:44px;height:44px;font-size:18px}
+  .gkcn-act-t{font-size:19px;min-height:0}
+  .gkcn-act-c:not(:last-child)::after{display:none}
+  .gkcn-sec--blue{padding:56px 0 60px}
+  .gkcn-sec--blue .gkcn-h2{font-size:26px}
+  .gkcn-why{display:flex;flex-direction:column;gap:12px;margin-top:26px;background:none;border:0;padding:0}
+  .gkcn-why-c{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;gap:14px}
+  .gkcn-why-c+.gkcn-why-c{border-left:1px solid rgba(255,255,255,.18)}
+  .gkcn-badge{min-height:40px;padding:0 18px;border-radius:12px;font-size:20px}
+  .gkcn-why-t{font-size:19px;min-height:0}
+  .gkcn-why-p{margin-top:-4px}
+  .gkcn-track-rv>*{flex:0 0 min(340px,calc(100vw - 56px))}
+  .gkcn-faq{margin-top:24px}
+  .gkcn-final{padding:56px 0}
+  .gkcn-final .gkcn-h2{font-size:26px}
+  .gkcn-final .gkcn-btn{width:100%}
+}
+@media (max-width:1000px) and (min-width:768px){
+  .gkcn-act{grid-template-columns:1fr}
+  .gkcn-act-c:not(:last-child)::after{display:none}
+  .gkcn-act-t{min-height:0}
+  .gkcn-why{grid-template-columns:1fr;padding:12px 0}
+  .gkcn-why-c{padding:24px 36px}
+  .gkcn-why-c+.gkcn-why-c{border-left:0;border-top:1px solid rgba(255,255,255,.22)}
+  .gkcn-hp{grid-template-columns:200px 1fr}
+  .gkcn-nohp{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:340px){.gkcn-c-foot{flex-wrap:wrap}.gkcn-c-foot .gkcn-btn{width:100%}}
+@media (max-width:380px){.gkcn-price b{font-size:21px}.gkcn-c-foot .gkcn-btn{padding:12px 12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.gkcn-page *{transition:none !important}}
+
+.gkcn-faq-a p + p{margin-top:10px}
+.gkcn-faq-a ol{margin-top:10px;display:flex;flex-direction:column;gap:6px;list-style:decimal;padding-left:20px}
+.gkcn-faq-a ol li{display:list-item}
+.gkcn-faq-a a{color:var(--gkcn-blue);font-weight:700}
+#MainContent:has(#gk-section-{{ section.id }}) {max-width:100% !important;padding-left:0 !important;padding-right:0 !important;padding-top:0 !important;padding-bottom:0 !important;}
 </style>
 
-{%- capture wa_badge -%}<span class="gkcn-hero-app"><img src="{{ hero_icon_wa_url }}" alt="WhatsApp" class="gkcn-hero-app-icon gkcn-hero-app-icon--wa" width="30" height="30" loading="eager"></span>{%- endcapture -%}
-{%- capture ig_badge -%}<span class="gkcn-hero-app"><img src="{{ hero_icon_ig_url }}" alt="Instagram" class="gkcn-hero-app-icon gkcn-hero-app-icon--ig" width="30" height="30" loading="eager"></span>{%- endcapture -%}
-{%- capture tt_badge -%}<span class="gkcn-hero-app"><img src="{{ hero_icon_tt_url }}" alt="TikTok" class="gkcn-hero-app-icon gkcn-hero-app-icon--tt" width="30" height="30" loading="eager"></span>{%- endcapture -%}
-{%- capture gg_badge -%}<span class="gkcn-hero-app"><img src="{{ hero_icon_gg_url }}" alt="Google" class="gkcn-hero-app-icon gkcn-hero-app-icon--gg" width="30" height="30" loading="eager"></span>{%- endcapture -%}
-{%- capture and_gg_badge -%}{{ gg_badge }}{%- endcapture -%}
+<div id="gk-section-{{ section.id }}" class="gk-landing-wrapper">
+<div class="gkcn-page" id="gkcn-page">
+<svg class="gkcn-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="gkcn-f-sg" viewBox="2 0 40 40" preserveAspectRatio="xMidYMid slice"><rect width="60" height="20" fill="#ED2939"/><rect y="20" width="60" height="20" fill="#fff"/><circle cx="14" cy="10" r="7" fill="#fff"/><circle cx="16.6" cy="10" r="6.1" fill="#ED2939"/><polygon points="26.00,3.10 26.47,4.55 28.00,4.55 26.76,5.45 27.23,6.90 26.00,6.00 24.77,6.90 25.24,5.45 24.00,4.55 25.53,4.55" fill="#fff"/><polygon points="30.57,6.42 31.04,7.87 32.56,7.87 31.33,8.76 31.80,10.22 30.57,9.32 29.33,10.22 29.80,8.76 28.57,7.87 30.09,7.87" fill="#fff"/><polygon points="28.82,11.78 29.29,13.23 30.82,13.23 29.58,14.13 30.06,15.58 28.82,14.69 27.59,15.58 28.06,14.13 26.82,13.23 28.35,13.23" fill="#fff"/><polygon points="23.18,11.78 23.65,13.23 25.18,13.23 23.94,14.13 24.41,15.58 23.18,14.69 21.94,15.58 22.42,14.13 21.18,13.23 22.71,13.23" fill="#fff"/><polygon points="21.43,6.42 21.91,7.87 23.43,7.87 22.20,8.76 22.67,10.22 21.43,9.32 20.20,10.22 20.67,8.76 19.44,7.87 20.96,7.87" fill="#fff"/></symbol><symbol id="gkcn-f-my" viewBox="0 0 40 40" preserveAspectRatio="xMidYMid slice"><rect width="60" height="40" fill="#fff"/><rect y="0.000" width="60" height="2.857" fill="#CC0001"/><rect y="5.714" width="60" height="2.857" fill="#CC0001"/><rect y="11.429" width="60" height="2.857" fill="#CC0001"/><rect y="17.143" width="60" height="2.857" fill="#CC0001"/><rect y="22.857" width="60" height="2.857" fill="#CC0001"/><rect y="28.571" width="60" height="2.857" fill="#CC0001"/><rect y="34.286" width="60" height="2.857" fill="#CC0001"/><rect width="30" height="22.857" fill="#010066"/><circle cx="11" cy="11.4" r="6.6" fill="#FFCC00"/><circle cx="13" cy="11.4" r="5.4" fill="#010066"/><polygon points="19.50,7.20 20.44,10.10 23.49,10.10 21.03,11.90 21.97,14.80 19.50,13.00 17.03,14.80 17.97,11.90 15.51,10.10 18.56,10.10" fill="#FFCC00"/></symbol><symbol id="gkcn-f-th" viewBox="10 0 40 40" preserveAspectRatio="xMidYMid slice"><rect width="60" height="40" fill="#A51931"/><rect y="6.67" width="60" height="26.66" fill="#fff"/><rect y="13.33" width="60" height="13.34" fill="#2D2A4A"/></symbol><symbol id="gkcn-f-vn" viewBox="10 0 40 40" preserveAspectRatio="xMidYMid slice"><rect width="60" height="40" fill="#DA251D"/><polygon points="30.00,9.50 32.47,17.10 40.46,17.10 34.00,21.80 36.47,29.40 30.00,24.70 23.53,29.40 26.00,21.80 19.54,17.10 27.53,17.10" fill="#FFFF00"/></symbol><symbol id="gkcn-f-jp" viewBox="10 0 40 40" preserveAspectRatio="xMidYMid slice"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="12" fill="#BC002D"/></symbol><symbol id="gkcn-f-kr" viewBox="10 0 40 40" preserveAspectRatio="xMidYMid slice"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="9.5" fill="#CD2E3A"/><path d="M20.5 20a9.5 9.5 0 0 0 19 0z" fill="#0047A0"/><circle cx="25.25" cy="20" r="4.75" fill="#0047A0"/><circle cx="34.75" cy="20" r="4.75" fill="#CD2E3A"/><g transform="rotate(-34 17 7)"><rect x="12.5" y="3.7" width="9" height="1.2" fill="#000"/><rect x="12.5" y="6.1" width="9" height="1.2" fill="#000"/><rect x="12.5" y="8.5" width="9" height="1.2" fill="#000"/></g><g transform="rotate(34 43 7)"><rect x="38.5" y="3.7" width="9" height="1.2" fill="#000"/><rect x="38.5" y="6.1" width="9" height="1.2" fill="#000"/><rect x="38.5" y="8.5" width="9" height="1.2" fill="#000"/></g><g transform="rotate(34 17 33)"><rect x="12.5" y="29.7" width="9" height="1.2" fill="#000"/><rect x="12.5" y="32.1" width="9" height="1.2" fill="#000"/><rect x="12.5" y="34.5" width="9" height="1.2" fill="#000"/></g><g transform="rotate(-34 43 33)"><rect x="38.5" y="29.7" width="9" height="1.2" fill="#000"/><rect x="38.5" y="32.1" width="9" height="1.2" fill="#000"/><rect x="38.5" y="34.5" width="9" height="1.2" fill="#000"/></g></symbol><symbol id="gkcn-i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5.5 12.5l4.2 4.2L18.5 8"/></symbol><symbol id="gkcn-i-dash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M7 12h10"/></symbol><symbol id="gkcn-i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3 12h18"/></g></symbol><symbol id="gkcn-i-al" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14.5 5l-7 7 7 7"/></symbol><symbol id="gkcn-i-ar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9.5 5l7 7-7 7"/></symbol><symbol id="gkcn-i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.4 1.3-6.6L2.5 9.4l6.6-.8z"/></symbol><symbol id="gkcn-i-android" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g></symbol><symbol id="gkcn-i-ios" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="3.5"/><path d="M10 5.6h4"/></g></symbol><symbol id="gkcn-i-hash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 4L7.5 20M16.5 4L15 20M4.5 9h16M3.5 15h16"/></symbol><symbol id="gkcn-i-cc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></g></symbol><symbol id="gkcn-i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></g></symbol><symbol id="gkcn-i-plane" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.5 13.5L3.5 11l1.4-1.4 7.6.6 4.3-4.6a1.9 1.9 0 012.7 2.7l-4.6 4.3.6 7.6-1.4 1.4-2.5-7z"/></symbol><symbol id="gkcn-i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g></symbol><symbol id="gkcn-i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="8" cy="8.5" r="1.4" fill="currentColor"/></g></symbol><symbol id="gkcn-i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M4 12a8 8 0 0116 0M7.5 12a4.5 4.5 0 019 0"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/></g></symbol><symbol id="gkcn-i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol><symbol id="gkcn-f-cn" viewBox="0 0 40 40" preserveAspectRatio="xMidYMid slice"><rect width="60" height="40" fill="#DE2910"/><polygon points="11.00,6.00 12.65,10.73 17.66,10.84 13.66,13.87 15.11,18.66 11.00,15.80 6.89,18.66 8.34,13.87 4.34,10.84 9.35,10.73" fill="#FFDE00"/><polygon points="23.00,3.60 23.56,5.22 25.28,5.26 23.91,6.30 24.41,7.94 23.00,6.96 21.59,7.94 22.09,6.30 20.72,5.26 22.44,5.22" fill="#FFDE00"/><polygon points="28.00,8.60 28.56,10.22 30.28,10.26 28.91,11.30 29.41,12.94 28.00,11.96 26.59,12.94 27.09,11.30 25.72,10.26 27.44,10.22" fill="#FFDE00"/><polygon points="28.00,15.60 28.56,17.22 30.28,17.26 28.91,18.30 29.41,19.94 28.00,18.96 26.59,19.94 27.09,18.30 25.72,17.26 27.44,17.22" fill="#FFDE00"/><polygon points="23.00,20.60 23.56,22.22 25.28,22.26 23.91,23.30 24.41,24.94 23.00,23.96 21.59,24.94 22.09,23.30 20.72,22.26 22.44,22.22" fill="#FFDE00"/></symbol><symbol id="gkcn-f-hk" viewBox="0 0 40 40" preserveAspectRatio="xMidYMid slice"><rect width="40" height="40" fill="#DE2910"/><ellipse cx="20" cy="13" rx="4" ry="7.5" fill="#fff" transform="rotate(0 20 20)"/><ellipse cx="20" cy="13" rx="4" ry="7.5" fill="#fff" transform="rotate(72 20 20)"/><ellipse cx="20" cy="13" rx="4" ry="7.5" fill="#fff" transform="rotate(144 20 20)"/><ellipse cx="20" cy="13" rx="4" ry="7.5" fill="#fff" transform="rotate(216 20 20)"/><ellipse cx="20" cy="13" rx="4" ry="7.5" fill="#fff" transform="rotate(288 20 20)"/></symbol><symbol id="gkcn-f-mo" viewBox="0 0 40 40" preserveAspectRatio="xMidYMid slice"><rect width="40" height="40" fill="#00785E"/><path d="M20 30c-9-3-11-9-9-12 3 0 7 3 9 12zm0 0c9-3 11-9 9-12-3 0-7 3-9 12zm0 0c-6-6-5-13 0-17 5 4 6 11 0 17z" fill="#fff"/><polygon points="20.00,5.00 20.71,7.03 22.85,7.07 21.14,8.37 21.76,10.43 20.00,9.20 18.24,10.43 18.86,8.37 17.15,7.07 19.29,7.03" fill="#FFDE00"/></symbol></defs></svg>
 
-{%- assign hero_raw_title = section.settings.hero_title | default: 'Sampai China WhatsApp Instagram TikTok Google Langsung Jalan!' -%}
-{%- assign show_hero_icons = section.settings.show_hero_app_icons -%}
-{%- if show_hero_icons == nil -%}
-  {%- assign show_hero_icons = true -%}
-{%- endif -%}
-
-{%- if show_hero_icons -%}
-  {%- assign hero_clean_title = hero_raw_title
-    | replace: '&amp;', '&'
-    | replace: '&#38;', '&'
-    | replace: '&#x26;', '&'
-    | replace: '&nbsp;', ' '
-  -%}
-  {%- assign hero_rendered_title = hero_clean_title
-    | replace: 'WhatsApp,', '##GK_WA##'
-    | replace: 'Whatsapp,', '##GK_WA##'
-    | replace: 'whatsapp,', '##GK_WA##'
-    | replace: 'Instagram,', '##GK_IG##'
-    | replace: 'instagram,', '##GK_IG##'
-    | replace: 'TikTok,', '##GK_TT##'
-    | replace: 'Tiktok,', '##GK_TT##'
-    | replace: 'tiktok,', '##GK_TT##'
-    | replace: 'WhatsApp', '##GK_WA##'
-    | replace: 'Whatsapp', '##GK_WA##'
-    | replace: 'whatsapp', '##GK_WA##'
-    | replace: 'Instagram', '##GK_IG##'
-    | replace: 'instagram', '##GK_IG##'
-    | replace: 'TikTok', '##GK_TT##'
-    | replace: 'Tiktok', '##GK_TT##'
-    | replace: 'tiktok', '##GK_TT##'
-    | replace: ' & Google', ' ##GK_GG##'
-    | replace: '& Google', '##GK_GG##'
-    | replace: ' & google', ' ##GK_GG##'
-    | replace: '& google', '##GK_GG##'
-    | replace: '&Google', '##GK_GG##'
-    | replace: '&google', '##GK_GG##'
-    | replace: ' dan Google', ' ##GK_GG##'
-    | replace: ' dan google', ' ##GK_GG##'
-    | replace: ' & ', ' '
-    | replace: 'Google', '##GK_GG##'
-    | replace: 'google', '##GK_GG##'
-    | replace: '##GK_WA##', wa_badge
-    | replace: '##GK_IG##', ig_badge
-    | replace: '##GK_TT##', tt_badge
-    | replace: '##GK_AND_GG##', gg_badge
-    | replace: '##GK_GG##', gg_badge
-  -%}
-{%- else -%}
-  {%- assign hero_rendered_title = hero_raw_title -%}
-{%- endif -%}
-
-<div class="gkcn" id="gk-section-{{ section.id }}">
-  <!-- HERO -->
-  <section class="gkcn-hero" id="gkcn-hero-{{ section.id }}">
-    <div class="gkcn-wrap gkcn-hero-grid">
-      <div class="gkcn-hero-text">
-        <h1>{{ hero_rendered_title }}</h1>
-        {%- assign hero_sub_text = section.settings.hero_sub | default: 'Beberapa aplikasi favoritmu diblokir di China! Pastikan koneksi sudah siap sebelum berangkat biar liburanmu nggak sibuk ngurusin koneksi.' -%}
-        {%- if hero_sub_text == 'Jangan sampai yang harusnya sibuk eksplor China, malah sibuk cari koneksi. Siapin eSIM sebelum terbang, biar liburan nggak pakai drama!' -%}
-          {%- assign hero_sub_text = 'Beberapa aplikasi favoritmu diblokir di China! Pastikan koneksi sudah siap sebelum berangkat biar liburanmu nggak sibuk ngurusin koneksi.' -%}
-        {%- endif -%}
-        {%- assign hero_sub_text = hero_sub_text
-          | replace: 'diblokir di China!,', 'diblokir di China!'
-          | replace: 'diblokir di China,', 'diblokir di China!'
-          | replace: 'diblokir di China!.', 'diblokir di China!'
-        -%}
-        <p class="gkcn-hero-sub">{{ hero_sub_text }}</p>
-        <div class="gkcn-price">
-          <small>Mulai dari</small>
-          <strong>{{ section.settings.hero_price | default: 'Rp29.000' }}</strong>
-        </div>
-        <div class="gkcn-hero-cta">
-          <a class="gkcn-btn gkcn-btn--main" href="{{ section.settings.hero_btn_url | default: '#gkcn-paket' }}">{{ section.settings.hero_btn_text | default: 'Lihat paket eSIM China' }}</a>
-        </div>
+<!-- ============ HERO ============ -->
+<section class="gkcn-hero-wrap" id="gkcn-hero">
+  <div class="gkcn-hero">
+    <img class="gkcn-hero-img" src="{{ hero_img_url }}"{%- if hero_img_srcset != blank -%} srcset="{{ hero_img_srcset }}" sizes="100vw"{%- endif -%} decoding="async" alt="{{ section.settings.hero_image_alt | default: 'Benteng batu di punggung bukit dengan lautan kabut di pagi hari' | escape }}" style="object-position:50% 48%" width="1440" height="440" fetchpriority="high">
+    <div class="gkcn-hero-in">
+      <div class="gkcn-hero-top">
+        <a class="gkcn-compat" href="{{ section.settings.compat_url | default: '#gkcn-cek-hp' }}"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-phone"/></svg><span class="gkcn-cmp-d">{{ section.settings.compat_text_desktop | default: 'Cek HP yang support eSIM' | escape }}</span><span class="gkcn-cmp-m">{{ section.settings.compat_text_mobile | default: 'Cek HP support' | escape }}</span></a>
       </div>
-      <div class="gkcn-hero-media">
-        <img src="{{ hero_img_url }}" alt="Traveler perempuan membuka peta di ponsel dengan latar Shanghai, ikon WhatsApp, Instagram, TikTok, dan Google melayang di sekitarnya" width="800" height="660" loading="eager">
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS RIBBON -->
-  <section class="gkcn-stats" aria-label="Pengalaman Global Komunika">
-    <div class="gkcn-wrap gkcn-stats-wrap">
-      <img
-        class="gkcn-stats-mark"
-        src="{{ stats_mark_url }}"
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        decoding="async"
-        draggable="false"
-        width="420"
-        height="420"
-      >
-      <div class="gkcn-stats-grid">
-        <div class="gkcn-stat">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.4 0 4 1.8 4 4.5"/></svg>
-          <b>{{ section.settings.stat_1_val | default: '500.000+' }}</b>
-          <span>{{ section.settings.stat_1_lbl | default: 'Dipercaya Traveler' }}</span>
-        </div>
-        <div class="gkcn-stat">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>
-          <b>{{ section.settings.stat_2_val | default: 'Sejak 2016' }}</b>
-          <span>{{ section.settings.stat_2_lbl | default: 'Menemani traveler' }}</span>
-        </div>
-        <div class="gkcn-stat">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2-4 2"/></svg>
-          <b>{{ section.settings.stat_3_val | default: 'Customer Support' }}</b>
-          <span>{{ section.settings.stat_3_lbl | default: 'Siap bantu' }}</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROBLEM + COMPARE -->
-  <section class="gkcn-sec" id="gkcn-masalah">
-    <div class="gkcn-wrap gkcn-problem">
-      <div>
-        <h2 class="gkcn-h2">{{ section.settings.problem_title | default: 'Di China, Belum Tentu Aplikasi Favoritmu Bisa Dibuka!' }}</h2>
-        <p class="gkcn-lead">{{ section.settings.problem_desc_1 | default: 'Internet di China beda dari Indonesia. Kalau salah pilih koneksi, aplikasi yang biasa kamu pakai bisa saja tidak bisa diakses.' }}</p>
-        <p class="gkcn-lead">{{ section.settings.problem_desc_2 | default: 'Makanya, pilih paket internet yang sudah disiapkan untuk kebutuhan traveling di China.' }}</p>
-      </div>
-      <div>
-        <p style="font-weight:700;margin-bottom:12px">Kenapa pilih Global Komunika?</p>
-        <div class="gkcn-compare">
-          <table>
-            <thead>
-              <tr>
-                <th>Perbandingan</th>
-                <th class="gkcn-us">Global Komunika</th>
-                <th class="gkcn-them">SIM Lokal</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Bisa disiapkan dari Indonesia</td>
-                <td class="gkcn-us"><span class="gkcn-yes" aria-label="Ya">&#10003;</span></td>
-                <td class="gkcn-them"><span class="gkcn-no" aria-label="Tidak">&#10005;</span></td>
-              </tr>
-              <tr>
-                <td>Akses WhatsApp, Instagram &amp; Google</td>
-                <td class="gkcn-us"><span class="gkcn-yes" aria-label="Ya">&#10003;</span></td>
-                <td class="gkcn-them"><span class="gkcn-no" aria-label="Tidak">&#10005;</span></td>
-              </tr>
-              <tr>
-                <td>Bantuan aktivasi berbahasa Indonesia</td>
-                <td class="gkcn-us"><span class="gkcn-yes" aria-label="Ya">&#10003;</span></td>
-                <td class="gkcn-them"><span class="gkcn-no" aria-label="Tidak">&#10005;</span><span class="gkcn-small">Bergantung penjual</span></td>
-              </tr>
-              <tr>
-                <td>Tersedia pilihan eSIM dan SIM Card</td>
-                <td class="gkcn-us"><span class="gkcn-yes" aria-label="Ya">&#10003;</span></td>
-                <td class="gkcn-them"><span class="gkcn-small" style="margin:0">SIM fisik</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BENEFITS / FEATURE CARDS -->
-  <section class="gkcn-sec gkcn-sec--alt" id="gkcn-manfaat">
-    <div class="gkcn-wrap">
-      <div class="gkcn-head gkcn-head--c">
-        <h2 class="gkcn-h2">{{ section.settings.benefits_title | default: 'Internet di China Tanpa Ribet: Scan QR, Langsung Jalan' }}</h2>
-      </div>
-      <div class="gkcn-benefits">
-        {%- assign feature_count = 0 -%}
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'feature' -%}
-            {%- assign feature_count = feature_count | plus: 1 -%}
-            <div class="gkcn-benefit" {{ block.shopify_attributes }}>
-              <i>
-                {%- case block.settings.icon -%}
-                  {%- when 'chat' -%}
-                    <svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/></svg>
-                  {%- when 'wifi' -%}
-                    <svg viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1"/></svg>
-                  {%- when 'signal' -%}
-                    <svg viewBox="0 0 24 24"><path d="M4 20V14M9 20V10M14 20V6M19 20V3"/></svg>
-                  {%- when 'support' -%}
-                    <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>
-                  {%- when 'sim' -%}
-                    <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-                  {%- else -%}
-                    <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M20.5 14v.1M14 20.5h.1M17.5 20.5h3v-3"/></svg>
-                {%- endcase -%}
-              </i>
-              <div>
-                <h3>{{ block.settings.title }}</h3>
-                <p>{{ block.settings.body }}</p>
-              </div>
-            </div>
-          {%- endif -%}
-        {%- endfor -%}
-
-        {%- if feature_count == 0 -%}
-          <!-- Default Fallback Benefits -->
-          <div class="gkcn-benefit"><i><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M20.5 14v.1M14 20.5h.1M17.5 20.5h3v-3"/></svg></i><div><h3>Aktivasi praktis</h3><p>Cukup scan QR Code sebelum berangkat, lalu aktifkan saat tiba di China.</p></div></div>
-          <div class="gkcn-benefit"><i><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.3A8.5 8.5 0 1 1 21 12z"/></svg></i><div><h3>Akses aplikasi favorit</h3><p>Tetap terhubung lewat WhatsApp, Instagram, Google, dan aplikasi lainnya sesuai paket.</p></div></div>
-          <div class="gkcn-benefit"><i><svg viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1"/></svg></i><div><h3>Bisa berbagi koneksi</h3><p>Bagikan internet ke laptop atau perangkat lain dengan paket yang mendukung hotspot.</p></div></div>
-          <div class="gkcn-benefit"><i><svg viewBox="0 0 24 24"><path d="M4 20V14M9 20V10M14 20V6M19 20V3"/></svg></i><div><h3>Koneksi untuk traveling</h3><p>Tetap online saat eksplor kota, di hotel, atau naik kereta cepat dengan jaringan yang tersedia.</p></div></div>
-          <div class="gkcn-benefit"><i><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg></i><div><h3>CS siap membantu</h3><p>Ada kendala aktivasi atau koneksi? Tim CS siap membantu lewat WhatsApp.</p></div></div>
-          <div class="gkcn-benefit"><i><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><div><h3>Pilihan sesuai HP kamu</h3><p>HP belum mendukung eSIM? Tenang, tersedia SIM Card fisik untuk perjalananmu.</p></div></div>
-        {%- endif -%}
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS (STEPS) -->
-  <section class="gkcn-sec" id="gkcn-cara">
-    <div class="gkcn-wrap">
-      <div class="gkcn-head gkcn-head--c">
-        {%- if steps_img_url != blank -%}
-          <img class="gkcn-masc" src="{{ steps_img_url }}" alt="3 Langkah Mudah Global Komunika" loading="lazy">
-        {%- endif -%}
-        <h2 class="gkcn-h2">{{ section.settings.steps_title | default: '3 Langkah Mudah, Siap Online di China!' }}</h2>
-      </div>
-      <div class="gkcn-steps">
-        {%- assign step_count = 0 -%}
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'step' -%}
-            {%- assign step_count = step_count | plus: 1 -%}
-            <div class="gkcn-step" {{ block.shopify_attributes }}>
-              <h3>{{ block.settings.title }}</h3>
-              <p>{{ block.settings.body }}</p>
-            </div>
-          {%- endif -%}
-        {%- endfor -%}
-
-        {%- if step_count == 0 -%}
-          <div class="gkcn-step"><h3>Pilih paket internet</h3><p>Pilih paket sesuai destinasi, durasi perjalanan, dan kebutuhan kuota kamu.</p></div>
-          <div class="gkcn-step"><h3>Aktivasi mudah</h3><p>Scan QR Code dari email atau pasang SIM Card sesuai panduan pada produk.</p></div>
-          <div class="gkcn-step"><h3>Sampai China, tinggal online!</h3><p>Aktifkan data sesuai instruksi paket, lalu langsung online setibanya di China.</p></div>
-        {%- endif -%}
-      </div>
-    </div>
-  </section>
-
-  <!-- REVIEWS / TESTIMONIALS -->
-  <section class="gkcn-sec gkcn-sec--alt" id="gkcn-testimoni">
-    <div class="gkcn-wrap">
-      <div class="gkcn-head gkcn-head--c">
-        <h2 class="gkcn-h2">{{ section.settings.testimonials_title | default: 'Udah Jadi Teman Traveling 500.000+ Orang!' }}</h2>
-        <p class="gkcn-lead">{{ section.settings.testimonials_lead | default: 'Dari liburan singkat sampai perjalanan panjang, banyak traveler memilih Global Komunika untuk tetap terhubung selama di luar negeri.' }}</p>
-      </div>
-      <div class="gkcn-rv" id="gkcn-rv-{{ section.id }}" role="region" aria-roledescription="carousel" aria-label="Testimoni pelanggan">
-        <button class="gkcn-rv-btn gkcn-rv-prev" type="button" aria-label="Testimoni sebelumnya">&lsaquo;</button>
-        <div class="gkcn-rv-view">
-          <div class="gkcn-rv-track">
-            {%- assign testimonial_count = 0 -%}
-            {%- for block in section.blocks -%}
-              {%- if block.type == 'testimonial' -%}
-                {%- assign testimonial_count = testimonial_count | plus: 1 -%}
-                <article class="gkcn-review" {{ block.shopify_attributes }}>
-                  <div class="gkcn-stars" aria-label="Bintang {{ block.settings.rating }}">
-                    {%- for i in (1..block.settings.rating) -%}&#9733;{%- endfor -%}
-                  </div>
-                  <p>{{ block.settings.quote }}</p>
-                  <div class="gkcn-who">{{ block.settings.name }}</div>
-                </article>
-              {%- endif -%}
-            {%- endfor -%}
-
-            {%- if testimonial_count == 0 -%}
-              <article class="gkcn-review"><div class="gkcn-stars" aria-label="Bintang 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Koneksi stabil &amp; langsung konek. Super terpercaya &amp; admin sangat baik. Dipakai 8 hari di China lancar jaya &amp; pakai buat WA semua lancar. Walau di hotel, di bullet train, lancar semua.</p><div class="gkcn-who">Naidanymph_00</div></article>
-              <article class="gkcn-review"><div class="gkcn-stars" aria-label="Bintang 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Koneksi cepat dan di China WA, IG, FB tembus koneksinya tanpa harus beli VPN. Jadi sangat terbantu selama trip ke sana.</p><div class="gkcn-who">f*****5</div></article>
-              <article class="gkcn-review"><div class="gkcn-stars" aria-label="Bintang 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Lancar jaya, internet cepat, tidak ada gangguan sama sekali selama trip ke Harbin, China. Bisa hotspot ke laptop juga sambil kerja.</p><div class="gkcn-who">faridanorlita23</div></article>
-              <article class="gkcn-review"><div class="gkcn-stars" aria-label="Bintang 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Butuh urgent dan besoknya jam 11 siang langsung dikirim. Di negara tujuan juga berfungsi dengan baik. Dengan eSIM tidak usah repot ganti-ganti kartu.</p><div class="gkcn-who">h*****9</div></article>
-              <article class="gkcn-review"><div class="gkcn-stars" aria-label="Bintang 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Signal bagus, mudah connect-nya, dikirim via email. Seller ramah dan adminnya siap membantu. Cek kuota juga bisa lewat admin.</p><div class="gkcn-who">M*****o</div></article>
-              <article class="gkcn-review"><div class="gkcn-stars" aria-label="Bintang 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Punya paket data ini selama trip ke China sangat membantu. Ke mana-mana selalu on.</p><div class="gkcn-who">e*****s</div></article>
+      <div class="gkcn-hero-row">
+        <h1 class="gkcn-h1">
+          <span class="gkcn-h1-big"><span class="gkcn-hl">{{ section.settings.hero_highlight | default: 'eSIM' | escape }}</span> <span>{{ section.settings.hero_title | default: 'China' | escape }}<span class="gkcn-sr">,</span></span></span>
+          <span class="gkcn-h1-sub">{{ section.settings.hero_subtitle | default: 'Internet Praktis untuk Traveling Tanpa Ganti SIM Card' | escape }}</span>
+        </h1>
+        <div class="gkcn-chips">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'hero_chip' -%}
+              <span class="gkcn-chip" {{ block.shopify_attributes }}><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-{{ block.settings.icon }}"/></svg>{%- if block.settings.use_live_price -%}<span>{{ block.settings.prefix_text | escape }}<span class="gkcn-price-val" data-gkcn-handle="{{ block.settings.price_handle | escape }}" data-gkcn-fallback="{{ block.settings.price_fallback }}">{{ block.settings.price_text | escape }}</span></span>{%- else -%}{{ block.settings.text | escape }}{%- endif -%}</span>
             {%- endif -%}
-          </div>
+          {%- endfor -%}
         </div>
-        <button class="gkcn-rv-btn gkcn-rv-next" type="button" aria-label="Testimoni berikutnya">&rsaquo;</button>
       </div>
     </div>
-  </section>
-
-  <!-- PACKAGES / PRODUCTS (DYNAMIC FEATURE / PRODUCT CARDS) -->
-  <section class="gkcn-sec" id="gkcn-paket">
-    <div class="gkcn-wrap">
-      <div class="gkcn-head">
-        <h2 class="gkcn-h2">{{ section.settings.packages_title | default: 'Pilih Paket Sesuai Gaya Trip Kamu!' }}</h2>
-        <p class="gkcn-lead">{{ section.settings.packages_lead | default: 'Kuota dan masa aktif menyesuaikan varian yang kamu pilih. Cek keterangan varian sebelum membeli.' }}</p>
-      </div>
-      <div class="gkcn-tabs" role="tablist" aria-label="Jenis kartu">
-        <button class="gkcn-tab" role="tab" id="gkcn-tab-esim-{{ section.id }}" aria-selected="true" aria-controls="gkcn-pane-esim-{{ section.id }}" type="button">eSIM</button>
-        <button class="gkcn-tab" role="tab" id="gkcn-tab-sim-{{ section.id }}" aria-selected="false" aria-controls="gkcn-pane-sim-{{ section.id }}" type="button">SIM Card</button>
-      </div>
-
-      {%- comment -%} Tab eSIM {%- endcomment -%}
-      <div class="gkcn-pk" role="tabpanel" id="gkcn-pane-esim-{{ section.id }}" aria-labelledby="gkcn-tab-esim-{{ section.id }}">
-        <button class="gkcn-rv-btn gkcn-rv-prev" type="button" aria-label="Paket sebelumnya">&lsaquo;</button>
-        <div class="gkcn-rv-view">
-          <div class="gkcn-track">
-            {%- assign esim_count = 0 -%}
-            {%- for block in section.blocks -%}
-              {%- if block.type == 'product_card' and block.settings.category == 'esim' or block.settings.category == 'both' -%}
-                {%- assign esim_count = esim_count | plus: 1 -%}
-                {%- assign p_obj = block.settings.product -%}
-                {%- assign c_img = '' -%}
-                {%- if block.settings.image != blank -%}
-                  {%- assign c_img = block.settings.image | image_url: width: 809 -%}
-                {%- elsif p_obj != blank and p_obj.featured_image != blank -%}
-                  {%- assign c_img = p_obj.featured_image | image_url: width: 809 -%}
-                {%- elsif block.settings.image_url != blank -%}
-                  {%- assign c_img = block.settings.image_url -%}
-                {%- endif -%}
-
-                {%- assign c_title = block.settings.title -%}
-                {%- if c_title == blank and p_obj != blank -%}
-                  {%- assign c_title = p_obj.title -%}
-                {%- endif -%}
-
-                {%- assign c_price = block.settings.price -%}
-                {%- if c_price == blank and p_obj != blank -%}
-                  {%- assign c_price = p_obj.price | money -%}
-                {%- endif -%}
-
-                {%- assign c_url = block.settings.button_url -%}
-                {%- if c_url == blank and p_obj != blank -%}
-                  {%- assign c_url = p_obj.url -%}
-                {%- endif -%}
-
-                <article class="gkcn-card" {{ block.shopify_attributes }}>
-                  {%- if c_img != blank -%}
-                    <img class="gkcn-card-img" src="{{ c_img }}" alt="{{ c_title | escape }}" loading="lazy">
-                  {%- else -%}
-                    <div class="gkcn-card-img" style="display:flex;align-items:center;justify-content:center;background:#e8eef4;color:var(--gkcn-mute);font-weight:700;">{{ c_title }}</div>
-                  {%- endif -%}
-                  <div class="gkcn-card-body">
-                    <div class="gkcn-card-top">
-                      <span class="gkcn-flags">
-                        {%- if block.settings.flags == 'cn' or block.settings.flags == 'cn_hk_mo' -%}
-                          <i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,4 7.2,7.6 11,7.6 8,9.8 9.1,13.4 6,11.2 2.9,13.4 4,9.8 1,7.6 4.8,7.6" fill="#FFDE00"/></svg></i>
-                        {%- endif -%}
-                        {%- if block.settings.flags == 'cn_hk_mo' -%}
-                          <i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg></i>
-                          <i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00785E"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg></i>
-                        {%- endif -%}
-                      </span>
-                      <span class="gkcn-tag">{{ block.settings.tag | default: 'eSIM' }}</span>
-                    </div>
-                    <h3>{{ c_title }}</h3>
-                    <p class="gkcn-meta">{{ block.settings.meta }}</p>
-                    <div class="gkcn-from">{{ block.settings.price_prefix | default: 'Mulai dari' }}<b>{{ c_price }}</b></div>
-                    <a class="gkcn-btn gkcn-btn--main" href="{{ c_url | default: '#' }}">{{ block.settings.button_label | default: 'Pilih paket' }}</a>
-                  </div>
-                </article>
-              {%- endif -%}
-            {%- endfor -%}
-
-            {%- if esim_count == 0 -%}
-              <!-- Fallback eSIM Cards -->
-              <article class="gkcn-card">
-                <div class="gkcn-card-img" style="display:flex;align-items:center;justify-content:center;background:#e8eef4;color:var(--gkcn-mute);font-weight:700;">eSIM China</div>
-                <div class="gkcn-card-body">
-                  <div class="gkcn-card-top"><span class="gkcn-flags"><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,4 7.2,7.6 11,7.6 8,9.8 9.1,13.4 6,11.2 2.9,13.4 4,9.8 1,7.6 4.8,7.6" fill="#FFDE00"/></svg></i></span><span class="gkcn-tag">eSIM</span></div>
-                  <h3>eSIM China</h3>
-                  <p class="gkcn-meta">Keliling China, transit tetap online?</p>
-                  <div class="gkcn-from">Mulai dari<b>Rp39.000</b></div>
-                  <a class="gkcn-btn gkcn-btn--main" href="#">Pilih paket</a>
-                </div>
-              </article>
-              <article class="gkcn-card">
-                <div class="gkcn-card-img" style="display:flex;align-items:center;justify-content:center;background:#e8eef4;color:var(--gkcn-mute);font-weight:700;">eSIM China TikTok</div>
-                <div class="gkcn-card-body">
-                  <div class="gkcn-card-top"><span class="gkcn-flags"><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,4 7.2,7.6 11,7.6 8,9.8 9.1,13.4 6,11.2 2.9,13.4 4,9.8 1,7.6 4.8,7.6" fill="#FFDE00"/></svg></i></span><span class="gkcn-tag">eSIM</span></div>
-                  <h3>eSIM China TikTok</h3>
-                  <p class="gkcn-meta">Ke China, tetap eksis di TikTok?</p>
-                  <div class="gkcn-from">Mulai dari<b>Rp29.000</b></div>
-                  <a class="gkcn-btn gkcn-btn--main" href="#">Pilih paket</a>
-                </div>
-              </article>
-              <article class="gkcn-card">
-                <div class="gkcn-card-img" style="display:flex;align-items:center;justify-content:center;background:#e8eef4;color:var(--gkcn-mute);font-weight:700;">eSIM China Data Max</div>
-                <div class="gkcn-card-body">
-                  <div class="gkcn-card-top"><span class="gkcn-flags"><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,4 7.2,7.6 11,7.6 8,9.8 9.1,13.4 6,11.2 2.9,13.4 4,9.8 1,7.6 4.8,7.6" fill="#FFDE00"/></svg></i></span><span class="gkcn-tag">eSIM</span></div>
-                  <h3>eSIM China Data Max</h3>
-                  <p class="gkcn-meta">Trip panjang, butuh kuota lebih?</p>
-                  <div class="gkcn-from">Mulai dari<b>Rp289.000</b></div>
-                  <a class="gkcn-btn gkcn-btn--main" href="#">Pilih paket</a>
-                </div>
-              </article>
-              <article class="gkcn-card">
-                <div class="gkcn-card-img" style="display:flex;align-items:center;justify-content:center;background:#e8eef4;color:var(--gkcn-mute);font-weight:700;">eSIM China HK Macau</div>
-                <div class="gkcn-card-body">
-                  <div class="gkcn-card-top"><span class="gkcn-flags"><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,4 7.2,7.6 11,7.6 8,9.8 9.1,13.4 6,11.2 2.9,13.4 4,9.8 1,7.6 4.8,7.6" fill="#FFDE00"/></svg></i><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg></i><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00785E"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg></i></span><span class="gkcn-tag">eSIM</span></div>
-                  <h3>eSIM China Hong Kong Macau</h3>
-                  <p class="gkcn-meta">Eksplor tiga destinasi sekaligus?</p>
-                  <div class="gkcn-from">Mulai dari<b>Rp39.000</b></div>
-                  <a class="gkcn-btn gkcn-btn--main" href="#">Pilih paket</a>
-                </div>
-              </article>
-            {%- endif -%}
-          </div>
-        </div>
-        <button class="gkcn-rv-btn gkcn-rv-next" type="button" aria-label="Paket berikutnya">&rsaquo;</button>
-      </div>
-
-      {%- comment -%} Tab SIM Card {%- endcomment -%}
-      <div class="gkcn-pk" role="tabpanel" id="gkcn-pane-sim-{{ section.id }}" aria-labelledby="gkcn-tab-sim-{{ section.id }}" hidden>
-        <button class="gkcn-rv-btn gkcn-rv-prev" type="button" aria-label="Paket sebelumnya">&lsaquo;</button>
-        <div class="gkcn-rv-view">
-          <div class="gkcn-track">
-            {%- assign sim_count = 0 -%}
-            {%- for block in section.blocks -%}
-              {%- if block.type == 'product_card' and block.settings.category == 'sim' or block.settings.category == 'both' -%}
-                {%- assign sim_count = sim_count | plus: 1 -%}
-                {%- assign p_obj = block.settings.product -%}
-                {%- assign c_img = '' -%}
-                {%- if block.settings.image != blank -%}
-                  {%- assign c_img = block.settings.image | image_url: width: 809 -%}
-                {%- elsif p_obj != blank and p_obj.featured_image != blank -%}
-                  {%- assign c_img = p_obj.featured_image | image_url: width: 809 -%}
-                {%- elsif block.settings.image_url != blank -%}
-                  {%- assign c_img = block.settings.image_url -%}
-                {%- endif -%}
-
-                {%- assign c_title = block.settings.title -%}
-                {%- if c_title == blank and p_obj != blank -%}
-                  {%- assign c_title = p_obj.title -%}
-                {%- endif -%}
-
-                {%- assign c_price = block.settings.price -%}
-                {%- if c_price == blank and p_obj != blank -%}
-                  {%- assign c_price = p_obj.price | money -%}
-                {%- endif -%}
-
-                {%- assign c_url = block.settings.button_url -%}
-                {%- if c_url == blank and p_obj != blank -%}
-                  {%- assign c_url = p_obj.url -%}
-                {%- endif -%}
-
-                <article class="gkcn-card" {{ block.shopify_attributes }}>
-                  {%- if c_img != blank -%}
-                    <img class="gkcn-card-img" src="{{ c_img }}" alt="{{ c_title | escape }}" loading="lazy">
-                  {%- else -%}
-                    <div class="gkcn-card-img" style="display:flex;align-items:center;justify-content:center;background:#e8eef4;color:var(--gkcn-mute);font-weight:700;">{{ c_title }}</div>
-                  {%- endif -%}
-                  <div class="gkcn-card-body">
-                    <div class="gkcn-card-top">
-                      <span class="gkcn-flags">
-                        {%- if block.settings.flags == 'cn' or block.settings.flags == 'cn_hk_mo' -%}
-                          <i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,4 7.2,7.6 11,7.6 8,9.8 9.1,13.4 6,11.2 2.9,13.4 4,9.8 1,7.6 4.8,7.6" fill="#FFDE00"/></svg></i>
-                        {%- endif -%}
-                        {%- if block.settings.flags == 'cn_hk_mo' -%}
-                          <i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg></i>
-                          <i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00785E"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg></i>
-                        {%- endif -%}
-                      </span>
-                      <span class="gkcn-tag">{{ block.settings.tag | default: 'SIM Card' }}</span>
-                    </div>
-                    <h3>{{ c_title }}</h3>
-                    <p class="gkcn-meta">{{ block.settings.meta }}</p>
-                    <div class="gkcn-from">{{ block.settings.price_prefix | default: 'Mulai dari' }}<b>{{ c_price }}</b></div>
-                    <a class="gkcn-btn gkcn-btn--main" href="{{ c_url | default: '#' }}">{{ block.settings.button_label | default: 'Pilih paket' }}</a>
-                  </div>
-                </article>
-              {%- endif -%}
-            {%- endfor -%}
-
-            {%- if sim_count == 0 -%}
-              <!-- Fallback SIM Card Cards -->
-              <article class="gkcn-card">
-                <div class="gkcn-card-img" style="display:flex;align-items:center;justify-content:center;background:#e8eef4;color:var(--gkcn-mute);font-weight:700;">SIM Card China</div>
-                <div class="gkcn-card-body">
-                  <div class="gkcn-card-top"><span class="gkcn-flags"><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,4 7.2,7.6 11,7.6 8,9.8 9.1,13.4 6,11.2 2.9,13.4 4,9.8 1,7.6 4.8,7.6" fill="#FFDE00"/></svg></i></span><span class="gkcn-tag">SIM Card</span></div>
-                  <h3>SIM Card China</h3>
-                  <p class="gkcn-meta">Keliling China, transit tetap online?</p>
-                  <div class="gkcn-from">Mulai dari<b>Rp39.000</b></div>
-                  <a class="gkcn-btn gkcn-btn--main" href="#">Pilih paket</a>
-                </div>
-              </article>
-              <article class="gkcn-card">
-                <div class="gkcn-card-img" style="display:flex;align-items:center;justify-content:center;background:#e8eef4;color:var(--gkcn-mute);font-weight:700;">SIM Card China TikTok</div>
-                <div class="gkcn-card-body">
-                  <div class="gkcn-card-top"><span class="gkcn-flags"><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,4 7.2,7.6 11,7.6 8,9.8 9.1,13.4 6,11.2 2.9,13.4 4,9.8 1,7.6 4.8,7.6" fill="#FFDE00"/></svg></i></span><span class="gkcn-tag">SIM Card</span></div>
-                  <h3>SIM Card China TikTok</h3>
-                  <p class="gkcn-meta">Ke China, tetap eksis di TikTok?</p>
-                  <div class="gkcn-from">Mulai dari<b>Rp49.000</b></div>
-                  <a class="gkcn-btn gkcn-btn--main" href="#">Pilih paket</a>
-                </div>
-              </article>
-              <article class="gkcn-card">
-                <div class="gkcn-card-img" style="display:flex;align-items:center;justify-content:center;background:#e8eef4;color:var(--gkcn-mute);font-weight:700;">SIM Card China HK Macau</div>
-                <div class="gkcn-card-body">
-                  <div class="gkcn-card-top"><span class="gkcn-flags"><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><polygon points="6,4 7.2,7.6 11,7.6 8,9.8 9.1,13.4 6,11.2 2.9,13.4 4,9.8 1,7.6 4.8,7.6" fill="#FFDE00"/></svg></i><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg></i><i class="gkcn-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00785E"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg></i></span><span class="gkcn-tag">SIM Card</span></div>
-                  <h3>SIM Card China Hong Kong Macau</h3>
-                  <p class="gkcn-meta">Eksplor tiga destinasi sekaligus?</p>
-                  <div class="gkcn-from">Mulai dari<b>Rp39.000</b></div>
-                  <a class="gkcn-btn gkcn-btn--main" href="#">Pilih paket</a>
-                </div>
-              </article>
-            {%- endif -%}
-          </div>
-        </div>
-        <button class="gkcn-rv-btn gkcn-rv-next" type="button" aria-label="Paket berikutnya">&rsaquo;</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ ACCORDION -->
-  <section class="gkcn-sec gkcn-sec--alt" id="gkcn-faq">
-    <div class="gkcn-wrap">
-      <div class="gkcn-head gkcn-head--c">
-        {%- if mascot_img_url != blank -%}
-          <img class="gkcn-masc" src="{{ mascot_img_url }}" alt="Mascot Global Komunika" loading="lazy">
-        {%- endif -%}
-        <h2 class="gkcn-h2">{{ section.settings.faq_title | default: 'Masih Bingung?' }}</h2>
-      </div>
-      <div class="gkcn-faq">
-        {%- assign faq_count = 0 -%}
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'faq' -%}
-            {%- assign faq_count = faq_count | plus: 1 -%}
-            <details {{ block.shopify_attributes }}>
-              <summary>{{ block.settings.question }}</summary>
-              <p>{{ block.settings.answer }}</p>
-            </details>
-          {%- endif -%}
-        {%- endfor -%}
-
-        {%- if faq_count == 0 -%}
-          <details><summary>Apakah HP saya bisa pakai eSIM China?</summary><p>Gampang banget! Cukup ketik *#06# di HP kamu. Kalau muncul EID, berarti HP kamu mendukung eSIM. Kamu juga bisa cek lewat menu Pengaturan &gt; SIM/Cellular.</p></details>
-          <details><summary>Apakah perlu VPN untuk buka WhatsApp, Instagram, TikTok atau Google di China?</summary><p>Untuk paket Global Komunika yang mendukung akses aplikasi tersebut, tidak perlu memasang VPN tambahan. Pastikan kamu memilih varian yang sesuai karena dukungan aplikasi dapat berbeda antar paket.</p></details>
-          <details><summary>Apakah eSIM China bisa digunakan untuk hotspot?</summary><p>Bisa pada paket yang mendukung tethering atau hotspot. Periksa keterangan varian sebelum membeli, ya!</p></details>
-          <details><summary>Kapan QR Code eSIM dikirim setelah beli?</summary><p>Setelah pembayaran berhasil, QR Code akan dikirim ke email kamu. Tinggal scan dan ikuti petunjuk pemasangannya, ya!</p></details>
-          <details><summary>Apakah eSIM saya bisa dipakai saat transit di negara lain?</summary><p>Tergantung paket yang kamu pilih. Beberapa paket bisa digunakan di negara transit tertentu. Cek daftar negara yang termasuk dalam paket sebelum membeli, ya!</p></details>
-          <details><summary>Bagaimana kalau eSIM saya tidak bisa aktif atau internet bermasalah?</summary><p>Tenang, tim CS Global Komunika siap bantu lewat WhatsApp, mulai dari aktivasi sampai kendala koneksi selama perjalanan. Hubungi: 0815-6080-055.</p></details>
-        {%- endif -%}
-      </div>
-    </div>
-  </section>
-
-  <!-- FOUNDER -->
-  <section class="gkcn-sec" id="gkcn-founder">
-    <div class="gkcn-wrap">
-      <div class="gkcn-founder">
-        <div class="gkcn-founder-head">
-          {%- if founder_img_url != blank -%}
-            <img class="gkcn-founder-photo" src="{{ founder_img_url }}" alt="{{ section.settings.founder_name | default: 'Andy Ho' }}" loading="lazy">
-          {%- endif -%}
-          <p class="gkcn-quote-by">
-            <b>{{ section.settings.founder_name | default: 'Andy Ho' }}</b>
-            {{ section.settings.founder_title | default: 'Founder & CEO, Global Komunika' }}
-          </p>
-        </div>
-        <p class="gkcn-quote">&ldquo;{{ section.settings.founder_quote | default: 'Saya mendirikan Global Komunika pada 2016 untuk membantu traveler Indonesia menjelajahi dunia dengan lebih nyaman. Berbekal pengalaman traveling mandiri sejak 2007, saya ingin memastikan setiap perjalanan jadi lebih mudah, praktis, dan tetap terhubung internet di mana pun berada.' }}&rdquo;</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="gkcn-sec gkcn-final" id="gkcn-final">
-    <div class="gkcn-wrap">
-      <h2>{{ section.settings.final_title | default: 'Trip ke China Udah Siap? Internetnya Juga Harus Siap!' }}</h2>
-      <p>{{ section.settings.final_lead | default: 'Nggak perlu repot cari SIM lokal setelah sampai. Pilih eSIM atau SIM Card China dari sekarang, supaya kamu bisa langsung fokus menikmati perjalanan!' }}</p>
-      <div class="gkcn-price" style="margin-top:22px">
-        <small>Paket mulai dari</small>
-        <strong>{{ section.settings.final_price | default: 'Rp29.000' }}</strong>
-      </div>
-      <div class="gkcn-hero-cta">
-        <a class="gkcn-btn gkcn-btn--main" href="{{ section.settings.final_btn_url | default: '#gkcn-paket' }}">{{ section.settings.final_btn_text | default: 'Lihat paket China' }}</a>
-        <a class="gkcn-btn gkcn-btn--ghost" href="https://wa.me/{{ wa_number }}?text={{ wa_text }}" target="_blank" rel="noopener">Tanya CS via WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<!-- STICKY CTA (mobile) – di luar wrapper agar position:fixed tidak terganggu overflow -->
-<div class="gkcn-sticky" id="gkcn-sticky-{{ section.id }}" aria-hidden="true">
-  <div class="gkcn-sticky-in">
-    <div>
-      <small>Mulai dari</small>
-      <b>{{ section.settings.hero_price | default: 'Rp29.000' }}</b>
-    </div>
-    <a class="gkcn-btn gkcn-btn--main" href="#gkcn-paket" tabindex="-1">Lihat paket</a>
   </div>
+  <div class="gkcn-intro">
+    {%- if section.settings.intro_paragraph_1 != blank -%}<p class="gkcn-intro-p">{{ section.settings.intro_paragraph_1 }}</p>{%- endif -%}
+    {%- if section.settings.intro_paragraph_2 != blank -%}<p class="gkcn-intro-p">{{ section.settings.intro_paragraph_2 }}</p>{%- endif -%}
+    <div class="gkcn-cta-row">
+      <a class="gkcn-btn" href="{{ section.settings.hero_cta_url | default: '#gkcn-paket' }}">{{ section.settings.hero_cta_label | default: 'Pilih paket eSIM China' | escape }}</a>
+      {%- if section.settings.hero_note != blank -%}<span class="gkcn-note"><span class="gkcn-ni"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-check"/></svg></span>{{ section.settings.hero_note | escape }}</span>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAKET ============ -->
+<section class="gkcn-sec gkcn-sec--mist" id="gkcn-paket">
+  <div class="gkcn-wrap">
+    <div class="gkcn-head-row">
+      <div>
+        <h2 class="gkcn-h2">{{ section.settings.paket_title | escape }}</h2>
+        {%- if section.settings.paket_lead != blank -%}<p class="gkcn-lead">{{ section.settings.paket_lead | escape }}</p>{%- endif -%}
+      </div>
+      <div class="gkcn-arrows" data-gkcn-for="gkcn-track-paket">
+        <button type="button" class="gkcn-arrow" data-gkcn-dir="-1" aria-label="Paket sebelumnya"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-al"/></svg></button>
+        <button type="button" class="gkcn-arrow" data-gkcn-dir="1" aria-label="Paket berikutnya"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-ar"/></svg></button>
+      </div>
+    </div>
+    <h3 class="gkcn-grp">{{ section.settings.paket_group_label | default: "eSIM" | escape }}</h3>
+    <div class="gkcn-track gkcn-track-pk" id="gkcn-track-paket" tabindex="0" role="region" aria-label="Pilihan paket eSIM, geser ke samping">
+{%- for block in section.blocks -%}
+  {%- if block.type == 'package_card' and block.settings.placement == 'slider' -%}
+    {%- assign card_product = block.settings.product -%}
+    {%- assign card_handle = block.settings.handle -%}
+    {%- if card_handle == blank and card_product != blank -%}{%- assign card_handle = card_product.handle -%}{%- endif -%}
+    {%- assign card_url = block.settings.button_url -%}
+    {%- if card_url == blank and card_product != blank -%}{%- assign card_url = card_product.url -%}{%- elsif card_url == blank and card_handle != blank -%}{%- assign card_url = '/products/' | append: card_handle -%}{%- endif -%}
+    {%- assign card_title = block.settings.title -%}
+    {%- if card_title == blank and card_product != blank -%}{%- assign card_title = card_product.title -%}{%- endif -%}
+    {%- assign card_fb = block.settings.price_fallback -%}
+    {%- if card_fb == 0 and card_product != blank -%}{%- assign card_fb = card_product.price_min | divided_by: 100 -%}{%- endif -%}
+    {%- assign flag_count = 0 -%}
+    {%- if block.settings.flag_1 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_2 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_3 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_4 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_more_label != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+<article class="gkcn-card " {{ block.shopify_attributes }}>
+<div class="gkcn-c-head">{%- if flag_count > 1 -%}<span class="gkcn-fg">{%- if block.settings.flag_1 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_1 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_2 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_2 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_3 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_3 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_4 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_4 }}"/></svg></span>{%- elsif block.settings.flag_more_label != blank -%}<span class="gkcn-ft gkcn-ft-more">{{ block.settings.flag_more_label | escape }}</span>{%- endif -%}</span>{%- elsif block.settings.flag_1 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_1 }}"/></svg></span>{%- endif -%}<h3 class="gkcn-c-title"><span class="gkcn-tag">{{ block.settings.tag | escape }}</span> <span class="gkcn-c-name">{{ card_title | escape }}</span></h3></div>
+<div class="gkcn-cover"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-globe"/></svg><b>{{ block.settings.coverage | escape }}</b></div>
+<div class="gkcn-c-foot"><div class="gkcn-price"><small>{{ block.settings.price_prefix | escape }}</small><b class="gkcn-price-val"{%- if card_handle != blank -%} data-gkcn-handle="{{ card_handle | escape }}"{%- endif -%} data-gkcn-fallback="{{ card_fb }}">{{ block.settings.price_text | escape }}</b></div><a class="gkcn-btn" href="{{ card_url }}">{{ block.settings.button_label | escape }}</a></div>
+</article>
+  {%- endif -%}
+{%- endfor -%}
+    </div>
+
+    <div class="gkcn-gsim">
+      <div class="gkcn-gmsg">
+        <h3 class="gkcn-gh">{{ section.settings.gsim_heading | escape }}</h3>
+        <p class="gkcn-gp">{{ section.settings.gsim_description | escape }}</p>
+      </div>
+{%- for block in section.blocks -%}
+  {%- if block.type == 'package_card' and block.settings.placement == 'gsim' -%}
+    {%- assign card_product = block.settings.product -%}
+    {%- assign card_handle = block.settings.handle -%}
+    {%- if card_handle == blank and card_product != blank -%}{%- assign card_handle = card_product.handle -%}{%- endif -%}
+    {%- assign card_url = block.settings.button_url -%}
+    {%- if card_url == blank and card_product != blank -%}{%- assign card_url = card_product.url -%}{%- elsif card_url == blank and card_handle != blank -%}{%- assign card_url = '/products/' | append: card_handle -%}{%- endif -%}
+    {%- assign card_title = block.settings.title -%}
+    {%- if card_title == blank and card_product != blank -%}{%- assign card_title = card_product.title -%}{%- endif -%}
+    {%- assign card_fb = block.settings.price_fallback -%}
+    {%- if card_fb == 0 and card_product != blank -%}{%- assign card_fb = card_product.price_min | divided_by: 100 -%}{%- endif -%}
+    {%- assign flag_count = 0 -%}
+    {%- if block.settings.flag_1 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_2 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_3 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_4 != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+    {%- if block.settings.flag_more_label != blank -%}{%- assign flag_count = flag_count | plus: 1 -%}{%- endif -%}
+<article class="gkcn-card gkcn-card-g" {{ block.shopify_attributes }}>
+<div class="gkcn-c-head">{%- if flag_count > 1 -%}<span class="gkcn-fg">{%- if block.settings.flag_1 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_1 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_2 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_2 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_3 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_3 }}"/></svg></span>{%- endif -%}{%- if block.settings.flag_4 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_4 }}"/></svg></span>{%- elsif block.settings.flag_more_label != blank -%}<span class="gkcn-ft gkcn-ft-more">{{ block.settings.flag_more_label | escape }}</span>{%- endif -%}</span>{%- elsif block.settings.flag_1 != blank -%}<span class="gkcn-ft"><svg class="gkcn-fl" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#gkcn-f-{{ block.settings.flag_1 }}"/></svg></span>{%- endif -%}<h3 class="gkcn-c-title"><span class="gkcn-tag">{{ block.settings.tag | escape }}</span> <span class="gkcn-c-name">{{ card_title | escape }}</span></h3></div>
+<div class="gkcn-cover"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-globe"/></svg><b>{{ block.settings.coverage | escape }}</b></div>
+<div class="gkcn-c-foot"><div class="gkcn-price"><small>{{ block.settings.price_prefix | escape }}</small><b class="gkcn-price-val"{%- if card_handle != blank -%} data-gkcn-handle="{{ card_handle | escape }}"{%- endif -%} data-gkcn-fallback="{{ card_fb }}">{{ block.settings.price_text | escape }}</b></div><a class="gkcn-btn" href="{{ card_url }}">{{ block.settings.button_label | escape }}</a></div>
+</article>
+  {%- endif -%}
+{%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESIM VS GSIM VS SIM CARD ============ -->
+<section class="gkcn-sec" id="gkcn-bandingkan">
+  <div class="gkcn-wrap">
+    <h2 class="gkcn-h2">{{ section.settings.compare_title | escape }}</h2>
+    {%- if section.settings.compare_lead != blank -%}<p class="gkcn-lead">{{ section.settings.compare_lead | escape }}</p>{%- endif -%}
+    <div class="gkcn-vs" data-gkcn-vs data-active="esim">
+      <div class="gkcn-seg" role="tablist" aria-label="Pilih perbandingan">
+        <button type="button" role="tab" class="gkcn-seg-b gkcn-is-on" data-gkcn-tab="esim" aria-selected="true">{{ section.settings.compare_col_esim | default: 'eSIM' | escape }}</button>
+        <button type="button" role="tab" class="gkcn-seg-b" data-gkcn-tab="gsim" aria-selected="false">{{ section.settings.compare_col_gsim | default: 'gSim!' | escape }}</button>
+        <button type="button" role="tab" class="gkcn-seg-b" data-gkcn-tab="sim" aria-selected="false">{{ section.settings.compare_col_sim | default: 'SIM Card' | escape }}</button>
+      </div>
+      <div class="gkcn-vs-grid">
+        <div class="gkcn-vs-col gkcn-vs-esim">
+          <div class="gkcn-vs-h"><span class="gkcn-tag">{{ section.settings.compare_col_esim | default: 'eSIM' | escape }}</span></div>
+          <ul>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'comparison_row' -%}
+                <li {{ block.shopify_attributes }}><span class="gkcn-ic"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-{% if block.settings.esim_positive %}check{% else %}dash{% endif %}"/></svg></span><div><small>{{ block.settings.criteria | escape }}</small><b>{{ block.settings.esim_text | escape }}</b></div></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+        <div class="gkcn-vs-col gkcn-vs-gsim">
+          <div class="gkcn-vs-h"><span class="gkcn-tag">{{ section.settings.compare_col_gsim | default: 'gSim!' | escape }}</span></div>
+          <ul>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'comparison_row' -%}
+                <li {{ block.shopify_attributes }}><span class="gkcn-ic"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-{% if block.settings.gsim_positive %}check{% else %}dash{% endif %}"/></svg></span><div><small>{{ block.settings.criteria | escape }}</small><b>{{ block.settings.gsim_text | escape }}</b></div></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+        <div class="gkcn-vs-col gkcn-vs-sim">
+          <div class="gkcn-vs-h"><span class="gkcn-tag gkcn-tag-s">{{ section.settings.compare_col_sim | default: 'SIM Card' | escape }}</span></div>
+          <ul>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'comparison_row' -%}
+                <li {{ block.shopify_attributes }}><span class="gkcn-ic"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-{% if block.settings.sim_positive %}check{% else %}dash{% endif %}"/></svg></span><div><small>{{ block.settings.criteria | escape }}</small><span class="gkcn-val">{{ block.settings.sim_text | escape }}</span></div></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+      {%- if section.settings.compare_note != blank -%}<p class="gkcn-vs-note">{{ section.settings.compare_note }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+<!-- ============ CEK HP ============ -->
+<section class="gkcn-sec gkcn-sec--mist" id="gkcn-cek-hp">
+  <div class="gkcn-wrap">
+    <h2 class="gkcn-h2">{{ section.settings.hp_title | escape }}</h2>
+    {%- if section.settings.hp_lead != blank -%}<p class="gkcn-lead">{{ section.settings.hp_lead | escape }}</p>{%- endif -%}
+    <div class="gkcn-hp-list">
+{%- for block in section.blocks -%}
+  {%- if block.type == 'hp_check' -%}
+<article class="gkcn-hp" {{ block.shopify_attributes }}><div class="gkcn-hp-who"><span class="gkcn-ico"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-{{ block.settings.icon }}"/></svg></span><h3 class="gkcn-hp-t">{{ block.settings.title | escape }}</h3></div><div class="gkcn-hp-how">{%- if block.settings.path != blank -%}{%- assign path_parts = block.settings.path | split: '>' -%}<p class="gkcn-path">{%- for part in path_parts -%}{%- assign trimmed_part = part | strip -%}{%- if forloop.last -%}<span class="gkcn-pt gkcn-pt-last">{{ trimmed_part | escape }}</span>{%- else -%}<span class="gkcn-pt">{{ trimmed_part | escape }}</span><span class="gkcn-sr"> &gt; </span><i class="gkcn-sep" aria-hidden="true"></i>{%- endif -%}{%- endfor -%}</p>{%- endif -%}<p class="gkcn-res"><span class="gkcn-res-i"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-check"/></svg></span><span>{{ block.settings.result | escape }}</span></p></div></article>
+  {%- endif -%}
+{%- endfor -%}
+
+    </div>
+    <div class="gkcn-nohp">
+      <div class="gkcn-nohp-txt">
+        <h3 class="gkcn-nohp-t">{{ section.settings.alt_title | escape }}</h3>
+        <p class="gkcn-nohp-p">{{ section.settings.alt_body }}</p>
+      </div>
+      <a class="gkcn-btn" href="{{ sim_card_url }}">{{ section.settings.alt_btn_label | escape }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AKTIVASI ============ -->
+<section class="gkcn-sec" id="gkcn-aktivasi">
+  <div class="gkcn-wrap">
+    <h2 class="gkcn-h2">{{ section.settings.act_title | escape }}</h2>
+    {%- if section.settings.act_lead != blank -%}<p class="gkcn-lead">{{ section.settings.act_lead | escape }}</p>{%- endif -%}
+    <ol class="gkcn-act">
+{%- assign step_num = 0 -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'activation_step' -%}
+    {%- assign step_num = step_num | plus: 1 -%}
+<li class="gkcn-act-c{% if block.settings.is_done %} gkcn-act-done{% endif %}" {{ block.shopify_attributes }}><div class="gkcn-act-top"><span class="gkcn-num">{{ step_num }}</span><h3 class="gkcn-act-t">{{ block.settings.title | escape }}</h3></div><p class="gkcn-act-p">{{ block.settings.body | escape }}</p></li>
+  {%- endif -%}
+{%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+<!-- ============ MENGAPA ============ -->
+<section class="gkcn-sec gkcn-sec--blue" id="gkcn-mengapa">
+  <div class="gkcn-wrap">
+    <h2 class="gkcn-h2">{{ section.settings.why_title | escape }}</h2>
+    <div class="gkcn-why">
+{%- for block in section.blocks -%}
+  {%- if block.type == 'why_item' -%}
+<article class="gkcn-why-c" {{ block.shopify_attributes }}><span class="gkcn-badge">{{ block.settings.badge | escape }}</span><h3 class="gkcn-why-t">{{ block.settings.title | escape }}</h3><p class="gkcn-why-p">{{ block.settings.body | escape }}</p></article>
+  {%- endif -%}
+{%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONI ============ -->
+<section class="gkcn-sec" id="gkcn-testimoni"{%- unless section.settings.show_testimonials -%} hidden{%- endunless -%}>
+  <div class="gkcn-wrap">
+    <h2 class="gkcn-h2">{{ section.settings.review_title | escape }}</h2>
+    <div class="gkcn-rv-box">
+      <div class="gkcn-track gkcn-track-rv" id="gkcn-track-rev" data-gkcn-auto="{{ section.settings.review_autoscroll_ms | default: 2000 }}" tabindex="0" role="region" aria-label="Testimoni pelanggan, geser ke samping">
+{%- for block in section.blocks -%}
+  {%- if block.type == 'testimonial' -%}
+    {%- assign rating_val = block.settings.rating | default: 5 -%}
+<article class="gkcn-rev" {{ block.shopify_attributes }}><span class="gkcn-stars" role="img" aria-label="Bintang {{ rating_val }} dari 5">{%- for i in (1..rating_val) -%}<svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-star"/></svg>{%- endfor -%}</span><blockquote class="gkcn-q">“{{ block.settings.quote | escape }}”</blockquote><div class="gkcn-rev-who"><b>{{ block.settings.author | escape }}</b>{%- if block.settings.trip != blank -%}<span>{{ block.settings.trip | escape }}</span>{%- endif -%}</div></article>
+  {%- endif -%}
+{%- endfor -%}
+      </div>
+    </div>
+    <div class="gkcn-rv-ctrl gkcn-arrows" data-gkcn-for="gkcn-track-rev">
+      <button type="button" class="gkcn-arrow" data-gkcn-dir="-1" aria-label="Testimoni sebelumnya"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-al"/></svg></button>
+      <button type="button" class="gkcn-arrow" data-gkcn-dir="1" aria-label="Testimoni berikutnya"><svg class="gkcn-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gkcn-i-ar"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="gkcn-sec gkcn-sec--mist" id="gkcn-faq">
+  <div class="gkcn-wrap">
+    <h2 class="gkcn-h2">{{ section.settings.faq_title | escape }}</h2>
+    <div class="gkcn-faq" data-gkcn-faq>
+{%- for block in section.blocks -%}
+  {%- if block.type == 'faq' -%}
+<details class="gkcn-faq-i"{% if block.settings.open_default %} open{% endif %} {{ block.shopify_attributes }}><summary class="gkcn-faq-s"><h3 class="gkcn-faq-q">{{ block.settings.question | escape }}</h3></summary><div class="gkcn-faq-a">{{ block.settings.answer | replace: '#GANTI-LINK-SIM-CARD-EROPA', sim_card_url }}</div></details>
+  {%- endif -%}
+{%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA AKHIR ============ -->
+<section class="gkcn-final" id="gkcn-final">
+  <div class="gkcn-wrap">
+    <h2 class="gkcn-h2">{{ section.settings.final_title | escape }}</h2>
+    <p class="gkcn-final-p">{{ section.settings.final_body | escape }}</p>
+    <a class="gkcn-btn gkcn-btn--light" href="{{ section.settings.final_btn_url | default: '#gkcn-paket' }}">{{ section.settings.final_btn_label | escape }}</a>
+  </div>
+</section>
+
+{%- assign faq_blocks = section.blocks | where: 'type', 'faq' -%}
+{%- if faq_blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in faq_blocks -%}
+    {
+      "@type": "Question",
+      "name": {{ block.settings.question | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ block.settings.answer | replace: '#GANTI-LINK-SIM-CARD-EROPA', sim_card_url | strip_html | strip_newlines | json }}
+      }
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
 </div>
-<div class="gkcn-pad" aria-hidden="true"></div>
-
 <script>
-(function(){
-  function initGK() {
-    var root = document.getElementById('gk-section-{{ section.id }}');
-    if (!root) return;
-    var AUTOPLAY_MS = 3500;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  'use strict';
+  var root = document.getElementById('gk-section-{{ section.id }}');
+  if (!root) return;
+  /* ===== PENGATURAN (ubah di sini) ===== */
+  var CONFIG = {
+    autoScrollMs: 2000,      /* testimoni: geser otomatis tiap 2 detik */
+    resumeAfterMs: 4000,     /* jeda setelah pengunjung menyentuh / menggeser */
+    priceCacheMs: 1800000    /* simpan harga 30 menit di browser */
+  };
 
-    function carousel(wrap, autoplay) {
-      var track = wrap.querySelector('.gkcn-rv-track, .gkcn-track');
-      if (!track) return;
-      var slides = track.children;
-      if (!slides.length) return;
-      var idx = 0, timer = null;
+  function prefersReducedMotion() {
+    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
 
-      function perView() { return window.innerWidth >= 760 ? 3 : 1; }
-      function maxIdx() { return Math.max(0, slides.length - perView()); }
-      function render() {
-        var w = slides[0].offsetWidth;
-        if (!w) return;
-        var gap = parseFloat(getComputedStyle(track).gap) || 16;
-        track.style.transform = 'translateX(' + (-idx * (w + gap)) + 'px)';
-      }
-      function go(i) {
-        var m = maxIdx();
-        idx = i > m ? 0 : (i < 0 ? m : i);
-        render();
-      }
-      function start() {
-        if (!autoplay || reduce || timer) return;
-        timer = setInterval(function(){ go(idx + 1); }, AUTOPLAY_MS);
-      }
-      function stop() {
-        if (timer) { clearInterval(timer); timer = null; }
-      }
-
-      var prevBtn = wrap.querySelector('.gkcn-rv-prev');
-      var nextBtn = wrap.querySelector('.gkcn-rv-next');
-      if (prevBtn) prevBtn.onclick = function() { go(idx - 1); };
-      if (nextBtn) nextBtn.onclick = function() { go(idx + 1); };
-
-      if (autoplay) {
-        wrap.addEventListener('mouseenter', stop);
-        wrap.addEventListener('mouseleave', start);
-        wrap.addEventListener('touchstart', stop, {passive: true});
-        wrap.addEventListener('touchend', function(){ setTimeout(start, 2500); }, {passive: true});
-      }
-
-      window.addEventListener('resize', function(){ go(Math.min(idx, maxIdx())); });
-      wrap.gkcnReset = function(){ idx = 0; render(); };
-      render();
-      start();
-    }
-
-    var rv = root.querySelector('#gkcn-rv-{{ section.id }}');
-    if (rv) carousel(rv, true);
-    root.querySelectorAll('.gkcn-pk').forEach(function(p){ carousel(p, false); });
-
-    var tabs = root.querySelectorAll('.gkcn-tab');
-    tabs.forEach(function(tab){
-      tab.onclick = function(){
-        tabs.forEach(function(t){
-          var on = (t === tab);
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-          var pane = root.querySelector('#' + t.getAttribute('aria-controls'));
-          if (pane) {
-            pane.hidden = !on;
-            if (on && pane.gkcnReset) pane.gkcnReset();
-          }
-        });
-      };
+  /* ===== Slider horizontal (paket + testimoni) ===== */
+  function initTrack(track) {
+    var id = track.id;
+    var ctrls = id ? root.querySelectorAll('[data-gkcn-for="' + id + '"]') : [];
+    var prev = null, next = null, groups = [];
+    Array.prototype.forEach.call(ctrls, function (c) {
+      var p = c.querySelector('[data-gkcn-dir="-1"]'), n = c.querySelector('[data-gkcn-dir="1"]');
+      if (p) prev = p; if (n) next = n; groups.push(c);
     });
-
-    // Sticky CTA: tampil dari setelah Hero CTA sampai tiba di awal section "Udah Jadi Teman Traveling 500.000+ Orang!" (#gkcn-testimoni)
-    var sticky = document.getElementById('gkcn-sticky-{{ section.id }}');
-    var heroCta = root.querySelector('.gkcn-hero-cta') || root.querySelector('.gkcn-hero');
-    var to = document.getElementById('gkcn-testimoni') || root.querySelector('#gkcn-testimoni');
-    function updateSticky(){
-      if (!sticky || !to) return;
-      var heroBottom = heroCta ? heroCta.getBoundingClientRect().bottom : 0;
-      var toTop = to.getBoundingClientRect().top;
-      var pastHero = heroBottom <= 40;
-      var beforeTestimoni = toTop > (window.innerHeight - 80);
-      var show = pastHero && beforeTestimoni;
-      sticky.classList.toggle('gkcn-on', show);
-      sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
-      var a = sticky.querySelector('a');
-      if (a) a.tabIndex = show ? 0 : -1;
+    function step() {
+      var first = track.firstElementChild;
+      if (!first) return 300;
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 16;
+      return first.getBoundingClientRect().width + gap;
     }
-    if (sticky) {
-      var stickyBtn = sticky.querySelector('a[href^="#"]');
-      if (stickyBtn) {
-        stickyBtn.addEventListener('click', function(e) {
-          var targetId = this.getAttribute('href');
-          var targetEl = targetId ? (root.querySelector(targetId) || document.querySelector(targetId)) : null;
-          if (targetEl) {
-            e.preventDefault();
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      var isStatic = max <= 4;
+      groups.forEach(function (g) { g.classList.toggle('gkcn-is-static', isStatic); });
+      if (prev) prev.disabled = track.scrollLeft <= 4;
+      if (next) next.disabled = track.scrollLeft >= max - 4;
     }
-    window.addEventListener('scroll', updateSticky, {passive: true});
-    document.addEventListener('scroll', updateSticky, {passive: true});
-    window.addEventListener('resize', updateSticky);
-    window.addEventListener('orientationchange', updateSticky);
-    setTimeout(updateSticky, 100);
-    updateSticky();
-
-    // Meta Pixel (671798165173716) Event Tracking
-    var pixelId = '{{ section.settings.meta_pixel_id | default: "671798165173716" }}';
-    if (typeof window.fbq === 'function') {
-      window.fbq('init', pixelId);
-    }
-
-    // Tracking klik tombol "Pilih paket" -> ViewContent
-    root.querySelectorAll('.gkcn-card .gkcn-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var card = btn.closest('.gkcn-card');
-        var title = card && card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : 'Paket eSIM China';
-        var tag = card && card.querySelector('.gkcn-tag') ? card.querySelector('.gkcn-tag').textContent.trim() : 'eSIM';
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'ViewContent', {
-            content_name: title,
-            content_category: tag
-          });
-        }
-      });
+    function go(dir) { track.scrollBy({ left: dir * step(), behavior: 'smooth' }); }
+    if (prev) prev.addEventListener('click', function () { go(-1); });
+    if (next) next.addEventListener('click', function () { go(1); });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
     });
+    update();
+    if (track.hasAttribute('data-gkcn-auto')) initAuto(track, step, groups);
+  }
 
-    // Tracking klik tombol WhatsApp -> Contact
-    root.querySelectorAll('a[href*="wa.me"]').forEach(function(waBtn) {
-      waBtn.addEventListener('click', function() {
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Contact', {
-            content_name: 'WhatsApp Support',
-            content_category: 'eSIM China'
-          });
-        }
+  /* ===== Geser otomatis ===== */
+  function initAuto(track, step, groups) {
+    if (prefersReducedMotion()) return;
+    var ms = parseInt(track.getAttribute('data-gkcn-auto'), 10) || CONFIG.autoScrollMs;
+    var box = track.parentNode;
+    var pausedUntil = 0, hover = false, focus = false, visible = true;
+    function pause() { pausedUntil = Date.now() + CONFIG.resumeAfterMs; }
+    box.addEventListener('mouseenter', function () { hover = true; });
+    box.addEventListener('mouseleave', function () { hover = false; });
+    box.addEventListener('focusin', function () { focus = true; });
+    box.addEventListener('focusout', function () { focus = false; });
+    box.addEventListener('touchstart', pause, { passive: true });
+    box.addEventListener('pointerdown', pause);
+    groups.forEach(function (g) { g.addEventListener('click', pause); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.25 }).observe(box);
+    }
+    window.setInterval(function () {
+      if (document.hidden || !visible || hover || focus || Date.now() < pausedUntil) return;
+      var max = track.scrollWidth - track.clientWidth;
+      if (max <= 4) return;
+      if (track.scrollLeft >= max - 4) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else track.scrollBy({ left: step(), behavior: 'smooth' });
+    }, ms);
+  }
+
+  /* ===== Tab perbandingan (mobile) ===== */
+  function initVs(vs) {
+    var btns = vs.querySelectorAll('[data-gkcn-tab]');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-gkcn-tab');
+        vs.setAttribute('data-active', key);
+        Array.prototype.forEach.call(btns, function (x) {
+          var on = x === b;
+          x.classList.toggle('gkcn-is-on', on);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
       });
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initGK);
-  } else {
-    initGK();
+  /* ===== FAQ: satu terbuka pada satu waktu ===== */
+  function initFaq(faq) {
+    var items = faq.querySelectorAll('details');
+    Array.prototype.forEach.call(items, function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        Array.prototype.forEach.call(items, function (o) { if (o !== d) o.open = false; });
+      });
+    });
   }
-  document.addEventListener('shopify:section:load', function(e){
-    initGK();
-  });
-  document.addEventListener('shopify:section:select', function(e){
-    initGK();
-  });
+
+  /* ===== Harga termurah otomatis dari produk di website ===== */
+  function formatRp(n) {
+    var s = String(Math.round(n));
+    try { s = Math.round(n).toLocaleString('id-ID'); } catch (e) { s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    return 'Rp' + s;
+  }
+  function pickValue(raw, fallback) {
+    var c = [raw, raw / 100], best = null, bestD = Infinity;
+    for (var i = 0; i < c.length; i++) {
+      if (!(c[i] > 0)) continue;
+      var d = fallback > 0 ? Math.abs(Math.log(c[i] / fallback)) : i;
+      if (d < bestD) { bestD = d; best = c[i]; }
+    }
+    return best;
+  }
+  function cheapest(data, fallback) {
+    var v = data && data.variants;
+    if (!v || !v.length) return null;
+    var min = null;
+    for (var i = 0; i < v.length; i++) {
+      if (v[i].available === false) continue;
+      var p = pickValue(Number(v[i].price), fallback);
+      if (p && (min === null || p < min)) min = p;
+    }
+    return min;
+  }
+  function readCache(key) {
+    try {
+      var o = JSON.parse(window.sessionStorage.getItem(key));
+      if (o && Date.now() - o.t < CONFIG.priceCacheMs) return o.p;
+    } catch (e) {}
+    return null;
+  }
+  function writeCache(key, p) {
+    try { window.sessionStorage.setItem(key, JSON.stringify({ p: p, t: Date.now() })); } catch (e) {}
+  }
+  function initPrices() {
+    var els = root.querySelectorAll('.gkcn-price-val[data-gkcn-handle]');
+    var groups = {};
+    Array.prototype.forEach.call(els, function (el) {
+      var h = el.getAttribute('data-gkcn-handle');
+      (groups[h] = groups[h] || []).push(el);
+    });
+    Object.keys(groups).forEach(function (h) {
+      var list = groups[h];
+      var fb = Number(list[0].getAttribute('data-gkcn-fallback')) || 0;
+      function apply(p) { if (p > 0) list.forEach(function (el) { el.textContent = formatRp(p); }); }
+      var cached = readCache('gkcn:price:' + h);
+      if (cached) { apply(cached); return; }
+      if (!window.fetch) return;
+      var u = window.location.protocol === 'file:' ? 'https://gkomunika.com/products/' + h + '.js' : '/products/' + h + '.js';
+      window.fetch(u, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+        .then(function (data) {
+          var p = cheapest(data, fb);
+          if (p) { apply(p); writeCache('gkcn:price:' + h, p); }
+        })
+        .catch(function () { /* gagal: tetap pakai harga bawaan di HTML */ });
+    });
+  }
+
+  function init() {
+    Array.prototype.forEach.call(root.querySelectorAll('.gkcn-track'), initTrack);
+    Array.prototype.forEach.call(root.querySelectorAll('[data-gkcn-vs]'), initVs);
+    Array.prototype.forEach.call(root.querySelectorAll('[data-gkcn-faq]'), initFaq);
+    initPrices();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
+</div>
 
 {% schema %}
 {
   "name": "Landing Page eSIM China",
+  "tag": "section",
+  "class": "section-gkcn-landing",
   "settings": [
     {
-      "type": "header",
-      "content": "Warna & Tema"
-    },
-    {
-      "type": "color",
-      "id": "brand_blue",
-      "label": "Brand Blue",
-      "default": "#005496"
-    },
-    {
-      "type": "color",
-      "id": "brand_sky",
-      "label": "Brand Sky (Aksen)",
-      "default": "#00ADEE"
-    },
-    {
-      "type": "header",
-      "content": "Meta Pixel Tracking"
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image Banner"
     },
     {
       "type": "text",
-      "id": "meta_pixel_id",
-      "label": "Meta Pixel ID",
-      "default": "671798165173716"
+      "id": "hero_image_url",
+      "label": "Hero Image URL (CDN)",
+      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Golden_Fortress_Above_the_Cloud_Valley.png?v=1798078212"
     },
     {
-      "type": "header",
-      "content": "Hero Section"
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Hero Image Alt Text",
+      "default": "Benteng batu di punggung bukit dengan lautan kabut di pagi hari"
+    },
+    {
+      "type": "text",
+      "id": "compat_text_desktop",
+      "label": "Compat Button Text (Desktop)",
+      "default": "Cek HP yang support eSIM"
+    },
+    {
+      "type": "text",
+      "id": "compat_text_mobile",
+      "label": "Compat Button Text (Mobile)",
+      "default": "Cek HP support"
+    },
+    {
+      "type": "text",
+      "id": "compat_url",
+      "label": "Compat Button Link",
+      "default": "#gkcn-cek-hp"
+    },
+    {
+      "type": "text",
+      "id": "hero_highlight",
+      "label": "Hero Highlight Badge",
+      "default": "eSIM"
     },
     {
       "type": "text",
       "id": "hero_title",
       "label": "Hero Title",
-      "default": "Sampai China WhatsApp Instagram TikTok Google Langsung Jalan!"
+      "default": "China"
+    },
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "default": "Internet Praktis untuk Traveling Tanpa Ganti SIM Card"
+    },
+    {
+      "type": "html",
+      "id": "intro_paragraph_1",
+      "label": "Intro Paragraph 1",
+      "default": "Menikmati kuliner lokal di Beijing, shopping di Shanghai, hingga jalan-jalan ke Great Wall? Tetap online selama liburan di China tanpa ribet ganti SIM Card!"
+    },
+    {
+      "type": "html",
+      "id": "intro_paragraph_2",
+      "label": "Intro Paragraph 2",
+      "default": "eSIM China dari Global Komunika menyediakan internet 4G/5G dengan pilihan paket mulai <span class=\"gkcn-price-val\" data-gkcn-handle=\"esim-china-mainland\" data-gkcn-fallback=\"29000\">Rp29.000</span> dan masa aktif 1–30 hari. Nikmati akses aplikasi favorit tanpa VPN tambahan dengan paket yang sesuai."
+    },
+    {
+      "type": "text",
+      "id": "hero_cta_label",
+      "label": "Hero CTA Label",
+      "default": "Pilih paket eSIM China"
+    },
+    {
+      "type": "text",
+      "id": "hero_cta_url",
+      "label": "Hero CTA Link",
+      "default": "#gkcn-paket"
+    },
+    {
+      "type": "text",
+      "id": "hero_note",
+      "label": "Hero Note",
+      "default": "QR code dikirim ke email setelah pembayaran"
+    },
+    {
+      "type": "text",
+      "id": "paket_title",
+      "label": "Paket Heading",
+      "default": "Pilih Paket Internet China Sesuai Gaya Traveling Kamu"
+    },
+    {
+      "type": "textarea",
+      "id": "paket_lead",
+      "label": "Paket Lead",
+      "default": "Cek harga eSIM China dan pilih paket data sesuai durasi perjalanan serta kebutuhan internet kamu"
+    },
+    {
+      "type": "text",
+      "id": "paket_group_label",
+      "label": "Paket Sub-Heading",
+      "default": "eSIM"
+    },
+    {
+      "type": "text",
+      "id": "gsim_heading",
+      "label": "gSim! Heading",
+      "default": "gSim!"
+    },
+    {
+      "type": "textarea",
+      "id": "gsim_description",
+      "label": "gSim! Description",
+      "default": "Aktivasi sekali, bisa top up kapan saja, dan tetap terkoneksi saat transit. Satu gSim! untuk berbagai perjalanan!"
+    },
+    {
+      "type": "text",
+      "id": "compare_title",
+      "label": "Comparison Heading",
+      "default": "eSIM atau SIM Card, atau gSim! Mana Yang Lebih Cocok?"
+    },
+    {
+      "type": "textarea",
+      "id": "compare_lead",
+      "label": "Comparison Lead (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_criteria",
+      "label": "Criteria Column Label",
+      "default": "Kriteria"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_esim",
+      "label": "Column 1 Label",
+      "default": "eSIM"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_gsim",
+      "label": "Column 2 Label",
+      "default": "gSim!"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_sim",
+      "label": "Column 3 Label",
+      "default": "SIM Card"
+    },
+    {
+      "type": "html",
+      "id": "compare_note",
+      "label": "Comparison Footnote",
+      "default": "*Cek informasi coverage pada halaman produk"
+    },
+    {
+      "type": "text",
+      "id": "hp_title",
+      "label": "Cek HP Heading",
+      "default": "Cara Cek HP Support eSIM Sebelum Membeli eSIM China"
+    },
+    {
+      "type": "textarea",
+      "id": "hp_lead",
+      "label": "Cek HP Lead",
+      "default": "3 cara mudah untuk mengetahui apakah HP kamu mendukung penggunaan eSIM."
+    },
+    {
+      "type": "text",
+      "id": "alt_title",
+      "label": "Alt SIM Card Heading",
+      "default": "HP Tidak Mendukung eSIM?"
+    },
+    {
+      "type": "html",
+      "id": "alt_body",
+      "label": "Alt SIM Card Description",
+      "default": "Jika HP kamu belum mendukung eSIM, jangan khawatir! Global Komunika juga menyediakan SIM Card China mulai dari <span class=\"gkcn-price-val\" data-gkcn-handle=\"sim-card-china\" data-gkcn-fallback=\"39000\">Rp39.000</span> sebagai alternatif agar kamu tetap terhubung selama perjalanan."
+    },
+    {
+      "type": "text",
+      "id": "alt_btn_label",
+      "label": "Alt SIM Card Button Label",
+      "default": "Cek SIM Card China"
+    },
+    {
+      "type": "text",
+      "id": "sim_card_url",
+      "label": "SIM Card Fallback Link",
+      "default": "https://gkomunika.com/products/sim-card-china"
+    },
+    {
+      "type": "text",
+      "id": "act_title",
+      "label": "Aktivasi Heading",
+      "default": "Cara Aktivasi eSIM China"
+    },
+    {
+      "type": "textarea",
+      "id": "act_lead",
+      "label": "Aktivasi Lead",
+      "default": "Ikuti 3 langkah berikut agar eSIM siap digunakan selama perjalanan ke China."
+    },
+    {
+      "type": "text",
+      "id": "why_title",
+      "label": "Mengapa Heading",
+      "default": "Mengapa Membeli eSIM di Global Komunika?"
     },
     {
       "type": "checkbox",
-      "id": "show_hero_app_icons",
-      "label": "Tampilkan Icon Logo Aplikasi di Judul Hero",
+      "id": "show_testimonials",
+      "label": "Tampilkan Section Testimoni",
       "default": true
     },
     {
-      "type": "image_picker",
-      "id": "hero_icon_wa",
-      "label": "WhatsApp Icon"
-    },
-    {
       "type": "text",
-      "id": "hero_icon_wa_url",
-      "label": "WhatsApp Icon URL (Fallback)",
-      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/whatsapp-tile.webp?v=1792394040"
+      "id": "review_title",
+      "label": "Testimoni Heading",
+      "default": "Testimoni Pelanggan eSIM China Global Komunika"
     },
     {
-      "type": "image_picker",
-      "id": "hero_icon_ig",
-      "label": "Instagram Icon"
-    },
-    {
-      "type": "text",
-      "id": "hero_icon_ig_url",
-      "label": "Instagram Icon URL (Fallback)",
-      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/instagram-tile.webp?v=1792394040"
-    },
-    {
-      "type": "image_picker",
-      "id": "hero_icon_tt",
-      "label": "TikTok Icon"
-    },
-    {
-      "type": "text",
-      "id": "hero_icon_tt_url",
-      "label": "TikTok Icon URL (Fallback)",
-      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/tiktok-tile.webp?v=1792394040"
-    },
-    {
-      "type": "image_picker",
-      "id": "hero_icon_google",
-      "label": "Google Icon"
-    },
-    {
-      "type": "text",
-      "id": "hero_icon_google_url",
-      "label": "Google Icon URL (Fallback)",
-      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/google-tile.webp?v=1792394039"
-    },
-    {
-      "type": "textarea",
-      "id": "hero_sub",
-      "label": "Hero Subtitle",
-      "default": "Beberapa aplikasi favoritmu diblokir di China! Pastikan koneksi sudah siap sebelum berangkat biar liburanmu nggak sibuk ngurusin koneksi."
-    },
-    {
-      "type": "text",
-      "id": "hero_price",
-      "label": "Hero Price Text",
-      "default": "Rp29.000"
-    },
-    {
-      "type": "text",
-      "id": "hero_btn_text",
-      "label": "Hero Button Text",
-      "default": "Lihat paket eSIM China"
-    },
-    {
-      "type": "url",
-      "id": "hero_btn_url",
-      "label": "Hero Button Link"
-    },
-    {
-      "type": "image_picker",
-      "id": "hero_image",
-      "label": "Hero Image"
-    },
-    {
-      "type": "text",
-      "id": "hero_image_url",
-      "label": "Hero Image URL (Fallback)",
-      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/hero_section.webp?v=1792133645"
-    },
-    {
-      "type": "header",
-      "content": "Mascot & Founder Images"
-    },
-    {
-      "type": "image_picker",
-      "id": "mascot_image",
-      "label": "Mascot Image"
-    },
-    {
-      "type": "text",
-      "id": "mascot_image_url",
-      "label": "Mascot Image URL (Fallback)",
-      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/faq.webp?v=1792133641"
-    },
-    {
-      "type": "header",
-      "content": "Stats Ribbon"
-    },
-    {
-      "type": "image_picker",
-      "id": "stats_mark_image",
-      "label": "Watermark Logo GK"
-    },
-    {
-      "type": "text",
-      "id": "stats_mark_image_url",
-      "label": "Watermark Logo GK URL (Fallback)"
-    },
-    {
-      "type": "range",
-      "id": "stats_mark_opacity",
-      "min": 10,
-      "max": 100,
-      "step": 5,
-      "unit": "%",
-      "label": "Watermark Opacity",
-      "default": 100,
-      "info": "Gunakan 100% untuk logo bawaan (karena sudah semi-transparan), atau turunkan jika mengunggah logo putih solid."
-    },
-    {
-      "type": "text",
-      "id": "stat_1_val",
-      "label": "Stat 1 Nilai",
-      "default": "500.000+"
-    },
-    {
-      "type": "text",
-      "id": "stat_1_lbl",
-      "label": "Stat 1 Label",
-      "default": "Dipercaya Traveler"
-    },
-    {
-      "type": "text",
-      "id": "stat_2_val",
-      "label": "Stat 2 Nilai",
-      "default": "Sejak 2016"
-    },
-    {
-      "type": "text",
-      "id": "stat_2_lbl",
-      "label": "Stat 2 Label",
-      "default": "Menemani traveler"
-    },
-    {
-      "type": "text",
-      "id": "stat_3_val",
-      "label": "Stat 3 Nilai",
-      "default": "Customer Support"
-    },
-    {
-      "type": "text",
-      "id": "stat_3_lbl",
-      "label": "Stat 3 Label",
-      "default": "Siap bantu"
-    },
-    {
-      "type": "header",
-      "content": "Problem + Compare"
-    },
-    {
-      "type": "text",
-      "id": "problem_title",
-      "label": "Judul Masalah",
-      "default": "Di China, Belum Tentu Aplikasi Favoritmu Bisa Dibuka!"
-    },
-    {
-      "type": "textarea",
-      "id": "problem_desc_1",
-      "label": "Deskripsi 1",
-      "default": "Internet di China beda dari Indonesia. Kalau salah pilih koneksi, aplikasi yang biasa kamu pakai bisa saja tidak bisa diakses."
-    },
-    {
-      "type": "textarea",
-      "id": "problem_desc_2",
-      "label": "Deskripsi 2",
-      "default": "Makanya, pilih paket internet yang sudah disiapkan untuk kebutuhan traveling di China."
-    },
-    {
-      "type": "header",
-      "content": "Keunggulan / Benefits"
-    },
-    {
-      "type": "text",
-      "id": "benefits_title",
-      "label": "Judul Keunggulan",
-      "default": "Internet di China Tanpa Ribet: Scan QR, Langsung Jalan"
-    },
-    {
-      "type": "header",
-      "content": "Langkah Aktivasi (Steps)"
-    },
-    {
-      "type": "image_picker",
-      "id": "steps_image",
-      "label": "Gambar Langkah"
-    },
-    {
-      "type": "text",
-      "id": "steps_image_url",
-      "label": "URL Gambar Langkah (Fallback)",
-      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/3_langkah_mudah.webp?v=1792209712"
-    },
-    {
-      "type": "text",
-      "id": "steps_title",
-      "label": "Judul Langkah",
-      "default": "3 Langkah Mudah, Siap Online di China!"
-    },
-    {
-      "type": "header",
-      "content": "Testimoni"
-    },
-    {
-      "type": "text",
-      "id": "testimonials_title",
-      "label": "Judul Testimoni",
-      "default": "Udah Jadi Teman Traveling 500.000+ Orang!"
-    },
-    {
-      "type": "textarea",
-      "id": "testimonials_lead",
-      "label": "Subjudul Testimoni",
-      "default": "Dari liburan singkat sampai perjalanan panjang, banyak traveler memilih Global Komunika untuk tetap terhubung selama di luar negeri."
-    },
-    {
-      "type": "header",
-      "content": "Daftar Paket (Packages / Products)"
-    },
-    {
-      "type": "text",
-      "id": "packages_title",
-      "label": "Judul Paket",
-      "default": "Pilih Paket Sesuai Gaya Trip Kamu!"
-    },
-    {
-      "type": "textarea",
-      "id": "packages_lead",
-      "label": "Subjudul Paket",
-      "default": "Kuota dan masa aktif menyesuaikan varian yang kamu pilih. Cek keterangan varian sebelum membeli."
-    },
-    {
-      "type": "header",
-      "content": "FAQ"
+      "type": "number",
+      "id": "review_autoscroll_ms",
+      "label": "Auto-scroll Interval (ms)",
+      "default": 2000
     },
     {
       "type": "text",
       "id": "faq_title",
-      "label": "Judul FAQ",
-      "default": "Masih Bingung?"
-    },
-    {
-      "type": "header",
-      "content": "Founder Section"
-    },
-    {
-      "type": "image_picker",
-      "id": "founder_image",
-      "label": "Founder Photo"
-    },
-    {
-      "type": "text",
-      "id": "founder_image_url",
-      "label": "Founder Photo URL (Fallback)",
-      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/pak_andy_hijau.webp?v=1792133640"
-    },
-    {
-      "type": "text",
-      "id": "founder_name",
-      "label": "Nama Founder",
-      "default": "Andy Ho"
-    },
-    {
-      "type": "text",
-      "id": "founder_title",
-      "label": "Jabatan Founder",
-      "default": "Founder & CEO, Global Komunika"
-    },
-    {
-      "type": "textarea",
-      "id": "founder_quote",
-      "label": "Kutipan Founder",
-      "default": "Saya mendirikan Global Komunika pada 2016 untuk membantu traveler Indonesia menjelajahi dunia dengan lebih nyaman. Berbekal pengalaman traveling mandiri sejak 2007, saya ingin memastikan setiap perjalanan jadi lebih mudah, praktis, dan tetap terhubung internet di mana pun berada."
-    },
-    {
-      "type": "header",
-      "content": "Final CTA & WhatsApp"
+      "label": "FAQ Heading",
+      "default": "FAQ eSIM China"
     },
     {
       "type": "text",
       "id": "final_title",
-      "label": "Judul Final CTA",
-      "default": "Trip ke China Udah Siap? Internetnya Juga Harus Siap!"
+      "label": "Final CTA Heading",
+      "default": "Mendarat di China, keluarga di rumah langsung dapat kabar."
     },
     {
       "type": "textarea",
-      "id": "final_lead",
-      "label": "Deskripsi Final CTA",
-      "default": "Nggak perlu repot cari SIM lokal setelah sampai. Pilih eSIM atau SIM Card China dari sekarang, supaya kamu bisa langsung fokus menikmati perjalanan!"
+      "id": "final_body",
+      "label": "Final CTA Description",
+      "default": "Siapkan eSIM China dari Global Komunika sebelum berangkat."
     },
     {
       "type": "text",
-      "id": "final_price",
-      "label": "Harga Final CTA",
-      "default": "Rp29.000"
+      "id": "final_btn_label",
+      "label": "Final CTA Button Label",
+      "default": "Pilih paket eSIM China"
     },
     {
       "type": "text",
-      "id": "final_btn_text",
-      "label": "Teks Tombol Final CTA",
-      "default": "Lihat paket China"
-    },
-    {
-      "type": "url",
       "id": "final_btn_url",
-      "label": "Link Tombol Final CTA"
-    },
-    {
-      "type": "text",
-      "id": "whatsapp_number",
-      "label": "Nomor WhatsApp CS (tanpa tanda +)",
-      "default": "628156080055"
-    },
-    {
-      "type": "text",
-      "id": "whatsapp_text",
-      "label": "Pesan Awal WhatsApp CS",
-      "default": "Halo Global Komunika, saya ingin tanya seputar paket internet China"
+      "label": "Final CTA Button Link",
+      "default": "#gkcn-paket"
     }
   ],
   "blocks": [
     {
-      "type": "product_card",
-      "name": "Produk / Paket Card",
+      "type": "hero_chip",
+      "name": "Hero Chip",
       "settings": [
         {
           "type": "select",
-          "id": "category",
-          "label": "Kategori Tab",
+          "id": "icon",
+          "label": "Icon",
           "options": [
-            { "value": "esim", "label": "eSIM" },
-            { "value": "sim", "label": "SIM Card" },
-            { "value": "both", "label": "Keduanya (eSIM & SIM Card)" }
+            {
+              "value": "wifi",
+              "label": "WiFi / Signal"
+            },
+            {
+              "value": "tag",
+              "label": "Price Tag"
+            },
+            {
+              "value": "cal",
+              "label": "Calendar"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            }
           ],
-          "default": "esim"
+          "default": "wifi"
+        },
+        {
+          "type": "text",
+          "id": "prefix_text",
+          "label": "Prefix Text (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Static Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_live_price",
+          "label": "Fetch Cheapest Product Price",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "price_handle",
+          "label": "Product Handle"
+        },
+        {
+          "type": "number",
+          "id": "price_fallback",
+          "label": "Fallback Price (Number)",
+          "default": 0
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Fallback Price Text"
+        }
+      ]
+    },
+    {
+      "type": "package_card",
+      "name": "Kartu Paket",
+      "settings": [
+        {
+          "type": "select",
+          "id": "placement",
+          "label": "Penempatan",
+          "options": [
+            {
+              "value": "slider",
+              "label": "Slider Paket Utama"
+            },
+            {
+              "value": "gsim",
+              "label": "Slot gSim! Featured"
+            }
+          ],
+          "default": "slider"
         },
         {
           "type": "product",
           "id": "product",
-          "label": "Pilih Produk Shopify (Opsional)"
-        },
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Gambar Produk (Opsional)"
-        },
-        {
-          "type": "text",
-          "id": "image_url",
-          "label": "URL Gambar Luar (Opsional)"
+          "label": "Produk Shopify (Opsional)"
         },
         {
           "type": "text",
           "id": "tag",
-          "label": "Tag / Badge",
+          "label": "Badge Tag",
           "default": "eSIM"
-        },
-        {
-          "type": "select",
-          "id": "flags",
-          "label": "Pilihan Bendera",
-          "options": [
-            { "value": "cn", "label": "China" },
-            { "value": "cn_hk_mo", "label": "China + Hong Kong + Macau" },
-            { "value": "none", "label": "Tanpa Bendera" }
-          ],
-          "default": "cn"
         },
         {
           "type": "text",
           "id": "title",
-          "label": "Nama Produk / Paket",
-          "default": "eSIM China"
+          "label": "Nama Paket"
         },
         {
           "type": "text",
-          "id": "meta",
-          "label": "Deskripsi Singkat",
-          "default": "Keliling China, transit tetap online?"
+          "id": "coverage",
+          "label": "Cakupan Negara"
+        },
+        {
+          "type": "select",
+          "id": "flag_1",
+          "label": "Bendera 1",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "cn",
+              "label": "China"
+            },
+            {
+              "value": "hk",
+              "label": "Hong Kong"
+            },
+            {
+              "value": "mo",
+              "label": "Macau"
+            },
+            {
+              "value": "sg",
+              "label": "Singapore"
+            },
+            {
+              "value": "my",
+              "label": "Malaysia"
+            },
+            {
+              "value": "th",
+              "label": "Thailand"
+            },
+            {
+              "value": "vn",
+              "label": "Vietnam"
+            },
+            {
+              "value": "jp",
+              "label": "Japan"
+            },
+            {
+              "value": "kr",
+              "label": "South Korea"
+            }
+          ],
+          "default": "cn"
+        },
+        {
+          "type": "select",
+          "id": "flag_2",
+          "label": "Bendera 2",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "cn",
+              "label": "China"
+            },
+            {
+              "value": "hk",
+              "label": "Hong Kong"
+            },
+            {
+              "value": "mo",
+              "label": "Macau"
+            },
+            {
+              "value": "sg",
+              "label": "Singapore"
+            },
+            {
+              "value": "my",
+              "label": "Malaysia"
+            },
+            {
+              "value": "th",
+              "label": "Thailand"
+            },
+            {
+              "value": "vn",
+              "label": "Vietnam"
+            },
+            {
+              "value": "jp",
+              "label": "Japan"
+            },
+            {
+              "value": "kr",
+              "label": "South Korea"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "flag_3",
+          "label": "Bendera 3",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "cn",
+              "label": "China"
+            },
+            {
+              "value": "hk",
+              "label": "Hong Kong"
+            },
+            {
+              "value": "mo",
+              "label": "Macau"
+            },
+            {
+              "value": "sg",
+              "label": "Singapore"
+            },
+            {
+              "value": "my",
+              "label": "Malaysia"
+            },
+            {
+              "value": "th",
+              "label": "Thailand"
+            },
+            {
+              "value": "vn",
+              "label": "Vietnam"
+            },
+            {
+              "value": "jp",
+              "label": "Japan"
+            },
+            {
+              "value": "kr",
+              "label": "South Korea"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "select",
+          "id": "flag_4",
+          "label": "Bendera 4",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "cn",
+              "label": "China"
+            },
+            {
+              "value": "hk",
+              "label": "Hong Kong"
+            },
+            {
+              "value": "mo",
+              "label": "Macau"
+            },
+            {
+              "value": "sg",
+              "label": "Singapore"
+            },
+            {
+              "value": "my",
+              "label": "Malaysia"
+            },
+            {
+              "value": "th",
+              "label": "Thailand"
+            },
+            {
+              "value": "vn",
+              "label": "Vietnam"
+            },
+            {
+              "value": "jp",
+              "label": "Japan"
+            },
+            {
+              "value": "kr",
+              "label": "South Korea"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "flag_more_label",
+          "label": "Badge Flag Tambahan (e.g. +, +2, +7)"
         },
         {
           "type": "text",
@@ -2423,89 +1332,170 @@
         },
         {
           "type": "text",
-          "id": "price",
-          "label": "Harga",
-          "default": "Rp39.000"
+          "id": "handle",
+          "label": "Handle Produk (Live Price)"
+        },
+        {
+          "type": "number",
+          "id": "price_fallback",
+          "label": "Harga Angka Fallback",
+          "default": 19000
+        },
+        {
+          "type": "text",
+          "id": "price_text",
+          "label": "Teks Harga Fallback",
+          "default": "Rp19.000"
         },
         {
           "type": "text",
           "id": "button_label",
           "label": "Teks Tombol",
-          "default": "Pilih paket"
+          "default": "Lihat paket"
         },
         {
-          "type": "url",
+          "type": "text",
           "id": "button_url",
           "label": "Link Tombol"
         }
       ]
     },
     {
-      "type": "feature",
-      "name": "Feature / Benefit Card",
+      "type": "comparison_row",
+      "name": "Baris Perbandingan",
       "settings": [
         {
-          "type": "select",
-          "id": "icon",
-          "label": "Ikon Keunggulan",
-          "options": [
-            { "value": "qr", "label": "Scan QR Code" },
-            { "value": "chat", "label": "Akses Aplikasi / Chat" },
-            { "value": "wifi", "label": "Berbagi Hotspot / WiFi" },
-            { "value": "signal", "label": "Koneksi Cepat / Sinyal" },
-            { "value": "support", "label": "Customer Support CS" },
-            { "value": "sim", "label": "SIM Fisik / Fleksibel" }
-          ],
-          "default": "qr"
+          "type": "text",
+          "id": "criteria",
+          "label": "Kriteria"
         },
         {
           "type": "text",
-          "id": "title",
-          "label": "Judul",
-          "default": "Aktivasi praktis"
+          "id": "esim_text",
+          "label": "Nilai eSIM"
         },
         {
-          "type": "textarea",
-          "id": "body",
-          "label": "Deskripsi",
-          "default": "Cukup scan QR Code sebelum berangkat, lalu aktifkan saat tiba di China."
+          "type": "checkbox",
+          "id": "esim_positive",
+          "label": "eSIM Centang Biru (Positif)",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "gsim_text",
+          "label": "Nilai gSim!"
+        },
+        {
+          "type": "checkbox",
+          "id": "gsim_positive",
+          "label": "gSim! Centang Biru (Positif)",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "sim_text",
+          "label": "Nilai SIM Card"
+        },
+        {
+          "type": "checkbox",
+          "id": "sim_positive",
+          "label": "SIM Card Centang Biru (Positif)",
+          "default": false
         }
       ]
     },
     {
-      "type": "step",
-      "name": "Langkah Aktivasi (Step)",
+      "type": "hp_check",
+      "name": "Cara Cek HP",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "android",
+              "label": "Android"
+            },
+            {
+              "value": "ios",
+              "label": "iPhone / iOS"
+            },
+            {
+              "value": "hash",
+              "label": "Dial *#06#"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            }
+          ],
+          "default": "android"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Judul Perangkat / Metode"
+        },
+        {
+          "type": "text",
+          "id": "path",
+          "label": "Langkah Menu (pisahkan dengan >)"
+        },
+        {
+          "type": "textarea",
+          "id": "result",
+          "label": "Penjelasan Hasil"
+        }
+      ]
+    },
+    {
+      "type": "activation_step",
+      "name": "Langkah Aktivasi",
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Judul Langkah",
-          "default": "Pilih paket internet"
+          "label": "Judul Langkah"
         },
         {
           "type": "textarea",
           "id": "body",
-          "label": "Deskripsi",
-          "default": "Pilih paket sesuai destinasi, durasi perjalanan, dan kebutuhan kuota kamu."
+          "label": "Deskripsi Langkah"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_done",
+          "label": "Langkah Terakhir (Badge Hijau)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "why_item",
+      "name": "Kartu Keunggulan",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Angka / Badge"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Judul"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Deskripsi"
         }
       ]
     },
     {
       "type": "testimonial",
-      "name": "Ulasan Pelanggan",
+      "name": "Testimoni Pelanggan",
       "settings": [
-        {
-          "type": "text",
-          "id": "name",
-          "label": "Nama Pelanggan",
-          "default": "Pelanggan"
-        },
-        {
-          "type": "textarea",
-          "id": "quote",
-          "label": "Isi Ulasan",
-          "default": "Koneksi stabil & langsung konek."
-        },
         {
           "type": "range",
           "id": "rating",
@@ -2514,24 +1504,43 @@
           "max": 5,
           "step": 1,
           "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Isi Testimoni"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Nama Pelanggan"
+        },
+        {
+          "type": "text",
+          "id": "trip",
+          "label": "Keterangan Paket / Trip"
         }
       ]
     },
     {
       "type": "faq",
-      "name": "Pertanyaan (FAQ)",
+      "name": "Pertanyaan FAQ",
       "settings": [
         {
           "type": "text",
           "id": "question",
-          "label": "Pertanyaan",
-          "default": "Apakah HP saya bisa pakai eSIM China?"
+          "label": "Pertanyaan"
         },
         {
-          "type": "textarea",
+          "type": "html",
           "id": "answer",
-          "label": "Jawaban",
-          "default": "Gampang banget! Cukup ketik *#06# di HP kamu."
+          "label": "Jawaban (HTML)"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_default",
+          "label": "Terbuka Secara Default",
+          "default": false
         }
       ]
     }
@@ -2541,225 +1550,332 @@
       "name": "Landing Page eSIM China",
       "blocks": [
         {
-          "type": "feature",
-          "settings": {
-            "icon": "qr",
-            "title": "Aktivasi praktis",
-            "body": "Cukup scan QR Code sebelum berangkat, lalu aktifkan saat tiba di China."
-          }
-        },
-        {
-          "type": "feature",
-          "settings": {
-            "icon": "chat",
-            "title": "Akses aplikasi favorit",
-            "body": "Tetap terhubung lewat WhatsApp, Instagram, Google, dan aplikasi lainnya sesuai paket."
-          }
-        },
-        {
-          "type": "feature",
+          "type": "hero_chip",
           "settings": {
             "icon": "wifi",
-            "title": "Bisa berbagi koneksi",
-            "body": "Bagikan internet ke laptop atau perangkat lain dengan paket yang mendukung hotspot."
+            "prefix_text": "",
+            "text": "4G/5G",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
           }
         },
         {
-          "type": "feature",
+          "type": "hero_chip",
           "settings": {
-            "icon": "signal",
-            "title": "Koneksi untuk traveling",
-            "body": "Tetap online saat eksplor kota, di hotel, atau naik kereta cepat dengan jaringan yang tersedia."
+            "icon": "tag",
+            "prefix_text": "Mulai ",
+            "text": "",
+            "use_live_price": true,
+            "price_handle": "esim-china-mainland",
+            "price_fallback": 29000,
+            "price_text": "Rp29.000"
           }
         },
         {
-          "type": "feature",
+          "type": "hero_chip",
           "settings": {
-            "icon": "support",
-            "title": "CS siap membantu",
-            "body": "Ada kendala aktivasi atau koneksi? Tim CS siap membantu lewat WhatsApp."
+            "icon": "cal",
+            "prefix_text": "",
+            "text": "Masa aktif 1-30 hari",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
           }
         },
         {
-          "type": "feature",
+          "type": "package_card",
           "settings": {
-            "icon": "sim",
-            "title": "Pilihan sesuai HP kamu",
-            "body": "HP belum mendukung eSIM? Tenang, tersedia SIM Card fisik untuk perjalananmu."
-          }
-        },
-        {
-          "type": "product_card",
-          "settings": {
-            "category": "esim",
+            "placement": "slider",
             "tag": "eSIM",
-            "flags": "cn",
-            "title": "eSIM China",
-            "meta": "Keliling China, transit tetap online?",
-            "price": "Rp39.000",
-            "button_label": "Pilih paket"
+            "title": "China",
+            "coverage": "China",
+            "flag_1": "cn",
+            "flag_2": "",
+            "flag_3": "",
+            "flag_4": "",
+            "flag_more_label": "",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-china",
+            "price_fallback": 39000,
+            "price_text": "Rp39.000",
+            "button_url": "https://gkomunika.com/products/esim-china",
+            "button_label": "Lihat paket"
           }
         },
         {
-          "type": "product_card",
+          "type": "package_card",
           "settings": {
-            "category": "esim",
+            "placement": "slider",
             "tag": "eSIM",
-            "flags": "cn",
-            "title": "eSIM China TikTok",
-            "meta": "Ke China, tetap eksis di TikTok?",
-            "price": "Rp29.000",
-            "button_label": "Pilih paket"
+            "title": "China + TikTok",
+            "coverage": "China, termasuk Xinjiang",
+            "flag_1": "cn",
+            "flag_2": "",
+            "flag_3": "",
+            "flag_4": "",
+            "flag_more_label": "",
+            "price_prefix": "Mulai dari",
+            "handle": "esim-china-mainland",
+            "price_fallback": 29000,
+            "price_text": "Rp29.000",
+            "button_url": "https://gkomunika.com/products/esim-china-mainland",
+            "button_label": "Lihat paket"
           }
         },
         {
-          "type": "product_card",
+          "type": "package_card",
           "settings": {
-            "category": "esim",
+            "placement": "gsim",
             "tag": "eSIM",
-            "flags": "cn",
-            "title": "eSIM China Data Max",
-            "meta": "Trip panjang, butuh kuota lebih?",
-            "price": "Rp289.000",
-            "button_label": "Pilih paket"
+            "title": "gSim! Asia",
+            "coverage": "10 negara",
+            "flag_1": "cn",
+            "flag_2": "hk",
+            "flag_3": "jp",
+            "flag_4": "",
+            "flag_more_label": "+7",
+            "price_prefix": "Mulai dari",
+            "handle": "gsim-asia",
+            "price_fallback": 59000,
+            "price_text": "Rp59.000",
+            "button_url": "https://gkomunika.com/products/gsim-asia",
+            "button_label": "Lihat gSim! Asia"
           }
         },
         {
-          "type": "product_card",
+          "type": "comparison_row",
           "settings": {
-            "category": "esim",
-            "tag": "eSIM",
-            "flags": "cn_hk_mo",
-            "title": "eSIM China Hong Kong Macau",
-            "meta": "Eksplor tiga destinasi sekaligus?",
-            "price": "Rp39.000",
-            "button_label": "Pilih paket"
+            "criteria": "Cara pasang",
+            "esim_text": "Scan QR code",
+            "esim_positive": true,
+            "gsim_text": "Scan QR code",
+            "gsim_positive": true,
+            "sim_text": "Pasang kartu di slot SIM",
+            "sim_positive": false
           }
         },
         {
-          "type": "product_card",
+          "type": "comparison_row",
           "settings": {
-            "category": "sim",
-            "tag": "SIM Card",
-            "flags": "cn",
-            "title": "SIM Card China",
-            "meta": "Keliling China, transit tetap online?",
-            "price": "Rp39.000",
-            "button_label": "Pilih paket"
+            "criteria": "Perlu buka slot SIM",
+            "esim_text": "Tidak",
+            "esim_positive": true,
+            "gsim_text": "Tidak",
+            "gsim_positive": true,
+            "sim_text": "Ya",
+            "sim_positive": false
           }
         },
         {
-          "type": "product_card",
+          "type": "comparison_row",
           "settings": {
-            "category": "sim",
-            "tag": "SIM Card",
-            "flags": "cn",
-            "title": "SIM Card China TikTok",
-            "meta": "Ke China, tetap eksis di TikTok?",
-            "price": "Rp49.000",
-            "button_label": "Pilih paket"
+            "criteria": "Penerimaan",
+            "esim_text": "Dikirim ke email setelah pembayaran",
+            "esim_positive": true,
+            "gsim_text": "Dikirim ke email setelah pembayaran",
+            "gsim_positive": true,
+            "sim_text": "Kartu fisik dikirim melalui ekspedisi atau diambil",
+            "sim_positive": false
           }
         },
         {
-          "type": "product_card",
+          "type": "comparison_row",
           "settings": {
-            "category": "sim",
-            "tag": "SIM Card",
-            "flags": "cn_hk_mo",
-            "title": "SIM Card China Hong Kong Macau",
-            "meta": "Eksplor tiga destinasi sekaligus?",
-            "price": "Rp39.000",
-            "button_label": "Pilih paket"
+            "criteria": "Negara transit",
+            "esim_text": "Tidak mengcover",
+            "esim_positive": false,
+            "gsim_text": "Mengcover negara transit*",
+            "gsim_positive": true,
+            "sim_text": "Tidak mengcover",
+            "sim_positive": false
+          }
+        },
+        {
+          "type": "hp_check",
+          "settings": {
+            "icon": "android",
+            "title": "Android",
+            "path": "Pengaturan > Koneksi > Pengelola SIM > Tambah eSIM",
+            "result": "Cari opsi Tambah eSIM (Add eSIM). Jika opsi tersebut tersedia, HP kamu mendukung fitur eSIM."
+          }
+        },
+        {
+          "type": "hp_check",
+          "settings": {
+            "icon": "ios",
+            "title": "iPhone",
+            "path": "Pengaturan > Seluler > Tambah eSIM",
+            "result": "Cari opsi Tambah eSIM (Add eSIM). Jika tersedia, iPhone kamu mendukung teknologi eSIM."
+          }
+        },
+        {
+          "type": "hp_check",
+          "settings": {
+            "icon": "hash",
+            "title": "*#06#",
+            "path": "",
+            "result": "Buka aplikasi Telepon, lalu ketik *#06#. Jika muncul nomor EID (Embedded Identity Document), berarti perangkat kamu memiliki dukungan eSIM."
+          }
+        },
+        {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Scan QR Code eSIM",
+            "body": "Buka menu Pengaturan (Settings) di smartphone, lalu pilih Tambah eSIM (Add eSIM). Pindai QR Code yang dikirimkan ke email kamu dan ikuti petunjuk hingga proses instalasi selesai."
+          }
+        },
+        {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Aktifkan Data Roaming",
+            "body": "Setelah eSIM berhasil ditambahkan, aktifkan Data Roaming pada profil eSIM dan atur eSIM sebagai sumber Data Seluler (Mobile Data) di pengaturan smartphone."
+          }
+        },
+        {
+          "type": "activation_step",
+          "settings": {
+            "is_done": true,
+            "title": "Selesai! eSIM Siap Digunakan",
+            "body": "Setelah tiba di China dan smartphone terhubung ke jaringan yang didukung, eSIM siap digunakan untuk mengakses internet, membuka Google Maps, WhatsApp, dan berbagai aplikasi lainnya."
+          }
+        },
+        {
+          "type": "why_item",
+          "settings": {
+            "badge": "2016",
+            "title": "Global Komunika Pelopor eSIM Sejak 2016",
+            "body": "Koneksi andal di 150+ negara, didukung pengalaman satu dekade lebih"
+          }
+        },
+        {
+          "type": "why_item",
+          "settings": {
+            "badge": "500.000+",
+            "title": "Lebih dari 500.000 eSIM terjual sejak 2016",
+            "body": "Dipercaya oleh para traveler untuk tetap terhubung ke mana pun perjalanan membawa mereka."
+          }
+        },
+        {
+          "type": "why_item",
+          "settings": {
+            "badge": "100%",
+            "title": "Garansi Aktivasi 100%",
+            "body": "Aktivasi mudah, koneksi andal, dan harga bersaing untuk perjalanan tanpa khawatir."
           }
         },
         {
           "type": "testimonial",
           "settings": {
-            "name": "Naidanymph_00",
+            "rating": 5,
             "quote": "Koneksi stabil & langsung konek. Super terpercaya & admin sangat baik. Dipakai 8 hari di China lancar jaya & pakai buat WA semua lancar. Walau di hotel, di bullet train, lancar semua.",
-            "rating": 5
+            "author": "Naidanymph_00",
+            "trip": ""
           }
         },
         {
           "type": "testimonial",
           "settings": {
-            "name": "f*****5",
+            "rating": 5,
             "quote": "Koneksi cepat dan di China WA, IG, FB tembus koneksinya tanpa harus beli VPN. Jadi sangat terbantu selama trip ke sana.",
-            "rating": 5
+            "author": "f*****5",
+            "trip": ""
           }
         },
         {
           "type": "testimonial",
           "settings": {
-            "name": "faridanorlita23",
+            "rating": 5,
             "quote": "Lancar jaya, internet cepat, tidak ada gangguan sama sekali selama trip ke Harbin, China. Bisa hotspot ke laptop juga sambil kerja.",
-            "rating": 5
+            "author": "faridanorlita23",
+            "trip": ""
           }
         },
         {
           "type": "testimonial",
           "settings": {
-            "name": "h*****9",
+            "rating": 5,
             "quote": "Butuh urgent dan besoknya jam 11 siang langsung dikirim. Di negara tujuan juga berfungsi dengan baik. Dengan eSIM tidak usah repot ganti-ganti kartu.",
-            "rating": 5
+            "author": "h*****9",
+            "trip": ""
           }
         },
         {
           "type": "testimonial",
           "settings": {
-            "name": "M*****o",
+            "rating": 5,
             "quote": "Signal bagus, mudah connect-nya, dikirim via email. Seller ramah dan adminnya siap membantu. Cek kuota juga bisa lewat admin.",
-            "rating": 5
+            "author": "M*****o",
+            "trip": ""
           }
         },
         {
           "type": "testimonial",
           "settings": {
-            "name": "e*****s",
+            "rating": 5,
             "quote": "Punya paket data ini selama trip ke China sangat membantu. Ke mana-mana selalu on.",
-            "rating": 5
+            "author": "e*****s",
+            "trip": ""
           }
         },
         {
           "type": "faq",
           "settings": {
-            "question": "Apakah HP saya bisa pakai eSIM China?",
-            "answer": "Gampang banget! Cukup ketik *#06# di HP kamu. Kalau muncul EID, berarti HP kamu mendukung eSIM. Kamu juga bisa cek lewat menu Pengaturan > SIM/Cellular."
+            "open_default": true,
+            "question": "Apa itu eSIM China?",
+            "answer": "<p class=\"gkcn-faq-p\">eSIM China adalah kartu SIM digital yang memungkinkan kamu mengakses internet selama berada di China tanpa perlu menggunakan kartu SIM fisik. eSIM dipasang langsung pada smartphone yang sudah mendukung teknologi eSIM.</p>"
           }
         },
         {
           "type": "faq",
           "settings": {
-            "question": "Apakah perlu VPN untuk buka WhatsApp, Instagram, TikTok atau Google di China?",
-            "answer": "Untuk paket Global Komunika yang mendukung akses aplikasi tersebut, tidak perlu memasang VPN tambahan. Pastikan kamu memilih varian yang sesuai karena dukungan aplikasi dapat berbeda antar paket."
-          }
-        },
-        {
-          "type": "faq",
-          "settings": {
+            "open_default": false,
             "question": "Apakah eSIM China bisa digunakan untuk hotspot?",
-            "answer": "Bisa pada paket yang mendukung tethering atau hotspot. Periksa keterangan varian sebelum membeli, ya!"
+            "answer": "<p class=\"gkcn-faq-p\">Ya. Produk eSIM China Global Komunika mendukung personal hotspot atau tethering. Kamu bisa membagikan koneksi internet ke perangkat lain yang kompatibel sesuai ketentuan paket.</p>"
           }
         },
         {
           "type": "faq",
           "settings": {
-            "question": "Kapan QR Code eSIM dikirim setelah beli?",
-            "answer": "Setelah pembayaran berhasil, QR Code akan dikirim ke email kamu. Tinggal scan dan ikuti petunjuk pemasangannya, ya!"
+            "open_default": false,
+            "question": "Apakah eSIM China tersedia dalam paket unlimited?",
+            "answer": "<p class=\"gkcn-faq-p\">Ya, tersedia pilihan paket dengan skema Daily Data Unlimited. Setelah mencapai batas penggunaan wajar, kecepatan dapat diturunkan menjadi 128 kbps dan direset pada hari berikutnya.</p><p class=\"gkcn-faq-p\">Selain itu, tersedia juga pilihan Big Data dengan kuota yang dapat digunakan selama masa berlaku tanpa batas harian. Jika kuota habis, layanan internet akan terputus.</p>"
           }
         },
         {
           "type": "faq",
           "settings": {
-            "question": "Apakah eSIM saya bisa dipakai saat transit di negara lain?",
-            "answer": "Tergantung paket yang kamu pilih. Beberapa paket bisa digunakan di negara transit tertentu. Cek daftar negara yang termasuk dalam paket sebelum membeli, ya!"
+            "open_default": false,
+            "question": "eSIM China Global Komunika memakai jaringan operator apa?",
+            "answer": "<p class=\"gkcn-faq-p\">eSIM China Global Komunika terhubung ke jaringan operator lokal di China. Jaringan yang didukung antara lain China Mobile, China Telecom, dan China Unicom, tergantung paket yang kamu pilih. Daftar lengkap jaringan tiap paket ada di bagian Product Details pada halaman produk.</p>"
           }
         },
         {
           "type": "faq",
           "settings": {
-            "question": "Bagaimana kalau eSIM saya tidak bisa aktif atau internet bermasalah?",
-            "answer": "Tenang, tim CS Global Komunika siap bantu lewat WhatsApp, mulai dari aktivasi sampai kendala koneksi selama perjalanan. Hubungi: 0815-6080-055."
+            "open_default": false,
+            "question": "Apakah semua HP bisa menggunakan eSIM China?",
+            "answer": "<p class=\"gkcn-faq-p\">Tidak semua smartphone mendukung eSIM. Pastikan perangkat kamu memiliki dukungan eSIM, tidak terkunci operator (carrier lock), dan kompatibel dengan produk yang dipilih sebelum membeli.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Bagaimana cara membeli eSIM China di Global Komunika?",
+            "answer": "<p class=\"gkcn-faq-p\">Kamu bisa membeli eSIM China langsung melalui website Global Komunika dengan langkah berikut:</p><ol class=\"gkcn-faq-ol\"><li>Pilih produk eSIM sesuai negara tujuan perjalanan.</li><li>Tentukan masa aktif dan pilihan kuota.</li><li>Masukkan email aktif untuk menerima informasi pesanan.</li><li>Selesaikan pembayaran melalui metode yang tersedia.</li><li>Ikuti petunjuk instalasi eSIM yang dikirimkan setelah pembelian.</li></ol>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Kapan barcode eSIM bisa diterima?",
+            "answer": "<p class=\"gkcn-faq-p\">Barcode akan dikirimkan melalui alamat email yang terdaftar setelah pembayaran pesanan selesai.</p>"
           }
         }
       ]

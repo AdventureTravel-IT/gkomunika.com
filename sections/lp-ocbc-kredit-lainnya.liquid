@@ -1,0 +1,849 @@
+{% comment %}
+  Shopify Section for Global Komunika Landing Page Promo OCBC Kredit Lainnya
+  Exact 1:1 match with lp-ocbc-kredit-lainnya.html + Bilingual (EN & ID) via site language selector.
+{% endcomment %}
+
+{%- assign lang_iso = localization.language.iso_code | default: request.locale.iso_code | downcase -%}
+{%- assign is_en = true -%}
+{%- if lang_iso contains 'id' or request.locale.root_url contains '/id' or routes.root_url contains '/id' or request.path contains '/id' -%}
+  {%- assign is_en = false -%}
+{%- endif -%}
+
+{%- assign hero_desktop = section.settings.hero_image_desktop_url | default: 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/hero_ocbc_deskop_1.png?v=1798428391' -%}
+{%- if section.settings.hero_image_desktop != blank -%}
+  {%- assign hero_desktop = section.settings.hero_image_desktop | image_url: width: 1920 -%}
+{%- endif -%}
+
+{%- assign hero_mobile = section.settings.hero_image_mobile_url | default: 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/15_15.png?v=1798428648' -%}
+{%- if section.settings.hero_image_mobile != blank -%}
+  {%- assign hero_mobile = section.settings.hero_image_mobile | image_url: width: 1080 -%}
+{%- endif -%}
+
+{%- assign hero_alt = section.settings.hero_image_alt -%}
+{%- assign hero_title = section.settings.hero_title -%}
+{%- assign hero_text = section.settings.hero_text -%}
+{%- assign promo_period = section.settings.promo_period -%}
+{%- assign terms_title = section.settings.terms_title -%}
+{%- assign promo_aria = 'Pilihan promo' -%}
+{%- assign how_aria = 'Cara menggunakan promo' -%}
+{%- assign copied_label = 'Tersalin' -%}
+{%- assign failed_label = 'Gagal' -%}
+{%- assign copied_msg = 'Kode voucher tersalin' -%}
+{%- assign failed_msg = 'Kode gagal disalin, silakan salin manual' -%}
+{%- if is_en -%}
+  {%- assign hero_alt = section.settings.hero_image_alt_en | default: section.settings.hero_image_alt -%}
+  {%- assign hero_title = section.settings.hero_title_en | default: section.settings.hero_title -%}
+  {%- assign hero_text = section.settings.hero_text_en | default: section.settings.hero_text -%}
+  {%- assign promo_period = section.settings.promo_period_en | default: section.settings.promo_period -%}
+  {%- assign terms_title = section.settings.terms_title_en | default: section.settings.terms_title -%}
+  {%- assign promo_aria = 'Promo options' -%}
+  {%- assign how_aria = 'How to use promo' -%}
+  {%- assign copied_label = 'Copied' -%}
+  {%- assign failed_label = 'Failed' -%}
+  {%- assign copied_msg = 'Voucher code copied' -%}
+  {%- assign failed_msg = 'Failed to copy, please copy manually' -%}
+{%- endif -%}
+
+<style>
+#MainContent:has(#gk-section-{{ section.id }}){max-width:100%!important;padding:0!important}
+@font-face { font-family: "OcbcGkGotham"; src: url("https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Book.otf?v=1794546841") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "OcbcGkGotham"; src: url("https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Bold.otf?v=1794546841") format("opentype"); font-weight: 700; font-display: swap; }
+.ocbc-gk-lp { --ocbc-gk-blue: #005496; --ocbc-gk-soft: #e5f6fd; font-family: "OcbcGkGotham", "Montserrat", Arial, sans-serif; color: var(--ocbc-gk-blue); background: #fff; overflow: hidden; }
+.ocbc-gk-lp *, .ocbc-gk-lp *::before, .ocbc-gk-lp *::after { box-sizing: border-box; }
+.ocbc-gk-lp h1, .ocbc-gk-lp h2, .ocbc-gk-lp p, .ocbc-gk-lp ol { margin: 0; padding: 0; font-family: inherit; color: inherit; letter-spacing: normal; text-transform: none; }
+.ocbc-gk-lp picture { display: contents; }
+/* Cegah justify dari tema/CSS luar yang merenggangkan kata */
+.ocbc-gk-lp, .ocbc-gk-lp * { text-align-last: auto !important; word-spacing: normal !important; }
+.ocbc-gk-lp :where(h1, h2, p, li) { text-align: inherit; white-space: normal; }
+.ocbc-gk-lp .ocbc-gk-nowrap { white-space: nowrap; text-align: inherit; }
+.ocbc-gk-only-mobile { display: none; }
+.ocbc-gk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Hero */
+.ocbc-gk-hero { position: relative; max-width: 1920px; margin: 0 auto; min-height: max(400px, min(41.15vw, 790px)); display: flex; align-items: center; justify-content: flex-end; }
+.ocbc-gk-hero__media { position: absolute; top: 0; bottom: 0; left: 0; width: 60%; }
+.ocbc-gk-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 68%, #fff 100%); }
+.ocbc-gk-hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+.ocbc-gk-hero__content { position: relative; width: 50.5%; padding: 24px 5.4% 24px 0; }
+.ocbc-gk-lp .ocbc-gk-hero__title { font-size: clamp(28px, 3.5vw, 67px); line-height: 1.15; font-weight: 700; }
+.ocbc-gk-lp .ocbc-gk-hero__text { margin-top: 2.4em; margin-top: clamp(16px, 2.3vw, 44px); font-size: clamp(15px, 1.88vw, 36px); line-height: 1.45; }
+.ocbc-gk-lp .ocbc-gk-hero__period { display: inline-block; margin-top: clamp(14px, 1.3vw, 24px); padding: .4em .5em; border-radius: .45em; background: #dbe8f4; font-size: clamp(12px, 1.3vw, 25px); font-weight: 700; }
+
+/* Kartu diskon */
+.ocbc-gk-promo { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; max-width: 1920px; margin: 0 auto; padding: 28px 2.2%; }
+.ocbc-gk-card { position: relative; aspect-ratio: 874 / 1024; border-radius: 16px; overflow: hidden; container-type: inline-size; background: #cfe7fd; text-align: center; }
+.ocbc-gk-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.ocbc-gk-card__link { display: block; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.ocbc-gk-card__body { position: absolute; z-index: 3; pointer-events: none; top: 14.5cqw; left: 0; right: 0; padding: 0 6cqw; }
+.ocbc-gk-lp .ocbc-gk-card__title { font-size: 7.4cqw; line-height: 1.2; font-weight: 700; }
+.ocbc-gk-lp .ocbc-gk-card__text { max-width: 82cqw; margin: 2cqw auto 0; font-size: max(11px, 3.15cqw); line-height: 1.45; }
+.ocbc-gk-card__footer { position: absolute; z-index: 3; pointer-events: none; left: 0; right: 0; bottom: 4cqw; }
+.ocbc-gk-card__actions { pointer-events: auto; display: flex; align-items: stretch; justify-content: center; gap: 2cqw; padding: 0 3cqw; }
+@media (hover: hover) { .ocbc-gk-card { transition: transform .2s, box-shadow .2s; } .ocbc-gk-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,84,150,.18); } }
+.ocbc-gk-voucher { display: flex; min-height: max(36px, 7.6cqw); }
+.ocbc-gk-voucher__info { display: flex; flex-direction: column; justify-content: center; width: 23.5cqw; min-width: 80px; padding: 2px 1.8cqw; text-align: left; background: #fff; border: 2px dashed var(--ocbc-gk-blue); border-right: 0; border-radius: 10px 0 0 10px; }
+.ocbc-gk-voucher__label { font-size: max(8px, 1.3cqw); }
+.ocbc-gk-voucher__code { font-size: max(11px, 2.4cqw); font-weight: 700; overflow-wrap: anywhere; }
+.ocbc-gk-lp .ocbc-gk-voucher__copy, .ocbc-gk-lp .ocbc-gk-btn { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: 10px; background: var(--ocbc-gk-blue); color: #fff; font-family: inherit; font-size: max(13px, 3cqw); line-height: 1; text-decoration: none; cursor: pointer; transition: filter .2s; }
+.ocbc-gk-voucher__copy { width: 20.6cqw; min-width: 68px; }
+.ocbc-gk-btn { width: 21.6cqw; min-width: 62px; min-height: max(36px, 7.6cqw); }
+.ocbc-gk-lp .ocbc-gk-voucher__copy:hover, .ocbc-gk-lp .ocbc-gk-btn:hover { filter: brightness(1.18); }
+.ocbc-gk-lp .ocbc-gk-voucher__copy:focus-visible, .ocbc-gk-lp .ocbc-gk-btn:focus-visible, .ocbc-gk-lp a:focus-visible { outline: 3px solid #f26522; outline-offset: 2px; }
+
+/* Cara pakai */
+.ocbc-gk-steps { background: var(--ocbc-gk-soft); padding: clamp(40px, 7vw, 130px) 3% clamp(40px, 4.5vw, 90px); }
+.ocbc-gk-lp .ocbc-gk-steps__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2%; max-width: 1830px; margin: 0 auto; list-style: none; }
+.ocbc-gk-steps__visual { display: flex; align-items: center; justify-content: center; aspect-ratio: 620 / 880; }
+.ocbc-gk-steps__img { display: block; width: 100%; height: auto; }
+.ocbc-gk-steps__gift { width: 46%; height: auto; }
+.ocbc-gk-steps__caption { display: flex; align-items: flex-start; gap: clamp(8px, 1.2vw, 24px); margin-top: 16px; }
+.ocbc-gk-steps__num { flex: none; display: flex; align-items: center; justify-content: center; width: clamp(28px, 3vw, 58px); aspect-ratio: 1; border-radius: 50%; background: var(--ocbc-gk-blue); color: #fff; font-weight: 700; font-size: clamp(14px, 1.45vw, 28px); }
+.ocbc-gk-lp .ocbc-gk-steps__text { font-size: clamp(13px, 1.45vw, 28px); line-height: 1.4; }
+.ocbc-gk-lp .ocbc-gk-steps__item { margin: 0; }
+.ocbc-gk-lp .ocbc-gk-steps__item--gift > .ocbc-gk-steps__text { margin-top: 16px; text-align: center; }
+
+/* Syarat & ketentuan */
+.ocbc-gk-tnc { padding: clamp(32px, 4vw, 60px) 16px; }
+.ocbc-gk-tnc__box { max-width: 1040px; margin: 0 auto; padding: clamp(20px, 2.5vw, 34px) clamp(16px, 2.5vw, 34px); background: #fff; border: 1px solid #dbe7f1; border-radius: 20px; }
+.ocbc-gk-lp .ocbc-gk-tnc__title { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.3; font-weight: 700; margin-bottom: 16px; }
+.ocbc-gk-lp .ocbc-gk-tnc__list { padding-left: 1.5em; list-style: decimal; color: #161b26; font-size: clamp(13px, 1.15vw, 15.5px); line-height: 1.65; }
+.ocbc-gk-lp .ocbc-gk-tnc__list li { margin: 0 0 6px; padding-left: .25em; list-style: inherit; }
+.ocbc-gk-lp .ocbc-gk-tnc__list a { color: var(--ocbc-gk-blue); font-weight: 700; text-decoration: underline; }
+
+/* Mobile */
+@media (max-width: 767px) {
+  .ocbc-gk-only-mobile { display: inline; }
+  .ocbc-gk-hero { display: block; min-height: 0; }
+  .ocbc-gk-hero__media { position: relative; width: 100%; aspect-ratio: 1080 / 660; }
+  .ocbc-gk-hero__media::after { background: linear-gradient(180deg, rgba(255,255,255,0) 68%, #fff 100%); }
+  .ocbc-gk-hero__img { object-position: center top; }
+  .ocbc-gk-hero__content { width: 100%; margin-top: -7vw; padding: 0 9.5% 32px; }
+  .ocbc-gk-lp .ocbc-gk-hero__title { font-size: 6.4vw; }
+  .ocbc-gk-lp .ocbc-gk-hero__text { margin-top: 14px; font-size: max(13px, 3.1vw); line-height: 1.65; }
+  .ocbc-gk-lp .ocbc-gk-hero__period { font-size: max(11px, 2.3vw); }
+
+  .ocbc-gk-promo { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
+  .ocbc-gk-card { aspect-ratio: auto; min-height: max(250px, 58.5vw); border-radius: 12px; text-align: right; }
+  .ocbc-gk-card__img { object-position: left top; }
+  .ocbc-gk-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 45%, rgba(255,255,255,.92) 68%, #fff 100%); }
+  .ocbc-gk-card__body { z-index: 3; position: relative; top: 0; width: 46%; min-width: 162px; margin-left: auto; padding: 3.5cqw 4cqw 62px 0; }
+  .ocbc-gk-lp .ocbc-gk-card__title span { display: block; }
+  .ocbc-gk-lp .ocbc-gk-card__title .ocbc-gk-only-mobile { display: inline; }
+  .ocbc-gk-card__kicker { font-size: 3.6cqw; font-weight: 400; }
+  .ocbc-gk-card__value { font-size: 15.5cqw; line-height: 1.05; }
+  .ocbc-gk-card__product { font-size: max(12px, 3.9cqw); }
+  .ocbc-gk-lp .ocbc-gk-card__text { margin: 1.5cqw 0 0 auto; font-size: max(10.5px, 2.75cqw); }
+  .ocbc-gk-card__footer { z-index: 3; bottom: 3cqw; }
+  .ocbc-gk-card__actions { justify-content: flex-end; }
+
+  .ocbc-gk-steps { padding: 32px 16px; }
+  .ocbc-gk-lp .ocbc-gk-steps__list { grid-template-columns: 1fr; gap: 20px; max-width: 520px; }
+  .ocbc-gk-lp .ocbc-gk-steps__item { display: grid; grid-template-columns: 54% 1fr; gap: 10px; align-items: start; }
+  .ocbc-gk-steps__caption { margin-top: 18%; gap: 8px; }
+  .ocbc-gk-lp .ocbc-gk-steps__item--gift { align-items: center; }
+  .ocbc-gk-steps__item--gift .ocbc-gk-steps__visual { aspect-ratio: auto; padding: 16px 0; }
+  .ocbc-gk-steps__gift { width: 66%; }
+  .ocbc-gk-lp .ocbc-gk-steps__item--gift > .ocbc-gk-steps__text { margin: 0; text-align: left; }
+}
+@media (min-width: 768px) { .ocbc-gk-card__kicker { text-transform: uppercase; } }
+.ocbc-gk-voucher__code { white-space: nowrap; }
+@media (max-width: 767px) {
+  .ocbc-gk-voucher__info { width: auto; min-width: 84px; }
+  .ocbc-gk-lp .ocbc-gk-voucher__code { font-size: 10.5px; }
+  .ocbc-gk-voucher__copy { min-width: 58px; }
+}
+@media (min-width: 768px) {
+  .ocbc-gk-card__img { transform: scale(1.05); transform-origin: center center; }
+  .ocbc-gk-card__product { display: block; }
+  .ocbc-gk-card--insurance .ocbc-gk-card__product { text-transform: uppercase; font-size: .86em; }
+}
+@media (max-width: 767px) {
+  .ocbc-gk-card { min-height: max(268px, 58.5vw); }
+}
+@media (min-width: 768px) { .ocbc-gk-card__footer { bottom: 11.7cqw; } }
+.ocbc-gk-lp .ocbc-gk-voucher__copy { position: relative; margin-left: -4px; border-radius: 0 10px 10px 0; }
+</style>
+
+<div id="gk-section-{{ section.id }}" class="gk-landing-wrapper">
+  <div class="ocbc-gk-lp" lang="{% if is_en %}en{% else %}id{% endif %}" data-copied-label="{{ copied_label | escape }}" data-failed-label="{{ failed_label | escape }}" data-copied-msg="{{ copied_msg | escape }}" data-failed-msg="{{ failed_msg | escape }}">
+    <!-- HERO -->
+    <section class="ocbc-gk-hero">
+      <div class="ocbc-gk-hero__media">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ hero_mobile | escape }}">
+          <img class="ocbc-gk-hero__img" src="{{ hero_desktop | escape }}" alt="{{ hero_alt | escape }}">
+        </picture>
+      </div>
+      <div class="ocbc-gk-hero__content">
+        {%- if hero_title != blank -%}
+          <h1 class="ocbc-gk-hero__title">{{ hero_title }}</h1>
+        {%- endif -%}
+        {%- if hero_text != blank -%}
+          <p class="ocbc-gk-hero__text">{{ hero_text | escape }}</p>
+        {%- endif -%}
+        {%- if promo_period != blank -%}
+          <p class="ocbc-gk-hero__period">{{ promo_period | escape }}</p>
+        {%- endif -%}
+      </div>
+    </section>
+
+    <!-- DISKON -->
+    <section class="ocbc-gk-promo" aria-label="{{ promo_aria | escape }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'promo_card' -%}
+          {%- assign card_desktop = block.settings.image_desktop_url -%}
+          {%- if block.settings.image_desktop != blank -%}
+            {%- assign card_desktop = block.settings.image_desktop | image_url: width: 900 -%}
+          {%- endif -%}
+          {%- assign card_mobile = block.settings.image_mobile_url | default: card_desktop -%}
+          {%- if block.settings.image_mobile != blank -%}
+            {%- assign card_mobile = block.settings.image_mobile | image_url: width: 900 -%}
+          {%- endif -%}
+          {%- assign c_kicker = block.settings.title_kicker -%}
+          {%- assign c_value = block.settings.title_value -%}
+          {%- assign c_product = block.settings.title_product -%}
+          {%- assign c_desc = block.settings.description -%}
+          {%- assign c_vlabel = block.settings.voucher_label | default: 'Kode Voucher' -%}
+          {%- assign c_copy = block.settings.copy_label | default: 'Salin' -%}
+          {%- assign c_copy_aria = block.settings.copy_aria_label -%}
+          {%- assign c_btn = block.settings.button_label -%}
+          {%- if is_en -%}
+            {%- assign c_kicker = block.settings.title_kicker_en | default: block.settings.title_kicker -%}
+            {%- assign c_value = block.settings.title_value_en | default: block.settings.title_value -%}
+            {%- assign c_product = block.settings.title_product_en | default: block.settings.title_product -%}
+            {%- assign c_desc = block.settings.description_en | default: block.settings.description -%}
+            {%- assign c_vlabel = block.settings.voucher_label_en | default: 'Voucher Code' -%}
+            {%- assign c_copy = block.settings.copy_label_en | default: 'Copy' -%}
+            {%- assign c_copy_aria = block.settings.copy_aria_label_en | default: block.settings.copy_aria_label -%}
+            {%- assign c_btn = block.settings.button_label_en | default: block.settings.button_label -%}
+          {%- endif -%}
+          <article class="ocbc-gk-card{% if block.settings.is_insurance %} ocbc-gk-card--insurance{% endif %}" {{ block.shopify_attributes }}>
+            {%- if card_desktop != blank or card_mobile != blank -%}
+              <picture>
+                {%- if card_mobile != blank -%}
+                  <source media="(max-width: 767px)" srcset="{{ card_mobile | escape }}">
+                {%- endif -%}
+                <img class="ocbc-gk-card__img" src="{{ card_desktop | default: card_mobile | escape }}" alt="{{ block.settings.image_alt | escape }}">
+              </picture>
+            {%- endif -%}
+            <a class="ocbc-gk-card__link" href="{{ block.settings.button_url | default: 'https://gkomunika.com/' | escape }}"{% if block.settings.open_new_tab %} target="_blank" rel="noopener noreferrer"{% endif %} aria-hidden="true" tabindex="-1"></a>
+            <div class="ocbc-gk-card__body">
+              <h2 class="ocbc-gk-card__title"><span class="ocbc-gk-card__kicker">{{ c_kicker | escape }} </span><span class="ocbc-gk-card__value">{{ c_value | escape }} </span><span class="ocbc-gk-card__product">{{ c_product | escape }}</span></h2>
+              {%- if c_desc != blank -%}
+                <p class="ocbc-gk-card__text">{{ c_desc }}</p>
+              {%- endif -%}
+            </div>
+            <div class="ocbc-gk-card__footer">
+              <div class="ocbc-gk-card__actions">
+                {%- if block.settings.voucher_code != blank -%}
+                  <div class="ocbc-gk-voucher">
+                    <span class="ocbc-gk-voucher__info">
+                      <span class="ocbc-gk-voucher__label">{{ c_vlabel | escape }}</span>
+                      <span class="ocbc-gk-voucher__code">{{ block.settings.voucher_code | escape }}</span>
+                    </span>
+                    <button type="button" class="ocbc-gk-voucher__copy" data-ocbc-gk-code="{{ block.settings.voucher_code | escape }}" data-default-label="{{ c_copy | escape }}"{% if c_copy_aria != blank %} aria-label="{{ c_copy_aria | escape }}"{% endif %}>{{ c_copy | escape }}</button>
+                  </div>
+                {%- endif -%}
+                {%- if c_btn != blank -%}
+                  <a class="ocbc-gk-btn" href="{{ block.settings.button_url | default: 'https://gkomunika.com/' | escape }}"{% if block.settings.open_new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ c_btn | escape }}</a>
+                {%- endif -%}
+              </div>
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </section>
+
+    <!-- CARA PAKAI -->
+    <section class="ocbc-gk-steps" aria-label="{{ how_aria | escape }}">
+      <ol class="ocbc-gk-steps__list">
+        {%- assign step_num = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'how_step' -%}
+            {%- assign s_text = block.settings.text -%}
+            {%- assign s_alt = block.settings.image_alt -%}
+            {%- if is_en -%}
+              {%- assign s_text = block.settings.text_en | default: block.settings.text -%}
+              {%- assign s_alt = block.settings.image_alt_en | default: block.settings.image_alt -%}
+            {%- endif -%}
+            {%- if block.settings.step_type == 'gift' -%}
+              <li class="ocbc-gk-steps__item ocbc-gk-steps__item--gift" {{ block.shopify_attributes }}>
+                <div class="ocbc-gk-steps__visual">
+                  <svg class="ocbc-gk-steps__gift" viewBox="0 0 200 220" fill="none" stroke="#005496" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="12" y="66" width="176" height="46" rx="10"/>
+                    <path d="M24 112v86a10 10 0 0 0 10 10h132a10 10 0 0 0 10-10v-86M80 66v142M120 66v142"/>
+                    <path d="M88 52C70 26 48 6 36 14s2 20-8 30c-14 8-18 14-6 22M112 52c18-26 40-46 52-38s-2 20 8 30c14 8 18 14 6 22M42 38c14 2 30 10 42 20M158 38c-14 2-30 10-42 20"/>
+                    <rect x="86" y="50" width="28" height="16" rx="3"/>
+                  </svg>
+                </div>
+                <p class="ocbc-gk-steps__text">{{ s_text | escape }}</p>
+              </li>
+            {%- else -%}
+              {%- assign step_num = step_num | plus: 1 -%}
+              {%- assign step_img = block.settings.image_url -%}
+              {%- if block.settings.image != blank -%}
+                {%- assign step_img = block.settings.image | image_url: width: 700 -%}
+              {%- endif -%}
+              <li class="ocbc-gk-steps__item" {{ block.shopify_attributes }}>
+                <div class="ocbc-gk-steps__visual">
+                  {%- if step_img != blank -%}
+                    <img class="ocbc-gk-steps__img" src="{{ step_img | escape }}" alt="{{ s_alt | escape }}" width="620" height="880" loading="lazy">
+                  {%- endif -%}
+                </div>
+                <div class="ocbc-gk-steps__caption">
+                  <span class="ocbc-gk-steps__num" aria-hidden="true">{{ step_num }}</span>
+                  <p class="ocbc-gk-steps__text">{{ s_text | escape }}</p>
+                </div>
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    </section>
+
+    <!-- SYARAT & KETENTUAN -->
+    <section class="ocbc-gk-tnc">
+      <div class="ocbc-gk-tnc__box">
+        {%- if terms_title != blank -%}
+          <h2 class="ocbc-gk-tnc__title">{{ terms_title | escape }}</h2>
+        {%- endif -%}
+        <ol class="ocbc-gk-tnc__list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'term_item' -%}
+              {%- assign t_text = block.settings.text -%}
+              {%- if is_en -%}
+                {%- assign t_text = block.settings.text_en | default: block.settings.text -%}
+              {%- endif -%}
+              <li {{ block.shopify_attributes }}>{{ t_text }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ol>
+      </div>
+    </section>
+
+    <p class="ocbc-gk-sr" aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var wrapper = document.getElementById('gk-section-{{ section.id }}');
+  if (!wrapper) return;
+  var root = wrapper.querySelector('.ocbc-gk-lp');
+  if (!root) return;
+  var status = root.querySelector('.ocbc-gk-sr');
+  var copiedLabel = root.getAttribute('data-copied-label') || 'Tersalin';
+  var failedLabel = root.getAttribute('data-failed-label') || 'Gagal';
+  var copiedMsg = root.getAttribute('data-copied-msg') || 'Kode voucher tersalin';
+  var failedMsg = root.getAttribute('data-failed-msg') || 'Kode gagal disalin, silakan salin manual';
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function feedback(button, ok) {
+    var defaultLabel = button.getAttribute('data-default-label') || 'Salin';
+    button.textContent = ok ? copiedLabel : failedLabel;
+    if (status) {
+      status.textContent = ok ? copiedMsg : failedMsg;
+    }
+    clearTimeout(button.ocbcGkTimer);
+    button.ocbcGkTimer = setTimeout(function () { button.textContent = defaultLabel; }, 2000);
+  }
+
+  root.querySelectorAll('[data-ocbc-gk-code]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var code = button.getAttribute('data-ocbc-gk-code');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(
+          function () { feedback(button, true); },
+          function () { feedback(button, fallbackCopy(code)); }
+        );
+      } else {
+        feedback(button, fallbackCopy(code));
+      }
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "LP OCBC Kredit Lainnya",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero (Gambar & Teks ID)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_desktop",
+      "label": "Gambar Hero Desktop (Upload)"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_desktop_url",
+      "label": "URL Gambar Hero Desktop (Fallback)",
+      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/hero_ocbc_deskop_1.png?v=1798428391"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_mobile",
+      "label": "Gambar Hero Mobile (Upload)"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_mobile_url",
+      "label": "URL Gambar Hero Mobile (Fallback)",
+      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/15_15.png?v=1798428648"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Alt Text Gambar Hero (ID)",
+      "default": "Pasangan wisatawan berfoto di depan kuil di Bangkok"
+    },
+    {
+      "type": "html",
+      "id": "hero_title",
+      "label": "Judul Hero ID (HTML)",
+      "default": "YOUR JOURNEY<br>COMES WITH MORE"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_text",
+      "label": "Deskripsi Hero (ID)",
+      "default": "Jelajahi destinasi impian dan nikmati berbagai keuntungan eksklusif dari Global Komunika khusus pemegang Kartu Kredit OCBC."
+    },
+    {
+      "type": "text",
+      "id": "promo_period",
+      "label": "Periode Promo (ID)",
+      "default": "Periode Promo: 1 Januari – 30 Juni 2027"
+    },
+    {
+      "type": "text",
+      "id": "terms_title",
+      "label": "Judul Syarat & Ketentuan (ID)",
+      "default": "SYARAT & KETENTUAN PROMO"
+    },
+    {
+      "type": "header",
+      "content": "English Version (EN)"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt_en",
+      "label": "Hero Image Alt Text (EN)",
+      "default": "Tourists taking a photo in front of a temple in Bangkok"
+    },
+    {
+      "type": "html",
+      "id": "hero_title_en",
+      "label": "Hero Title EN (HTML)",
+      "default": "YOUR JOURNEY<br>COMES WITH MORE"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_text_en",
+      "label": "Hero Description (EN)",
+      "default": "Explore your dream destinations, share every moment, and travel with greater peace of mind. From seamless connectivity to travel protection, enjoy exclusive benefits from Global Komunika, exclusively for OCBC Credit Card holders."
+    },
+    {
+      "type": "text",
+      "id": "promo_period_en",
+      "label": "Promo Period (EN)",
+      "default": "Promo Period: 1 January – 30 June 2027"
+    },
+    {
+      "type": "text",
+      "id": "terms_title_en",
+      "label": "Terms & Conditions Title (EN)",
+      "default": "PROMOTION TERMS & CONDITIONS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo_card",
+      "name": "Kartu Diskon",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "is_insurance",
+          "label": "Gaya Kartu Asuransi (Uppercase di Desktop)",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Gambar Desktop (Upload)"
+        },
+        {
+          "type": "text",
+          "id": "image_desktop_url",
+          "label": "URL Gambar Desktop (Fallback)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Gambar Mobile (Upload)"
+        },
+        {
+          "type": "text",
+          "id": "image_mobile_url",
+          "label": "URL Gambar Mobile (Fallback)"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt Text Gambar"
+        },
+        {
+          "type": "header",
+          "content": "Bahasa Indonesia (ID)"
+        },
+        {
+          "type": "text",
+          "id": "title_kicker",
+          "label": "Kicker Judul ID (mis. Diskon)",
+          "default": "Diskon"
+        },
+        {
+          "type": "text",
+          "id": "title_value",
+          "label": "Nilai Diskon ID (mis. 5%)",
+          "default": "5%"
+        },
+        {
+          "type": "text",
+          "id": "title_product",
+          "label": "Nama Produk ID"
+        },
+        {
+          "type": "html",
+          "id": "description",
+          "label": "Deskripsi Kartu ID (HTML)"
+        },
+        {
+          "type": "text",
+          "id": "voucher_label",
+          "label": "Label Kode Voucher (ID)",
+          "default": "Kode Voucher"
+        },
+        {
+          "type": "text",
+          "id": "copy_label",
+          "label": "Teks Tombol Salin (ID)",
+          "default": "Salin"
+        },
+        {
+          "type": "text",
+          "id": "copy_aria_label",
+          "label": "Aria Label Tombol Salin (ID)"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Teks Tombol Beli (ID)",
+          "default": "Beli"
+        },
+        {
+          "type": "header",
+          "content": "English (EN)"
+        },
+        {
+          "type": "text",
+          "id": "title_kicker_en",
+          "label": "Title Kicker EN (e.g. Discount)",
+          "default": "Discount"
+        },
+        {
+          "type": "text",
+          "id": "title_value_en",
+          "label": "Discount Value EN (e.g. 5%)",
+          "default": "5%"
+        },
+        {
+          "type": "text",
+          "id": "title_product_en",
+          "label": "Product Name EN"
+        },
+        {
+          "type": "html",
+          "id": "description_en",
+          "label": "Card Description EN (HTML)"
+        },
+        {
+          "type": "text",
+          "id": "voucher_label_en",
+          "label": "Voucher Label (EN)",
+          "default": "Voucher Code"
+        },
+        {
+          "type": "text",
+          "id": "copy_label_en",
+          "label": "Copy Button Label (EN)",
+          "default": "Copy"
+        },
+        {
+          "type": "text",
+          "id": "copy_aria_label_en",
+          "label": "Copy Button Aria Label (EN)"
+        },
+        {
+          "type": "text",
+          "id": "button_label_en",
+          "label": "Action Button Label (EN)",
+          "default": "Buy Now"
+        },
+        {
+          "type": "header",
+          "content": "Voucher & Link"
+        },
+        {
+          "type": "text",
+          "id": "voucher_code",
+          "label": "Kode Voucher"
+        },
+        {
+          "type": "text",
+          "id": "button_url",
+          "label": "URL Tombol Beli"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Buka Link di Tab Baru",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "how_step",
+      "name": "Langkah Cara Pakai",
+      "settings": [
+        {
+          "type": "select",
+          "id": "step_type",
+          "label": "Tipe Langkah",
+          "options": [
+            { "value": "image", "label": "Langkah Bernomor + Gambar" },
+            { "value": "gift", "label": "Ikon Hadiah (Akhir)" }
+          ],
+          "default": "image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Gambar Langkah (Upload)"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "URL Gambar Langkah (Fallback)"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt Text Gambar Langkah (ID)"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Teks Langkah (ID)"
+        },
+        {
+          "type": "text",
+          "id": "image_alt_en",
+          "label": "Step Image Alt Text (EN)"
+        },
+        {
+          "type": "textarea",
+          "id": "text_en",
+          "label": "Step Text (EN)"
+        }
+      ]
+    },
+    {
+      "type": "term_item",
+      "name": "Poin Syarat & Ketentuan",
+      "settings": [
+        {
+          "type": "html",
+          "id": "text",
+          "label": "Isi Syarat & Ketentuan ID (HTML)"
+        },
+        {
+          "type": "html",
+          "id": "text_en",
+          "label": "Terms & Conditions Item EN (HTML)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP OCBC Kredit Lainnya",
+      "blocks": [
+        {
+          "type": "promo_card",
+          "settings": {
+            "is_insurance": false,
+            "image_desktop_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc_2.png?v=1798428387",
+            "image_mobile_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/15_17.png?v=1798428645",
+            "image_alt": "Wisatawan memakai ponsel di Korea",
+            "title_kicker": "Diskon",
+            "title_value": "5%",
+            "title_product": "Travel eSIM",
+            "description": "Jelajahi berbagai destinasi, bagikan setiap momen, dan #alwaysconnected bersama Global Komunika.",
+            "voucher_label": "Kode Voucher",
+            "copy_label": "Salin",
+            "copy_aria_label": "Salin kode voucher eSIM",
+            "button_label": "Beli",
+            "title_kicker_en": "Discount",
+            "title_value_en": "5%",
+            "title_product_en": "Travel eSIM",
+            "description_en": "Explore more destinations, share every moment, and stay #alwaysconnected with Global Komunika.",
+            "voucher_label_en": "Voucher Code",
+            "copy_label_en": "Copy",
+            "copy_aria_label_en": "Copy eSIM voucher code",
+            "button_label_en": "Buy Now",
+            "voucher_code": "OCBC5GK",
+            "button_url": "https://gkomunika.com/",
+            "open_new_tab": true
+          }
+        },
+        {
+          "type": "promo_card",
+          "settings": {
+            "is_insurance": true,
+            "image_desktop_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc_1.png?v=1798428387",
+            "image_mobile_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/15_16.png?v=1798428645",
+            "image_alt": "Wisatawan membawa kamera di Bangkok",
+            "title_kicker": "Diskon",
+            "title_value": "5%",
+            "title_product": "Asuransi Perjalanan",
+            "description": "Lebih tenang di setiap destinasi! Nikmati diskon 5% Asuransi Perjalanan hingga Rp200.000 <span class=\"ocbc-gk-nowrap\">per transaksi.</span>",
+            "voucher_label": "Kode Voucher",
+            "copy_label": "Salin",
+            "copy_aria_label": "Salin kode voucher Asuransi Perjalanan",
+            "button_label": "Beli",
+            "title_kicker_en": "Discount",
+            "title_value_en": "5%",
+            "title_product_en": "Travel Insurance",
+            "description_en": "Enjoy peace of mind wherever you go! Get 5% off Travel Insurance, with savings of up to IDR 200,000 <span class=\"ocbc-gk-nowrap\">per transaction,</span> and explore the world with extra protection.",
+            "voucher_label_en": "Voucher Code",
+            "copy_label_en": "Copy",
+            "copy_aria_label_en": "Copy travel insurance voucher code",
+            "button_label_en": "Buy Now",
+            "voucher_code": "OCBC5INS",
+            "button_url": "https://gkomunika.com/pages/gk-travel-insurance",
+            "open_new_tab": true
+          }
+        },
+        {
+          "type": "how_step",
+          "settings": {
+            "step_type": "image",
+            "image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc-gk-step-1.png?v=1798429273",
+            "image_alt": "Halaman produk gSim! Asia",
+            "text": "Masuk ke halaman produk gSim! Asia atau Asuransi Perjalanan yang Anda butuhkan.",
+            "image_alt_en": "gSim! Asia product page",
+            "text_en": "Go to the product page for gSim! Asia or the Travel Insurance you need."
+          }
+        },
+        {
+          "type": "how_step",
+          "settings": {
+            "step_type": "image",
+            "image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc-gk-step-2.png?v=1798429272",
+            "image_alt": "Kolom kode diskon di halaman checkout",
+            "text": "Pada halaman checkout, masukkan kode voucher promo untuk produk yang Anda pilih.",
+            "image_alt_en": "Discount code field on the checkout page",
+            "text_en": "At checkout, enter the promo voucher code for your selected product."
+          }
+        },
+        {
+          "type": "how_step",
+          "settings": {
+            "step_type": "image",
+            "image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc-gk-step-3.png?v=1798429271",
+            "image_alt": "Formulir pembayaran kartu",
+            "text": "Lanjutkan pembayaran menggunakan Kartu Kredit OCBC.",
+            "image_alt_en": "Card payment form",
+            "text_en": "Proceed with payment using your OCBC Credit Card."
+          }
+        },
+        {
+          "type": "how_step",
+          "settings": {
+            "step_type": "gift",
+            "text": "Nikmati promo spesial sesuai produk pilihan Anda!",
+            "text_en": "Enjoy the special promo for your chosen product!"
+          }
+        },
+        {
+          "type": "term_item",
+          "settings": {
+            "text": "Periode promo: 1 Januari – 30 Juni 2027.",
+            "text_en": "Promotion period: 1 January – 30 June 2027."
+          }
+        },
+        {
+          "type": "term_item",
+          "settings": {
+            "text": "Promo berlaku untuk seluruh Kartu Kredit OCBC yang diterbitkan di Indonesia, Singapura, Malaysia, Macau, dan Hong Kong.",
+            "text_en": "This promotion is valid for all OCBC Credit Cards issued in Indonesia, Singapore, Malaysia, Macau, and Hong Kong."
+          }
+        },
+        {
+          "type": "term_item",
+          "settings": {
+            "text": "Diskon 5% untuk pembelian Asuransi Perjalanan (maksimal potongan Rp 200.000 per transaksi) dan diskon 5% untuk pembelian eSIM melalui website <a href=\"https://gkomunika.com\" target=\"_blank\" rel=\"noopener\">gkomunika.com</a>.",
+            "text_en": "Enjoy a 5% discount on Travel Insurance purchases (with a maximum discount of IDR 200,000 per transaction) and a 5% discount on eSIM purchases made through <a href=\"https://gkomunika.com\" target=\"_blank\" rel=\"noopener\">gkomunika.com</a>."
+          }
+        },
+        {
+          "type": "term_item",
+          "settings": {
+            "text": "Promo hanya berlaku 1 (satu) kali per pengguna/Kartu Kredit selama periode promo.",
+            "text_en": "This promotion is limited to one redemption per user/credit card during the promotion period."
+          }
+        },
+        {
+          "type": "term_item",
+          "settings": {
+            "text": "Promo tidak dapat digabungkan dengan promo lainnya.",
+            "text_en": "This promotion cannot be combined with any other promotions."
+          }
+        },
+        {
+          "type": "term_item",
+          "settings": {
+            "text": "Syarat dan ketentuan lainnya mengikuti ketentuan yang berlaku di Global Komunika.",
+            "text_en": "All other applicable Global Komunika terms and conditions apply."
+          }
+        },
+        {
+          "type": "term_item",
+          "settings": {
+            "text": "OCBC dan Global Komunika berhak penuh untuk mengubah syarat dan ketentuan tanpa pemberitahuan terlebih dahulu.",
+            "text_en": "OCBC and Global Komunika reserve the right to amend these terms and conditions without prior notice."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

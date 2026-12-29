@@ -1,0 +1,196 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "lp_ocbc_kredit_lainnya_main": {
+      "type": "lp-ocbc-kredit-lainnya",
+      "blocks": {
+        "card_esim": {
+          "type": "promo_card",
+          "settings": {
+            "is_insurance": false,
+            "image_desktop_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc_2.png?v=1798428387",
+            "image_mobile_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/15_17.png?v=1798428645",
+            "image_alt": "Wisatawan memakai ponsel di Korea",
+            "title_kicker": "Diskon",
+            "title_value": "5%",
+            "title_product": "Travel eSIM",
+            "description": "Jelajahi berbagai destinasi, bagikan setiap momen, dan #alwaysconnected bersama Global Komunika.",
+            "voucher_label": "Kode Voucher",
+            "copy_label": "Salin",
+            "copy_aria_label": "Salin kode voucher eSIM",
+            "button_label": "Beli",
+            "title_kicker_en": "Discount",
+            "title_value_en": "5%",
+            "title_product_en": "Travel eSIM",
+            "description_en": "Explore more destinations, share every moment, and stay #alwaysconnected with Global Komunika.",
+            "voucher_label_en": "Voucher Code",
+            "copy_label_en": "Copy",
+            "copy_aria_label_en": "Copy eSIM voucher code",
+            "button_label_en": "Buy Now",
+            "voucher_code": "OCBC5GK",
+            "button_url": "https://gkomunika.com/",
+            "open_new_tab": true
+          }
+        },
+        "card_ins": {
+          "type": "promo_card",
+          "settings": {
+            "is_insurance": true,
+            "image_desktop_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc_1.png?v=1798428387",
+            "image_mobile_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/15_16.png?v=1798428645",
+            "image_alt": "Wisatawan membawa kamera di Bangkok",
+            "title_kicker": "Diskon",
+            "title_value": "5%",
+            "title_product": "Asuransi Perjalanan",
+            "description": "Lebih tenang di setiap destinasi! Nikmati diskon 5% Asuransi Perjalanan hingga Rp200.000 <span class=\"ocbc-gk-nowrap\">per transaksi.</span>",
+            "voucher_label": "Kode Voucher",
+            "copy_label": "Salin",
+            "copy_aria_label": "Salin kode voucher Asuransi Perjalanan",
+            "button_label": "Beli",
+            "title_kicker_en": "Discount",
+            "title_value_en": "5%",
+            "title_product_en": "Travel Insurance",
+            "description_en": "Enjoy peace of mind wherever you go! Get 5% off Travel Insurance, with savings of up to IDR 200,000 <span class=\"ocbc-gk-nowrap\">per transaction,</span> and explore the world with extra protection.",
+            "voucher_label_en": "Voucher Code",
+            "copy_label_en": "Copy",
+            "copy_aria_label_en": "Copy travel insurance voucher code",
+            "button_label_en": "Buy Now",
+            "voucher_code": "OCBC5INS",
+            "button_url": "https://gkomunika.com/pages/gk-travel-insurance",
+            "open_new_tab": true
+          }
+        },
+        "step_1": {
+          "type": "how_step",
+          "settings": {
+            "step_type": "image",
+            "image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc-gk-step-1.png?v=1798429273",
+            "image_alt": "Halaman produk gSim! Asia",
+            "text": "Masuk ke halaman produk gSim! Asia atau Asuransi Perjalanan yang Anda butuhkan.",
+            "image_alt_en": "gSim! Asia product page",
+            "text_en": "Go to the product page for gSim! Asia or the Travel Insurance you need."
+          }
+        },
+        "step_2": {
+          "type": "how_step",
+          "settings": {
+            "step_type": "image",
+            "image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc-gk-step-2.png?v=1798429272",
+            "image_alt": "Kolom kode diskon di halaman checkout",
+            "text": "Pada halaman checkout, masukkan kode voucher promo untuk produk yang Anda pilih.",
+            "image_alt_en": "Discount code field on the checkout page",
+            "text_en": "At checkout, enter the promo voucher code for your selected product."
+          }
+        },
+        "step_3": {
+          "type": "how_step",
+          "settings": {
+            "step_type": "image",
+            "image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc-gk-step-3.png?v=1798429271",
+            "image_alt": "Formulir pembayaran kartu",
+            "text": "Lanjutkan pembayaran menggunakan Kartu Kredit OCBC.",
+            "image_alt_en": "Card payment form",
+            "text_en": "Proceed with payment using your OCBC Credit Card."
+          }
+        },
+        "step_4": {
+          "type": "how_step",
+          "settings": {
+            "step_type": "gift",
+            "text": "Nikmati promo spesial sesuai produk pilihan Anda!",
+            "text_en": "Enjoy the special promo for your chosen product!"
+          }
+        },
+        "term_1": {
+          "type": "term_item",
+          "settings": {
+            "text": "Periode promo: 1 Januari – 30 Juni 2027.",
+            "text_en": "Promotion period: 1 January – 30 June 2027."
+          }
+        },
+        "term_2": {
+          "type": "term_item",
+          "settings": {
+            "text": "Promo berlaku untuk seluruh Kartu Kredit OCBC yang diterbitkan di Indonesia, Singapura, Malaysia, Macau, dan Hong Kong.",
+            "text_en": "This promotion is valid for all OCBC Credit Cards issued in Indonesia, Singapore, Malaysia, Macau, and Hong Kong."
+          }
+        },
+        "term_3": {
+          "type": "term_item",
+          "settings": {
+            "text": "Diskon 5% untuk pembelian Asuransi Perjalanan (maksimal potongan Rp 200.000 per transaksi) dan diskon 5% untuk pembelian eSIM melalui website <a href=\"https://gkomunika.com\" target=\"_blank\" rel=\"noopener\">gkomunika.com</a>.",
+            "text_en": "Enjoy a 5% discount on Travel Insurance purchases (with a maximum discount of IDR 200,000 per transaction) and a 5% discount on eSIM purchases made through <a href=\"https://gkomunika.com\" target=\"_blank\" rel=\"noopener\">gkomunika.com</a>."
+          }
+        },
+        "term_4": {
+          "type": "term_item",
+          "settings": {
+            "text": "Promo hanya berlaku 1 (satu) kali per pengguna/Kartu Kredit selama periode promo.",
+            "text_en": "This promotion is limited to one redemption per user/credit card during the promotion period."
+          }
+        },
+        "term_5": {
+          "type": "term_item",
+          "settings": {
+            "text": "Promo tidak dapat digabungkan dengan promo lainnya.",
+            "text_en": "This promotion cannot be combined with any other promotions."
+          }
+        },
+        "term_6": {
+          "type": "term_item",
+          "settings": {
+            "text": "Syarat dan ketentuan lainnya mengikuti ketentuan yang berlaku di Global Komunika.",
+            "text_en": "All other applicable Global Komunika terms and conditions apply."
+          }
+        },
+        "term_7": {
+          "type": "term_item",
+          "settings": {
+            "text": "OCBC dan Global Komunika berhak penuh untuk mengubah syarat dan ketentuan tanpa pemberitahuan terlebih dahulu.",
+            "text_en": "OCBC and Global Komunika reserve the right to amend these terms and conditions without prior notice."
+          }
+        }
+      },
+      "block_order": [
+        "card_esim",
+        "card_ins",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "term_1",
+        "term_2",
+        "term_3",
+        "term_4",
+        "term_5",
+        "term_6",
+        "term_7"
+      ],
+      "settings": {
+        "hero_image_desktop_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/hero_ocbc_deskop_1.png?v=1798428391",
+        "hero_image_mobile_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/15_15.png?v=1798428648",
+        "hero_image_alt": "Pasangan wisatawan berfoto di depan kuil di Bangkok",
+        "hero_title": "YOUR JOURNEY<br>COMES WITH MORE",
+        "hero_text": "Jelajahi destinasi impian dan nikmati berbagai keuntungan eksklusif dari Global Komunika khusus pemegang Kartu Kredit OCBC.",
+        "promo_period": "Periode Promo: 1 Januari – 30 Juni 2027",
+        "terms_title": "SYARAT & KETENTUAN PROMO",
+        "hero_image_alt_en": "Tourists taking a photo in front of a temple in Bangkok",
+        "hero_title_en": "YOUR JOURNEY<br>COMES WITH MORE",
+        "hero_text_en": "Explore your dream destinations, share every moment, and travel with greater peace of mind. From seamless connectivity to travel protection, enjoy exclusive benefits from Global Komunika, exclusively for OCBC Credit Card holders.",
+        "promo_period_en": "Promo Period: 1 January – 30 June 2027",
+        "terms_title_en": "PROMOTION TERMS & CONDITIONS"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "lp_ocbc_kredit_lainnya_main"
+  ]
+}

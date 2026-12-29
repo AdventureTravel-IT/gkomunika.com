@@ -1,0 +1,253 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "lp_ocbc_platinum_main": {
+      "type": "lp-ocbc-platinum",
+      "blocks": {
+        "card_gratis": {
+          "type": "promo_card",
+          "settings": {
+            "anchor_id": "lpocbc-gratis",
+            "image_desktop_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/desktop_1.png?v=1798427569",
+            "image_mobile_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/mobile_1.png?v=1798427235",
+            "image_alt": "gSim! Asia",
+            "title_desktop": "GRATIS<br>gSim! ASIA*",
+            "use_mobile_split_title": false,
+            "description": "Dapatkan gSim! Asia dengan kuota 2GB dan masa aktif 7 hari",
+            "footnote": "*Selama persediaan masih ada",
+            "voucher_label": "Kode Voucher",
+            "copy_label": "Salin",
+            "copy_aria_label": "Salin kode voucher gratis",
+            "button_label": "Klaim",
+            "button_aria_label": "Klaim gSim! Asia",
+            "title_desktop_en": "FREE<br>gSim! ASIA*",
+            "description_en": "Get a complimentary gSim! Asia with 2GB of data, valid for 7 days.",
+            "footnote_en": "*While supplies last",
+            "voucher_label_en": "Voucher Code",
+            "copy_label_en": "Copy",
+            "copy_aria_label_en": "Copy complimentary voucher code",
+            "button_label_en": "Claim Now",
+            "button_aria_label_en": "Claim gSim! Asia",
+            "voucher_code": "OCBCGKGSIM",
+            "button_url": "https://gkomunika.com/products/gsim-asia-ocbc-exclusive",
+            "open_new_tab": true,
+            "trim_top_edge": false
+          }
+        },
+        "card_esim": {
+          "type": "promo_card",
+          "settings": {
+            "image_desktop_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/desktop_2.png?v=1798427572",
+            "image_mobile_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/mobile_2.png?v=1798427235",
+            "image_alt": "Travel eSIM",
+            "title_desktop": "Diskon 10%<br>Travel eSIM",
+            "use_mobile_split_title": true,
+            "title_mobile_kicker": "Diskon",
+            "title_mobile_big": "10%",
+            "title_mobile_name": "Travel eSIM",
+            "description": "Nikmati diskon 10% dan tetap terkoneksi di berbagai destinasi perjalanan.",
+            "voucher_label": "Kode Voucher",
+            "copy_label": "Salin",
+            "copy_aria_label": "Salin kode voucher eSIM",
+            "button_label": "Beli Sekarang",
+            "button_aria_label": "Beli Sekarang Travel eSIM",
+            "title_desktop_en": "10% OFF<br>Travel eSIM",
+            "title_mobile_kicker_en": "Discount",
+            "title_mobile_big_en": "10%",
+            "title_mobile_name_en": "Travel eSIM",
+            "description_en": "Enjoy 10% off and stay connected across various travel destinations.",
+            "voucher_label_en": "Voucher Code",
+            "copy_label_en": "Copy",
+            "copy_aria_label_en": "Copy eSIM voucher code",
+            "button_label_en": "Buy Now",
+            "button_aria_label_en": "Buy Now Travel eSIM",
+            "voucher_code": "OCBC10GK",
+            "button_url": "https://gkomunika.com/",
+            "open_new_tab": true,
+            "trim_top_edge": false
+          }
+        },
+        "card_ins": {
+          "type": "promo_card",
+          "settings": {
+            "image_desktop_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/desktop_3.png?v=1798427572",
+            "image_mobile_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/mobile_3.png?v=1798427235",
+            "image_alt": "Asuransi Perjalanan",
+            "title_desktop": "Diskon 10%<br>Travel Insurance",
+            "use_mobile_split_title": true,
+            "title_mobile_kicker": "Diskon",
+            "title_mobile_big": "10%",
+            "title_mobile_name": "Travel Insurance",
+            "description": "Nikmati diskon 10% Asuransi Perjalanan hingga Rp200.000 per transaksi",
+            "voucher_label": "Kode Voucher",
+            "copy_label": "Salin",
+            "copy_aria_label": "Salin kode voucher asuransi",
+            "button_label": "Beli Sekarang",
+            "button_aria_label": "Beli Sekarang Asuransi Perjalanan",
+            "title_desktop_en": "10% OFF<br>Travel Insurance",
+            "title_mobile_kicker_en": "Discount",
+            "title_mobile_big_en": "10%",
+            "title_mobile_name_en": "Travel Insurance",
+            "description_en": "Enjoy 10% off Travel Insurance, with savings of up to IDR 200,000 per transaction.",
+            "voucher_label_en": "Voucher Code",
+            "copy_label_en": "Copy",
+            "copy_aria_label_en": "Copy travel insurance voucher code",
+            "button_label_en": "Buy Now",
+            "button_aria_label_en": "Buy Now Travel Insurance",
+            "voucher_code": "OCBC10INS",
+            "button_url": "https://gkomunika.com/pages/gk-travel-insurance",
+            "open_new_tab": true,
+            "trim_top_edge": true
+          }
+        },
+        "step_1": {
+          "type": "how_step",
+          "settings": {
+            "step_type": "image",
+            "image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc-step-1.png?v=1798428744",
+            "image_alt": "Halaman produk gSim! Asia di gkomunika.com",
+            "text": "Pilih produk gSim! Asia, eSIM atau Asuransi Perjalanan yang Anda butuhkan.",
+            "image_alt_en": "gSim! Asia product page on gkomunika.com",
+            "text_en": "Select the gSim! Asia, eSIM, or Travel Insurance product you need."
+          }
+        },
+        "step_2": {
+          "type": "how_step",
+          "settings": {
+            "step_type": "image",
+            "image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc-step-2.png?v=1798428744",
+            "image_alt": "Kolom kode voucher di halaman checkout",
+            "text": "Pada halaman checkout, masukkan kode voucher promo untuk produk yang Anda pilih.",
+            "image_alt_en": "Voucher code field on the checkout page",
+            "text_en": "At checkout, enter the promo voucher code for your selected product."
+          }
+        },
+        "step_3": {
+          "type": "how_step",
+          "settings": {
+            "step_type": "image",
+            "image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/ocbc-step-3.png?v=1798428744",
+            "image_alt": "Form pembayaran kartu kredit",
+            "text": "Lanjutkan pembayaran menggunakan Kartu Kredit OCBC Platinum atau Titanium.",
+            "image_alt_en": "Credit card payment form",
+            "text_en": "Complete payment using your OCBC Platinum or Titanium Credit Card."
+          }
+        },
+        "step_4": {
+          "type": "how_step",
+          "settings": {
+            "step_type": "gift",
+            "text": "Nikmati promo spesial sesuai produk pilihan Anda!",
+            "text_en": "Enjoy the special promo for your chosen product!"
+          }
+        },
+        "term_1": {
+          "type": "term_item",
+          "settings": {
+            "text": "Periode promo: 1 Januari – 30 Juni 2027.",
+            "text_en": "Promotion period: 1 January – 30 June 2027."
+          }
+        },
+        "term_2": {
+          "type": "term_item",
+          "settings": {
+            "text": "Promo berlaku untuk pemegang Kartu Kredit OCBC Platinum dan Titanium.",
+            "text_en": "This promotion is exclusively available to OCBC Platinum and Titanium Credit Card holders."
+          }
+        },
+        "term_3": {
+          "type": "term_item",
+          "settings": {
+            "text": "Bonus gSim! Asia 2GB 7 Hari dapat diklaim <a class=\"lpocbc-terms__link\" href=\"#lpocbc-gratis\">di sini</a>.",
+            "text_en": "The complimentary gSim! Asia 2GB, valid for 7 days, can be claimed <a class=\"lpocbc-terms__link\" href=\"#lpocbc-gratis\">here</a>."
+          }
+        },
+        "term_4": {
+          "type": "term_item",
+          "settings": {
+            "text": "Klaim bonus gSim! Asia 2GB 7 Hari hanya berlaku 1 (satu) kali per pengguna/kartu kredit selama periode promo.",
+            "text_en": "The complimentary gSim! Asia 2GB, valid for 7 days, can only be claimed once per user/credit card during the promotion period."
+          }
+        },
+        "term_5": {
+          "type": "term_item",
+          "settings": {
+            "text": "Bonus gSim! Asia 2GB 7 Hari terbatas untuk 500 transaksi klaim pertama selama periode promo (first come, first served).",
+            "text_en": "The complimentary gSim! Asia 2GB, valid for 7 days, is limited to the first 500 successful claims during the promotion period, on a first-come, first-served basis."
+          }
+        },
+        "term_6": {
+          "type": "term_item",
+          "settings": {
+            "text": "Nikmati diskon 10% untuk pembelian Asuransi Perjalanan (maksimal potongan Rp200.000 per transaksi) dan diskon 10% untuk pembelian eSIM melalui website <a class=\"lpocbc-terms__link\" href=\"https://gkomunika.com/\" target=\"_blank\" rel=\"noopener noreferrer\">gkomunika.com</a>.",
+            "text_en": "Enjoy a 10% discount on Travel Insurance purchases (with a maximum discount of IDR 200,000 per transaction) and a 10% discount on eSIM purchases made through <a class=\"lpocbc-terms__link\" href=\"https://gkomunika.com/\" target=\"_blank\" rel=\"noopener noreferrer\">gkomunika.com</a>."
+          }
+        },
+        "term_7": {
+          "type": "term_item",
+          "settings": {
+            "text": "Promo tidak dapat digabungkan dengan promo lainnya.",
+            "text_en": "This promotion cannot be combined with any other promotions."
+          }
+        },
+        "term_8": {
+          "type": "term_item",
+          "settings": {
+            "text": "Syarat dan ketentuan lainnya mengikuti ketentuan yang berlaku di Global Komunika.",
+            "text_en": "All other applicable Global Komunika terms and conditions apply."
+          }
+        },
+        "term_9": {
+          "type": "term_item",
+          "settings": {
+            "text": "OCBC dan Global Komunika berhak penuh untuk mengubah syarat dan ketentuan promo tanpa pemberitahuan terlebih dahulu.",
+            "text_en": "OCBC and Global Komunika reserve the right to amend these promotional terms and conditions without prior notice."
+          }
+        }
+      },
+      "block_order": [
+        "card_gratis",
+        "card_esim",
+        "card_ins",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "term_1",
+        "term_2",
+        "term_3",
+        "term_4",
+        "term_5",
+        "term_6",
+        "term_7",
+        "term_8",
+        "term_9"
+      ],
+      "settings": {
+        "hero_image_desktop_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Heading_8.png?v=1798427257",
+        "hero_image_mobile_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/hero_mobile.png?v=1798427257",
+        "hero_image_alt": "Keluarga menikmati es krim saat liburan di Jepang",
+        "hero_title": "MAKE EVERY JOURNEY EXTRAORDINARY",
+        "hero_text": "Jadikan setiap perjalanan lebih istimewa dengan berbagai penawaran eksklusif khusus pemegang Kartu Kredit OCBC Platinum dan Titanium.",
+        "promo_period": "Periode Promo: 1 Januari – 30 Juni 2027",
+        "terms_title": "SYARAT & KETENTUAN PROMO",
+        "hero_image_alt_en": "Family enjoying ice cream while traveling in Japan",
+        "hero_title_en": "MAKE EVERY JOURNEY EXTRAORDINARY",
+        "hero_text_en": "Make every journey even more special with exclusive offers for OCBC Platinum and Titanium Credit Card holders.",
+        "promo_period_en": "Promo Period: 1 January – 30 June 2027",
+        "terms_title_en": "PROMOTION TERMS & CONDITIONS"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "lp_ocbc_platinum_main"
+  ]
+}

@@ -1,0 +1,348 @@
+{% comment %}
+  Shopify Section for Global Komunika Landing Page Promo OCBC Hub
+  Exact 1:1 match with lp-ocbc-hub.html + Bilingual (EN & ID) via site language selector.
+{% endcomment %}
+
+{%- assign lang_iso = localization.language.iso_code | default: request.locale.iso_code | downcase -%}
+{%- assign is_en = true -%}
+{%- assign locale_prefix = '' -%}
+{%- if lang_iso contains 'id' or request.locale.root_url contains '/id' or routes.root_url contains '/id' or request.path contains '/id' -%}
+  {%- assign is_en = false -%}
+  {%- assign locale_prefix = '/id' -%}
+{%- elsif lang_iso contains 'en-au' or request.path contains '/en-au' -%}
+  {%- assign locale_prefix = '/en-au' -%}
+{%- endif -%}
+
+{%- assign hero_img = section.settings.hero_image_url | default: 'https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Contemplative_View_Over_Island_Mountains_1.png?v=1798447979' -%}
+{%- if section.settings.hero_image != blank -%}
+  {%- assign hero_img = section.settings.hero_image | image_url: width: 1800 -%}
+{%- endif -%}
+
+{%- assign hero_alt = section.settings.hero_image_alt -%}
+{%- assign hero_title = section.settings.hero_title -%}
+{%- assign hero_text = section.settings.hero_text -%}
+{%- assign promo_period = section.settings.promo_period -%}
+{%- assign offers_aria = section.settings.offers_aria_label | default: 'Pilih penawaran sesuai kartu Anda' -%}
+{%- assign terms_footnote = section.settings.terms_footnote -%}
+{%- if is_en -%}
+  {%- assign hero_alt = section.settings.hero_image_alt_en | default: section.settings.hero_image_alt -%}
+  {%- assign hero_title = section.settings.hero_title_en | default: section.settings.hero_title -%}
+  {%- assign hero_text = section.settings.hero_text_en | default: section.settings.hero_text -%}
+  {%- assign promo_period = section.settings.promo_period_en | default: section.settings.promo_period -%}
+  {%- assign offers_aria = section.settings.offers_aria_label_en | default: 'Explore exclusive offers for your OCBC card' -%}
+  {%- assign terms_footnote = section.settings.terms_footnote_en | default: section.settings.terms_footnote -%}
+{%- endif -%}
+
+<style>
+#MainContent:has(#gk-section-{{ section.id }}){max-width:100%!important;padding:0!important}
+@font-face{font-family:'lpocbchubGotham';src:url('https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Book.otf?v=1794546841') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'lpocbchubGotham';src:url('https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Gotham-Bold.otf?v=1794546841') format('opentype');font-weight:700;font-display:swap}
+.lpocbchub{font-family:'lpocbchubGotham',Montserrat,Arial,sans-serif;color:#005496;background:#fff;line-height:1.5}
+.lpocbchub *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+.lpocbchub{width:100%;max-width:100%;overflow:hidden}
+.lpocbchub .lpocbchub-card__text strong,.lpocbchub .lpocbchub-nowrap{display:inline;float:none;position:static;margin:0;padding:0;letter-spacing:normal;word-spacing:normal}
+.lpocbchub .lpocbchub-nowrap{white-space:nowrap}
+.lpocbchub-hero{background:#f0f7fd}
+.lpocbchub-hero__media{position:relative;height:clamp(200px,52vw,420px)}
+.lpocbchub-hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(240,247,253,0) 75%,#f0f7fd)}
+.lpocbchub .lpocbchub-hero__img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.lpocbchub-hero__content{padding:16px 24px 40px}
+.lpocbchub .lpocbchub-hero__title{font-family:inherit;color:#005496;font-size:clamp(30px,8.5vw,44px);line-height:1.2;font-weight:700;margin-bottom:16px}
+.lpocbchub-hero__text{font-size:16px;line-height:1.6;margin-bottom:24px}
+.lpocbchub .lpocbchub-period{display:inline-block;background:#dae7f2;border-radius:8px;padding:8px 10px;font-size:clamp(12px,3.4vw,14px);font-weight:700}
+.lpocbchub-offers{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:32px 16px;max-width:1710px;margin:0 auto}
+.lpocbchub .lpocbchub-terms{grid-column:1/-1;text-align:right;font-style:italic;font-size:14px}
+.lpocbchub-card{position:relative;display:flex;flex-direction:column;text-align:center;background:#f0f7fd;border-radius:24px;padding:32px 24px 24px}
+.lpocbchub .lpocbchub-card__link{display:block;position:absolute;inset:0;z-index:1;border-radius:inherit;margin:0;padding:0}
+.lpocbchub .lpocbchub-card__title{font-family:inherit;color:#005496;font-size:clamp(22px,6vw,28px);line-height:1.2;font-weight:700;text-wrap:balance}
+.lpocbchub-card__text{font-size:16px;line-height:1.5;max-width:22em;margin:8px auto 0;padding-bottom:32px}
+.lpocbchub-card .lpocbchub-btn{position:relative;z-index:2;margin-top:auto}
+.lpocbchub .lpocbchub-btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;background:#fbb526;color:#003a70;font-weight:700;font-size:18px;text-decoration:none}
+.lpocbchub .lpocbchub-btn:hover{filter:brightness(.93);color:#003a70}
+.lpocbchub .lpocbchub-btn:focus-visible,.lpocbchub .lpocbchub-card__link:focus-visible{outline:3px solid #005496;outline-offset:3px}
+@media (hover:hover){.lpocbchub-card{transition:transform .2s,box-shadow .2s}.lpocbchub-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,84,150,.14)}}
+@media (min-width:900px){
+.lpocbchub .lpocbchub-terms{font-size:clamp(14px,1.4vw,26px);margin-top:-8px}
+.lpocbchub-hero{display:grid;grid-template-columns:49% 51%;align-items:stretch}
+.lpocbchub-hero__media{height:auto;min-height:100%;aspect-ratio:945/773}
+.lpocbchub-hero__media::after{background:linear-gradient(90deg,rgba(240,247,253,0) 78%,#f0f7fd)}
+.lpocbchub .lpocbchub-hero__img{position:absolute;inset:0;object-position:left center}
+.lpocbchub-hero__content{align-self:center;padding:32px 5.2vw 32px 1vw;max-width:900px}
+.lpocbchub .lpocbchub-hero__title{font-size:clamp(34px,3.6vw,68px);max-width:12em}
+.lpocbchub-hero__text{font-size:clamp(16px,1.9vw,36px);text-align:justify;line-height:1.45}
+.lpocbchub .lpocbchub-period{font-size:clamp(14px,1.3vw,24px)}
+.lpocbchub-offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.1vw,40px);padding:64px 5.6vw 80px}
+.lpocbchub-card{padding:clamp(40px,4vw,72px) clamp(24px,2.2vw,42px) 40px}
+.lpocbchub .lpocbchub-card__title{font-size:clamp(24px,2.1vw,40px)}
+.lpocbchub-card__text{font-size:clamp(17px,1.45vw,28px)}
+.lpocbchub .lpocbchub-btn{min-height:68px;font-size:clamp(20px,1.7vw,32px)}
+}
+</style>
+
+<div id="gk-section-{{ section.id }}" class="gk-landing-wrapper">
+  <div class="lpocbchub" lang="{% if is_en %}en{% else %}id{% endif %}">
+    <section class="lpocbchub-hero">
+      <div class="lpocbchub-hero__media">
+        <img class="lpocbchub-hero__img" src="{{ hero_img | escape }}" alt="{{ hero_alt | escape }}" width="945" height="773">
+      </div>
+      <div class="lpocbchub-hero__content">
+        {%- if hero_title != blank -%}
+          <h1 class="lpocbchub-hero__title">{{ hero_title | escape }}</h1>
+        {%- endif -%}
+        {%- if hero_text != blank -%}
+          <p class="lpocbchub-hero__text">{{ hero_text | escape }}</p>
+        {%- endif -%}
+        {%- if promo_period != blank -%}
+          <p class="lpocbchub-period">{{ promo_period | escape }}</p>
+        {%- endif -%}
+      </div>
+    </section>
+
+    <section class="lpocbchub-offers" aria-label="{{ offers_aria | escape }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'offer_card' -%}
+          {%- assign c_title = block.settings.title -%}
+          {%- assign c_desc = block.settings.description -%}
+          {%- assign c_btn = block.settings.button_label -%}
+          {%- assign c_aria = block.settings.button_aria_label -%}
+          {%- if is_en -%}
+            {%- assign c_title = block.settings.title_en | default: block.settings.title -%}
+            {%- assign c_desc = block.settings.description_en | default: block.settings.description -%}
+            {%- assign c_btn = block.settings.button_label_en | default: block.settings.button_label -%}
+            {%- assign c_aria = block.settings.button_aria_label_en | default: block.settings.button_aria_label -%}
+          {%- endif -%}
+          {%- assign c_url = block.settings.button_url | default: '#' -%}
+          {%- assign c_url_prefix = c_url | slice: 0, 7 -%}
+          {%- if c_url_prefix == '/pages/' and locale_prefix != '' -%}
+            {%- assign c_url = locale_prefix | append: c_url -%}
+          {%- endif -%}
+          <article class="lpocbchub-card" {{ block.shopify_attributes }}>
+            <a class="lpocbchub-card__link" href="{{ c_url | escape }}"{% if block.settings.open_new_tab %} target="_blank" rel="noopener noreferrer"{% endif %} aria-hidden="true" tabindex="-1"></a>
+            {%- if c_title != blank -%}
+              <h2 class="lpocbchub-card__title">{{ c_title | escape }}</h2>
+            {%- endif -%}
+            {%- if c_desc != blank -%}
+              <p class="lpocbchub-card__text">{{ c_desc }}</p>
+            {%- endif -%}
+            {%- if c_btn != blank -%}
+              <a class="lpocbchub-btn" href="{{ c_url | escape }}"{% if c_aria != blank %} aria-label="{{ c_aria | escape }}"{% endif %}{% if block.settings.open_new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ c_btn | escape }}</a>
+            {%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if terms_footnote != blank -%}
+        <p class="lpocbchub-terms">{{ terms_footnote | escape }}</p>
+      {%- endif -%}
+    </section>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP OCBC Hub",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero (Gambar & Teks ID)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Gambar Hero (Upload)"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_url",
+      "label": "URL Gambar Hero (Fallback)",
+      "default": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Contemplative_View_Over_Island_Mountains_1.png?v=1798447979"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Alt Text Gambar Hero (ID)",
+      "default": "Traveler bertopi jerami memandang pegunungan hijau"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Judul Hero (ID)",
+      "default": "EXCLUSIVE TRAVEL BENEFITS"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_text",
+      "label": "Deskripsi Hero (ID)",
+      "default": "Nikmati perjalanan lebih istimewa dengan berbagai penawaran eksklusif eSIM dan Asuransi Perjalanan dari Global Komunika khusus pemegang Kartu Kredit OCBC."
+    },
+    {
+      "type": "text",
+      "id": "promo_period",
+      "label": "Periode Promo (ID)",
+      "default": "Periode Promo: 1 Januari 2027 – 30 Juni 2027"
+    },
+    {
+      "type": "text",
+      "id": "offers_aria_label",
+      "label": "Label Aksesibilitas Penawaran (ID)",
+      "default": "Pilih penawaran sesuai kartu Anda"
+    },
+    {
+      "type": "text",
+      "id": "terms_footnote",
+      "label": "Catatan Kaki S&K (ID)",
+      "default": "*Syarat & Ketentuan Berlaku"
+    },
+    {
+      "type": "header",
+      "content": "English Version (EN)"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt_en",
+      "label": "Hero Image Alt Text (EN)",
+      "default": "Traveler wearing a straw hat overlooking green mountain peaks"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_en",
+      "label": "Hero Title (EN)",
+      "default": "EXCLUSIVE TRAVEL BENEFITS"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_text_en",
+      "label": "Hero Description (EN)",
+      "default": "Make every journey more special with exclusive eSIM and Travel Insurance offers from Global Komunika exclusively for OCBC Credit Card holders"
+    },
+    {
+      "type": "text",
+      "id": "promo_period_en",
+      "label": "Promo Period (EN)",
+      "default": "Promo Period: 1 January – 30 June 2027"
+    },
+    {
+      "type": "text",
+      "id": "offers_aria_label_en",
+      "label": "Offers Accessibility Label (EN)",
+      "default": "Explore exclusive offers for your OCBC card"
+    },
+    {
+      "type": "text",
+      "id": "terms_footnote_en",
+      "label": "Terms Footnote (EN)",
+      "default": "*Terms and conditions apply."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "offer_card",
+      "name": "Kartu Penawaran",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Bahasa Indonesia (ID)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Judul Kartu (ID)"
+        },
+        {
+          "type": "html",
+          "id": "description",
+          "label": "Deskripsi Penawaran ID (HTML)"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Teks Tombol (ID)",
+          "default": "Lihat Penawaran"
+        },
+        {
+          "type": "text",
+          "id": "button_aria_label",
+          "label": "Aria Label Tombol (ID)"
+        },
+        {
+          "type": "header",
+          "content": "English (EN)"
+        },
+        {
+          "type": "text",
+          "id": "title_en",
+          "label": "Card Title (EN)"
+        },
+        {
+          "type": "html",
+          "id": "description_en",
+          "label": "Offer Description EN (HTML)"
+        },
+        {
+          "type": "text",
+          "id": "button_label_en",
+          "label": "Button Label (EN)",
+          "default": "Explore Benefits"
+        },
+        {
+          "type": "text",
+          "id": "button_aria_label_en",
+          "label": "Button Aria Label (EN)"
+        },
+        {
+          "type": "header",
+          "content": "Link"
+        },
+        {
+          "type": "text",
+          "id": "button_url",
+          "label": "Link Tujuan Tombol"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Buka Link di Tab Baru",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP OCBC Hub",
+      "blocks": [
+        {
+          "type": "offer_card",
+          "settings": {
+            "title": "Kartu Kredit OCBC Platinum & Titanium",
+            "description": "<strong>*Gratis</strong> <span class=\"lpocbchub-nowrap\">gSim! Asia</span> dan diskon 10% untuk setiap pembelian eSIM &amp; Asuransi Perjalanan",
+            "button_label": "Lihat Penawaran",
+            "button_aria_label": "Lihat Penawaran untuk Kartu Kredit OCBC Platinum dan Titanium",
+            "title_en": "OCBC Platinum & Titanium Credit Cards",
+            "description_en": "Enjoy 10% off every eSIM and Travel Insurance purchase, plus a <strong>*FREE</strong> <span class=\"lpocbchub-nowrap\">gSim! Asia.</span>",
+            "button_label_en": "Explore Benefits",
+            "button_aria_label_en": "Explore Benefits for OCBC Platinum and Titanium Credit Cards",
+            "button_url": "/pages/lp-ocbc-platinum",
+            "open_new_tab": true
+          }
+        },
+        {
+          "type": "offer_card",
+          "settings": {
+            "title": "Kartu Kredit OCBC Lainnya",
+            "description": "Diskon 5% untuk setiap pembelian eSIM &amp; Asuransi Perjalanan",
+            "button_label": "Lihat Penawaran",
+            "button_aria_label": "Lihat Penawaran untuk Kartu Kredit OCBC Lainnya",
+            "title_en": "OCBC Credit Cards",
+            "description_en": "Enjoy 5% off every eSIM and Travel Insurance purchase.",
+            "button_label_en": "Explore Benefits",
+            "button_aria_label_en": "Explore Benefits for OCBC Credit Cards",
+            "button_url": "/pages/lp-ocbc-kredit-lainnya",
+            "open_new_tab": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

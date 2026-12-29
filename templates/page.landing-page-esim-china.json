@@ -1,290 +1,409 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "main-page",
       "disabled": true,
       "settings": {
-        "padding_top": 28,
-        "padding_bottom": 28
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
-    "landing_page_esim_china_mpNT3x": {
+    "landing_page_esim_china_main": {
       "type": "landing-page-esim-china",
+      "settings": {
+        "hero_image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/Golden_Fortress_Above_the_Cloud_Valley.png?v=1798078212",
+        "hero_image_alt": "Benteng batu di punggung bukit dengan lautan kabut di pagi hari",
+        "compat_text_desktop": "Cek HP yang support eSIM",
+        "compat_text_mobile": "Cek HP support",
+        "compat_url": "#gkcn-cek-hp",
+        "hero_highlight": "eSIM",
+        "hero_title": "China",
+        "hero_subtitle": "Internet Praktis untuk Traveling Tanpa Ganti SIM Card",
+        "intro_paragraph_1": "Menikmati kuliner lokal di Beijing, shopping di Shanghai, hingga jalan-jalan ke Great Wall? Tetap online selama liburan di China tanpa ribet ganti SIM Card!",
+        "intro_paragraph_2": "eSIM China dari Global Komunika menyediakan internet 4G/5G dengan pilihan paket mulai <span class=\"gkcn-price-val\" data-gkcn-handle=\"esim-china-mainland\" data-gkcn-fallback=\"29000\">Rp29.000</span> dan masa aktif 1–30 hari. Nikmati akses aplikasi favorit tanpa VPN tambahan dengan paket yang sesuai.",
+        "hero_cta_label": "Pilih paket eSIM China",
+        "hero_cta_url": "#gkcn-paket",
+        "hero_note": "QR code dikirim ke email setelah pembayaran",
+        "paket_title": "Pilih Paket Internet China Sesuai Gaya Traveling Kamu",
+        "paket_lead": "Cek harga eSIM China dan pilih paket data sesuai durasi perjalanan serta kebutuhan internet kamu",
+        "paket_group_label": "eSIM",
+        "gsim_heading": "gSim!",
+        "gsim_description": "Aktivasi sekali, bisa top up kapan saja, dan tetap terkoneksi saat transit. Satu gSim! untuk berbagai perjalanan!",
+        "compare_title": "eSIM atau SIM Card, atau gSim! Mana Yang Lebih Cocok?",
+        "compare_col_criteria": "Kriteria",
+        "compare_col_esim": "eSIM",
+        "compare_col_gsim": "gSim!",
+        "compare_col_sim": "SIM Card",
+        "compare_note": "*Cek informasi coverage pada halaman produk",
+        "hp_title": "Cara Cek HP Support eSIM Sebelum Membeli eSIM China",
+        "hp_lead": "3 cara mudah untuk mengetahui apakah HP kamu mendukung penggunaan eSIM.",
+        "alt_title": "HP Tidak Mendukung eSIM?",
+        "alt_body": "Jika HP kamu belum mendukung eSIM, jangan khawatir! Global Komunika juga menyediakan SIM Card China mulai dari <span class=\"gkcn-price-val\" data-gkcn-handle=\"sim-card-china\" data-gkcn-fallback=\"39000\">Rp39.000</span> sebagai alternatif agar kamu tetap terhubung selama perjalanan.",
+        "alt_btn_label": "Cek SIM Card China",
+        "sim_card_url": "https://gkomunika.com/products/sim-card-china",
+        "act_title": "Cara Aktivasi eSIM China",
+        "act_lead": "Ikuti 3 langkah berikut agar eSIM siap digunakan selama perjalanan ke China.",
+        "why_title": "Mengapa Membeli eSIM di Global Komunika?",
+        "show_testimonials": true,
+        "review_title": "Testimoni Pelanggan eSIM China Global Komunika",
+        "review_autoscroll_ms": 2000,
+        "faq_title": "FAQ eSIM China",
+        "final_title": "Mendarat di China, keluarga di rumah langsung dapat kabar.",
+        "final_body": "Siapkan eSIM China dari Global Komunika sebelum berangkat.",
+        "final_btn_label": "Pilih paket eSIM China",
+        "final_btn_url": "#gkcn-paket"
+      },
       "blocks": {
-        "feature_1": {
-          "type": "feature",
-          "settings": {
-            "icon": "qr",
-            "title": "Aktivasi praktis",
-            "body": "Cukup scan QR Code sebelum berangkat, lalu aktifkan saat tiba di China."
-          }
-        },
-        "feature_2": {
-          "type": "feature",
-          "settings": {
-            "icon": "chat",
-            "title": "Akses aplikasi favorit",
-            "body": "Tetap terhubung lewat WhatsApp, Instagram, Google, dan aplikasi lainnya sesuai paket."
-          }
-        },
-        "feature_3": {
-          "type": "feature",
+        "hero_chip_1": {
+          "type": "hero_chip",
           "settings": {
             "icon": "wifi",
-            "title": "Bisa berbagi koneksi",
-            "body": "Bagikan internet ke laptop atau perangkat lain dengan paket yang mendukung hotspot."
+            "prefix_text": "",
+            "text": "4G/5G",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
           }
         },
-        "feature_4": {
-          "type": "feature",
+        "hero_chip_2": {
+          "type": "hero_chip",
           "settings": {
-            "icon": "signal",
-            "title": "Koneksi untuk traveling",
-            "body": "Tetap online saat eksplor kota, di hotel, atau naik kereta cepat dengan jaringan yang tersedia."
+            "icon": "tag",
+            "prefix_text": "Mulai ",
+            "text": "",
+            "use_live_price": true,
+            "price_handle": "esim-china-mainland",
+            "price_fallback": 29000,
+            "price_text": "Rp29.000"
           }
         },
-        "feature_5": {
-          "type": "feature",
+        "hero_chip_3": {
+          "type": "hero_chip",
           "settings": {
-            "icon": "support",
-            "title": "CS siap membantu",
-            "body": "Ada kendala aktivasi atau koneksi? Tim CS siap membantu lewat WhatsApp."
+            "icon": "cal",
+            "prefix_text": "",
+            "text": "Masa aktif 1-30 hari",
+            "use_live_price": false,
+            "price_handle": "",
+            "price_fallback": 0,
+            "price_text": ""
           }
         },
-        "feature_6": {
-          "type": "feature",
+        "package_card_1": {
+          "type": "package_card",
           "settings": {
-            "icon": "sim",
-            "title": "Pilihan sesuai HP kamu",
-            "body": "HP belum mendukung eSIM? Tenang, tersedia SIM Card fisik untuk perjalananmu."
-          }
-        },
-        "product_1": {
-          "type": "product_card",
-          "settings": {
-            "category": "esim",
-            "product": "esim-china",
-            "image_url": "",
+            "placement": "slider",
             "tag": "eSIM",
-            "flags": "cn",
-            "title": "eSIM China",
-            "meta": "Keliling China, transit tetap online?",
+            "title": "China",
+            "coverage": "China",
+            "flag_1": "cn",
+            "flag_2": "",
+            "flag_3": "",
+            "flag_4": "",
+            "flag_more_label": "",
             "price_prefix": "Mulai dari",
-            "price": "Rp39.000",
-            "button_label": "Pilih paket",
-            "button_url": ""
+            "handle": "esim-china",
+            "price_fallback": 39000,
+            "price_text": "Rp39.000",
+            "button_url": "https://gkomunika.com/products/esim-china",
+            "button_label": "Lihat paket"
           }
         },
-        "product_2": {
-          "type": "product_card",
+        "package_card_2": {
+          "type": "package_card",
           "settings": {
-            "category": "esim",
-            "product": "esim-china-mainland",
-            "image_url": "",
+            "placement": "slider",
             "tag": "eSIM",
-            "flags": "cn",
-            "title": "eSIM China TikTok",
-            "meta": "Ke China, tetap eksis di TikTok?",
+            "title": "China + TikTok",
+            "coverage": "China, termasuk Xinjiang",
+            "flag_1": "cn",
+            "flag_2": "",
+            "flag_3": "",
+            "flag_4": "",
+            "flag_more_label": "",
             "price_prefix": "Mulai dari",
-            "price": "Rp29.000",
-            "button_label": "Pilih paket",
-            "button_url": ""
+            "handle": "esim-china-mainland",
+            "price_fallback": 29000,
+            "price_text": "Rp29.000",
+            "button_url": "https://gkomunika.com/products/esim-china-mainland",
+            "button_label": "Lihat paket"
           }
         },
-        "product_3": {
-          "type": "product_card",
+        "package_card_3": {
+          "type": "package_card",
           "settings": {
-            "category": "esim",
-            "product": "esim-china-datamax",
-            "image_url": "",
+            "placement": "gsim",
             "tag": "eSIM",
-            "flags": "cn",
-            "title": "eSIM China Data Max",
-            "meta": "Trip panjang, butuh kuota lebih?",
+            "title": "gSim! Asia",
+            "coverage": "10 negara",
+            "flag_1": "cn",
+            "flag_2": "hk",
+            "flag_3": "jp",
+            "flag_4": "",
+            "flag_more_label": "+7",
             "price_prefix": "Mulai dari",
-            "price": "Rp289.000",
-            "button_label": "Pilih paket",
-            "button_url": ""
+            "handle": "gsim-asia",
+            "price_fallback": 59000,
+            "price_text": "Rp59.000",
+            "button_url": "https://gkomunika.com/products/gsim-asia",
+            "button_label": "Lihat gSim! Asia"
           }
         },
-        "product_4": {
-          "type": "product_card",
+        "comparison_row_1": {
+          "type": "comparison_row",
           "settings": {
-            "category": "esim",
-            "product": "esim-china-hong-kong-macau",
-            "image_url": "",
-            "tag": "eSIM",
-            "flags": "cn_hk_mo",
-            "title": "eSIM China Hong Kong Macau",
-            "meta": "Eksplor tiga destinasi sekaligus?",
-            "price_prefix": "Mulai dari",
-            "price": "Rp39.000",
-            "button_label": "Pilih paket",
-            "button_url": ""
+            "criteria": "Cara pasang",
+            "esim_text": "Scan QR code",
+            "esim_positive": true,
+            "gsim_text": "Scan QR code",
+            "gsim_positive": true,
+            "sim_text": "Pasang kartu di slot SIM",
+            "sim_positive": false
           }
         },
-        "product_5": {
-          "type": "product_card",
+        "comparison_row_2": {
+          "type": "comparison_row",
           "settings": {
-            "category": "sim",
-            "product": "sim-card-china",
-            "image_url": "",
-            "tag": "SIM Card",
-            "flags": "cn",
-            "title": "SIM Card China",
-            "meta": "Keliling China, transit tetap online?",
-            "price_prefix": "Mulai dari",
-            "price": "Rp39.000",
-            "button_label": "Pilih paket",
-            "button_url": ""
+            "criteria": "Perlu buka slot SIM",
+            "esim_text": "Tidak",
+            "esim_positive": true,
+            "gsim_text": "Tidak",
+            "gsim_positive": true,
+            "sim_text": "Ya",
+            "sim_positive": false
           }
         },
-        "product_6": {
-          "type": "product_card",
+        "comparison_row_3": {
+          "type": "comparison_row",
           "settings": {
-            "category": "sim",
-            "product": "sim-card-china-mainland",
-            "image_url": "",
-            "tag": "SIM Card",
-            "flags": "cn",
-            "title": "SIM Card China TikTok",
-            "meta": "Ke China, tetap eksis di TikTok?",
-            "price_prefix": "Mulai dari",
-            "price": "Rp49.000",
-            "button_label": "Pilih paket",
-            "button_url": ""
+            "criteria": "Penerimaan",
+            "esim_text": "Dikirim ke email setelah pembayaran",
+            "esim_positive": true,
+            "gsim_text": "Dikirim ke email setelah pembayaran",
+            "gsim_positive": true,
+            "sim_text": "Kartu fisik dikirim melalui ekspedisi atau diambil",
+            "sim_positive": false
           }
         },
-        "product_7": {
-          "type": "product_card",
+        "comparison_row_4": {
+          "type": "comparison_row",
           "settings": {
-            "category": "sim",
-            "product": "sim-card-china-hong-kong-macau",
-            "image_url": "",
-            "tag": "SIM Card",
-            "flags": "cn_hk_mo",
-            "title": "SIM Card China Hong Kong Macau",
-            "meta": "Eksplor tiga destinasi sekaligus?",
-            "price_prefix": "Mulai dari",
-            "price": "Rp39.000",
-            "button_label": "Pilih paket",
-            "button_url": ""
+            "criteria": "Negara transit",
+            "esim_text": "Tidak mengcover",
+            "esim_positive": false,
+            "gsim_text": "Mengcover negara transit*",
+            "gsim_positive": true,
+            "sim_text": "Tidak mengcover",
+            "sim_positive": false
+          }
+        },
+        "hp_check_1": {
+          "type": "hp_check",
+          "settings": {
+            "icon": "android",
+            "title": "Android",
+            "path": "Pengaturan > Koneksi > Pengelola SIM > Tambah eSIM",
+            "result": "Cari opsi Tambah eSIM (Add eSIM). Jika opsi tersebut tersedia, HP kamu mendukung fitur eSIM."
+          }
+        },
+        "hp_check_2": {
+          "type": "hp_check",
+          "settings": {
+            "icon": "ios",
+            "title": "iPhone",
+            "path": "Pengaturan > Seluler > Tambah eSIM",
+            "result": "Cari opsi Tambah eSIM (Add eSIM). Jika tersedia, iPhone kamu mendukung teknologi eSIM."
+          }
+        },
+        "hp_check_3": {
+          "type": "hp_check",
+          "settings": {
+            "icon": "hash",
+            "title": "*#06#",
+            "path": "",
+            "result": "Buka aplikasi Telepon, lalu ketik *#06#. Jika muncul nomor EID (Embedded Identity Document), berarti perangkat kamu memiliki dukungan eSIM."
+          }
+        },
+        "activation_step_1": {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Scan QR Code eSIM",
+            "body": "Buka menu Pengaturan (Settings) di smartphone, lalu pilih Tambah eSIM (Add eSIM). Pindai QR Code yang dikirimkan ke email kamu dan ikuti petunjuk hingga proses instalasi selesai."
+          }
+        },
+        "activation_step_2": {
+          "type": "activation_step",
+          "settings": {
+            "is_done": false,
+            "title": "Aktifkan Data Roaming",
+            "body": "Setelah eSIM berhasil ditambahkan, aktifkan Data Roaming pada profil eSIM dan atur eSIM sebagai sumber Data Seluler (Mobile Data) di pengaturan smartphone."
+          }
+        },
+        "activation_step_3": {
+          "type": "activation_step",
+          "settings": {
+            "is_done": true,
+            "title": "Selesai! eSIM Siap Digunakan",
+            "body": "Setelah tiba di China dan smartphone terhubung ke jaringan yang didukung, eSIM siap digunakan untuk mengakses internet, membuka Google Maps, WhatsApp, dan berbagai aplikasi lainnya."
+          }
+        },
+        "why_item_1": {
+          "type": "why_item",
+          "settings": {
+            "badge": "2016",
+            "title": "Global Komunika Pelopor eSIM Sejak 2016",
+            "body": "Koneksi andal di 150+ negara, didukung pengalaman satu dekade lebih"
+          }
+        },
+        "why_item_2": {
+          "type": "why_item",
+          "settings": {
+            "badge": "500.000+",
+            "title": "Lebih dari 500.000 eSIM terjual sejak 2016",
+            "body": "Dipercaya oleh para traveler untuk tetap terhubung ke mana pun perjalanan membawa mereka."
+          }
+        },
+        "why_item_3": {
+          "type": "why_item",
+          "settings": {
+            "badge": "100%",
+            "title": "Garansi Aktivasi 100%",
+            "body": "Aktivasi mudah, koneksi andal, dan harga bersaing untuk perjalanan tanpa khawatir."
           }
         },
         "testimonial_1": {
           "type": "testimonial",
           "settings": {
-            "name": "Naidanymph_00",
+            "rating": 5,
             "quote": "Koneksi stabil & langsung konek. Super terpercaya & admin sangat baik. Dipakai 8 hari di China lancar jaya & pakai buat WA semua lancar. Walau di hotel, di bullet train, lancar semua.",
-            "rating": 5
+            "author": "Naidanymph_00",
+            "trip": ""
           }
         },
         "testimonial_2": {
           "type": "testimonial",
           "settings": {
-            "name": "f*****5",
+            "rating": 5,
             "quote": "Koneksi cepat dan di China WA, IG, FB tembus koneksinya tanpa harus beli VPN. Jadi sangat terbantu selama trip ke sana.",
-            "rating": 5
+            "author": "f*****5",
+            "trip": ""
           }
         },
         "testimonial_3": {
           "type": "testimonial",
           "settings": {
-            "name": "faridanorlita23",
+            "rating": 5,
             "quote": "Lancar jaya, internet cepat, tidak ada gangguan sama sekali selama trip ke Harbin, China. Bisa hotspot ke laptop juga sambil kerja.",
-            "rating": 5
+            "author": "faridanorlita23",
+            "trip": ""
           }
         },
         "testimonial_4": {
           "type": "testimonial",
           "settings": {
-            "name": "h*****9",
+            "rating": 5,
             "quote": "Butuh urgent dan besoknya jam 11 siang langsung dikirim. Di negara tujuan juga berfungsi dengan baik. Dengan eSIM tidak usah repot ganti-ganti kartu.",
-            "rating": 5
+            "author": "h*****9",
+            "trip": ""
           }
         },
         "testimonial_5": {
           "type": "testimonial",
           "settings": {
-            "name": "M*****o",
+            "rating": 5,
             "quote": "Signal bagus, mudah connect-nya, dikirim via email. Seller ramah dan adminnya siap membantu. Cek kuota juga bisa lewat admin.",
-            "rating": 5
+            "author": "M*****o",
+            "trip": ""
           }
         },
         "testimonial_6": {
           "type": "testimonial",
           "settings": {
-            "name": "e*****s",
+            "rating": 5,
             "quote": "Punya paket data ini selama trip ke China sangat membantu. Ke mana-mana selalu on.",
-            "rating": 5
+            "author": "e*****s",
+            "trip": ""
           }
         },
         "faq_1": {
           "type": "faq",
           "settings": {
-            "question": "Apakah HP saya bisa pakai eSIM China?",
-            "answer": "Gampang banget! Cukup ketik *#06# di HP kamu. Kalau muncul EID, berarti HP kamu mendukung eSIM. Kamu juga bisa cek lewat menu Pengaturan > SIM/Cellular."
+            "open_default": true,
+            "question": "Apa itu eSIM China?",
+            "answer": "<p class=\"gkcn-faq-p\">eSIM China adalah kartu SIM digital yang memungkinkan kamu mengakses internet selama berada di China tanpa perlu menggunakan kartu SIM fisik. eSIM dipasang langsung pada smartphone yang sudah mendukung teknologi eSIM.</p>"
           }
         },
         "faq_2": {
           "type": "faq",
           "settings": {
-            "question": "Apakah perlu VPN untuk buka WhatsApp, Instagram, TikTok atau Google di China?",
-            "answer": "Untuk paket Global Komunika yang mendukung akses aplikasi tersebut, tidak perlu memasang VPN tambahan. Pastikan kamu memilih varian yang sesuai karena dukungan aplikasi dapat berbeda antar paket."
+            "open_default": false,
+            "question": "Apakah eSIM China bisa digunakan untuk hotspot?",
+            "answer": "<p class=\"gkcn-faq-p\">Ya. Produk eSIM China Global Komunika mendukung personal hotspot atau tethering. Kamu bisa membagikan koneksi internet ke perangkat lain yang kompatibel sesuai ketentuan paket.</p>"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "question": "Apakah eSIM China bisa digunakan untuk hotspot?",
-            "answer": "Bisa pada paket yang mendukung tethering atau hotspot. Periksa keterangan varian sebelum membeli, ya!"
+            "open_default": false,
+            "question": "Apakah eSIM China tersedia dalam paket unlimited?",
+            "answer": "<p class=\"gkcn-faq-p\">Ya, tersedia pilihan paket dengan skema Daily Data Unlimited. Setelah mencapai batas penggunaan wajar, kecepatan dapat diturunkan menjadi 128 kbps dan direset pada hari berikutnya.</p><p class=\"gkcn-faq-p\">Selain itu, tersedia juga pilihan Big Data dengan kuota yang dapat digunakan selama masa berlaku tanpa batas harian. Jika kuota habis, layanan internet akan terputus.</p>"
           }
         },
         "faq_4": {
           "type": "faq",
           "settings": {
-            "question": "Kapan QR Code eSIM dikirim setelah beli?",
-            "answer": "Setelah pembayaran berhasil, QR Code akan dikirim ke email kamu. Tinggal scan dan ikuti petunjuk pemasangannya, ya!"
+            "open_default": false,
+            "question": "eSIM China Global Komunika memakai jaringan operator apa?",
+            "answer": "<p class=\"gkcn-faq-p\">eSIM China Global Komunika terhubung ke jaringan operator lokal di China. Jaringan yang didukung antara lain China Mobile, China Telecom, dan China Unicom, tergantung paket yang kamu pilih. Daftar lengkap jaringan tiap paket ada di bagian Product Details pada halaman produk.</p>"
           }
         },
         "faq_5": {
           "type": "faq",
           "settings": {
-            "question": "Apakah eSIM saya bisa dipakai saat transit di negara lain?",
-            "answer": "Tergantung paket yang kamu pilih. Beberapa paket bisa digunakan di negara transit tertentu. Cek daftar negara yang termasuk dalam paket sebelum membeli, ya!"
+            "open_default": false,
+            "question": "Apakah semua HP bisa menggunakan eSIM China?",
+            "answer": "<p class=\"gkcn-faq-p\">Tidak semua smartphone mendukung eSIM. Pastikan perangkat kamu memiliki dukungan eSIM, tidak terkunci operator (carrier lock), dan kompatibel dengan produk yang dipilih sebelum membeli.</p>"
           }
         },
         "faq_6": {
           "type": "faq",
           "settings": {
-            "question": "Bagaimana kalau eSIM saya tidak bisa aktif atau internet bermasalah?",
-            "answer": "Tenang, tim CS Global Komunika siap bantu lewat WhatsApp, mulai dari aktivasi sampai kendala koneksi selama perjalanan. Hubungi: 0815-6080-055."
+            "open_default": false,
+            "question": "Bagaimana cara membeli eSIM China di Global Komunika?",
+            "answer": "<p class=\"gkcn-faq-p\">Kamu bisa membeli eSIM China langsung melalui website Global Komunika dengan langkah berikut:</p><ol class=\"gkcn-faq-ol\"><li>Pilih produk eSIM sesuai negara tujuan perjalanan.</li><li>Tentukan masa aktif dan pilihan kuota.</li><li>Masukkan email aktif untuk menerima informasi pesanan.</li><li>Selesaikan pembayaran melalui metode yang tersedia.</li><li>Ikuti petunjuk instalasi eSIM yang dikirimkan setelah pembelian.</li></ol>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "open_default": false,
+            "question": "Kapan barcode eSIM bisa diterima?",
+            "answer": "<p class=\"gkcn-faq-p\">Barcode akan dikirimkan melalui alamat email yang terdaftar setelah pembayaran pesanan selesai.</p>"
           }
         }
       },
       "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4",
-        "feature_5",
-        "feature_6",
-        "product_1",
-        "product_2",
-        "product_3",
-        "product_4",
-        "product_5",
-        "product_6",
-        "product_7",
+        "hero_chip_1",
+        "hero_chip_2",
+        "hero_chip_3",
+        "package_card_1",
+        "package_card_2",
+        "package_card_3",
+        "comparison_row_1",
+        "comparison_row_2",
+        "comparison_row_3",
+        "comparison_row_4",
+        "hp_check_1",
+        "hp_check_2",
+        "hp_check_3",
+        "activation_step_1",
+        "activation_step_2",
+        "activation_step_3",
+        "why_item_1",
+        "why_item_2",
+        "why_item_3",
         "testimonial_1",
         "testimonial_2",
         "testimonial_3",
@@ -296,60 +415,13 @@
         "faq_3",
         "faq_4",
         "faq_5",
-        "faq_6"
-      ],
-      "name": "Landing Page eSIM China",
-      "settings": {
-        "brand_blue": "#005496",
-        "brand_sky": "#00adee",
-        "meta_pixel_id": "671798165173716",
-        "hero_title": "Sampai China WhatsApp Instagram TikTok Google Langsung Jalan!",
-        "show_hero_app_icons": true,
-        "hero_icon_wa_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/whatsapp-tile.webp?v=1792394040",
-        "hero_icon_ig_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/instagram-tile.webp?v=1792394040",
-        "hero_icon_tt_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/tiktok-tile.webp?v=1792394040",
-        "hero_icon_google_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/google-tile.webp?v=1792394039",
-        "hero_sub": "Beberapa aplikasi favoritmu diblokir di China! Pastikan koneksi sudah siap sebelum berangkat biar liburanmu nggak sibuk ngurusin koneksi.",
-        "hero_price": "Rp29.000",
-        "hero_btn_text": "Lihat paket eSIM China",
-        "hero_btn_url": "",
-        "hero_image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/hero_section.webp?v=1792133645",
-        "mascot_image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/faq.webp?v=1792133641",
-        "stats_mark_image_url": "",
-        "stats_mark_opacity": 100,
-        "stat_1_val": "500.000+",
-        "stat_1_lbl": "Dipercaya Traveler",
-        "stat_2_val": "Sejak 2016",
-        "stat_2_lbl": "Menemani traveler",
-        "stat_3_val": "Customer Support",
-        "stat_3_lbl": "Siap bantu",
-        "problem_title": "Di China, Belum Tentu Aplikasi Favoritmu Bisa Dibuka!",
-        "problem_desc_1": "Internet di China beda dari Indonesia. Kalau salah pilih koneksi, aplikasi yang biasa kamu pakai bisa saja tidak bisa diakses.",
-        "problem_desc_2": "Makanya, pilih paket internet yang sudah disiapkan untuk kebutuhan traveling di China.",
-        "benefits_title": "Internet di China Tanpa Ribet: Scan QR, Langsung Jalan",
-        "steps_image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/3_langkah_mudah.webp?v=1792209712",
-        "steps_title": "3 Langkah Mudah, Siap Online di China!",
-        "testimonials_title": "Udah Jadi Teman Traveling 500.000+ Orang!",
-        "testimonials_lead": "Dari liburan singkat sampai perjalanan panjang, banyak traveler memilih Global Komunika untuk tetap terhubung selama di luar negeri.",
-        "packages_title": "Pilih Paket Sesuai Gaya Trip Kamu!",
-        "packages_lead": "Kuota dan masa aktif menyesuaikan varian yang kamu pilih. Cek keterangan varian sebelum membeli.",
-        "faq_title": "Masih Bingung?",
-        "founder_image_url": "https://cdn.shopify.com/s/files/1/0735/4204/1817/files/pak_andy_hijau.webp?v=1792133640",
-        "founder_name": "Andy Ho",
-        "founder_title": "Founder & CEO, Global Komunika",
-        "founder_quote": "Saya mendirikan Global Komunika pada 2016 untuk membantu traveler Indonesia menjelajahi dunia dengan lebih nyaman. Berbekal pengalaman traveling mandiri sejak 2007, saya ingin memastikan setiap perjalanan jadi lebih mudah, praktis, dan tetap terhubung internet di mana pun berada.",
-        "final_title": "Trip ke China Udah Siap? Internetnya Juga Harus Siap!",
-        "final_lead": "Nggak perlu repot cari SIM lokal setelah sampai. Pilih eSIM atau SIM Card China dari sekarang, supaya kamu bisa langsung fokus menikmati perjalanan!",
-        "final_price": "Rp29.000",
-        "final_btn_text": "Lihat paket China",
-        "final_btn_url": "",
-        "whatsapp_number": "628156080055",
-        "whatsapp_text": "Halo Global Komunika, saya ingin tanya seputar paket internet China"
-      }
+        "faq_6",
+        "faq_7"
+      ]
     }
   },
   "order": [
     "main",
-    "landing_page_esim_china_mpNT3x"
+    "landing_page_esim_china_main"
   ]
 }

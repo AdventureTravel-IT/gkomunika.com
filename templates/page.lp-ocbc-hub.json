@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -22,7 +31,7 @@
             "description_en": "Enjoy 10% off every eSIM and Travel Insurance purchase, plus a <strong>*FREE</strong> <span class=\"lpocbchub-nowrap\">gSim! Asia.</span>",
             "button_label_en": "Explore Benefits",
             "button_aria_label_en": "Explore Benefits for OCBC Platinum and Titanium Credit Cards",
-            "button_url": "/pages/lp-ocbc-platinum",
+            "button_url": "/pages/gk-ocbc-premium-titanium",
             "open_new_tab": true
           }
         },
@@ -37,7 +46,7 @@
             "description_en": "Enjoy 5% off every eSIM and Travel Insurance purchase.",
             "button_label_en": "Explore Benefits",
             "button_aria_label_en": "Explore Benefits for OCBC Credit Cards",
-            "button_url": "/pages/lp-ocbc-kredit-lainnya",
+            "button_url": "/pages/gk-ocbc-credit-card",
             "open_new_tab": true
           }
         }
